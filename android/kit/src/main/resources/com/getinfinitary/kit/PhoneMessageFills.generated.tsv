@@ -2581,6 +2581,7 @@ mergeButtonSendForReview
 mergeButtonWhenChecksPass		
 mergeContinues		
 mergeDirectionAsk	id	
+mergeDirectionAtVersion	answer,head	
 mergeDirectionNone		
 mergeDirectionSource	id,words	
 mergeDirectionStale		
