@@ -44,6 +44,7 @@ import {
   DECISION_CHECK_STATE,
   decisionCheckOutcome,
 } from "./decisionCheck";
+import { MERGE_DECISION_DEADLINE_MS } from "./mergeQuestion";
 
 /**
  * The decision-model class (S7a, captain-approved design
@@ -173,7 +174,9 @@ export function nativeServing(
         type: "choice" as const,
         instructions: question.instructions,
         criteria: Object.fromEntries(
-          Object.entries(question.criteria).filter(([option]) => option !== question.abstain),
+          Object.entries(question.criteria).filter(
+            ([option]) => question.explicitAbstention || option !== question.abstain,
+          ),
         ),
       },
     ]),
@@ -249,6 +252,9 @@ export function nativeChoiceAnswer(input: {
  * are `undefined`, which the caller records as an unparsed failure.
  */
 export function parseOption(answer: string, options: readonly string[]): string | undefined {
+  // An option carrying an opaque identifier is a capability reference: accept only its exact spelling, never words found in prose.
+  if (options.some((option) => option.includes(":")))
+    return options.find((option) => option === answer.trim());
   const allowed = new Set(options.map((option) => option.toLowerCase()));
   // A hyphenated word stays whole, so an option such as `block-data` reads
   // back as itself and never as one of its parts.
@@ -419,6 +425,7 @@ export class AdaptedDecisionModel implements DecisionModel {
     const named = parseDecisionOffering(this.options.offering?.() ?? "auto");
     const turn = await this.turns.turn({
       attribution: caller.taskId ?? caller.purpose,
+      ...(caller.use === "merge" ? { timeoutMs: MERGE_DECISION_DEADLINE_MS } : {}),
       instruction,
       text: renderAdapterState(state),
       signal,
@@ -458,6 +465,7 @@ export class AdaptedDecisionModel implements DecisionModel {
     const named = parseDecisionOffering(this.options.offering?.() ?? "auto");
     const turn = await this.turns.turn({
       attribution: caller.taskId ?? caller.purpose,
+      ...(caller.use === "merge" ? { timeoutMs: MERGE_DECISION_DEADLINE_MS } : {}),
       instruction,
       text: renderAdapterState(state),
       signal,
@@ -541,6 +549,7 @@ export type DecisionModelsOptions = {
    * default" is enforced in code rather than by remembering to check.
    */
   createNative?: (row: DecisionModelCatalogRow, key: string) => DecisionModel;
+  mergeUseOff?: () => void;
   recordUsage?: (input: { taskId: string } & DecisionUsage) => void;
   /**
    * One feed line, when a native model's key is rejected by its own vendor.
@@ -690,6 +699,7 @@ export class DecisionModels {
           });
       }
     }
+    if (request.id === "merge" && !request.on) this.options.mergeUseOff?.();
     this.useSets += 1;
     this.options.settings.setDecisionUses({
       ...saved,

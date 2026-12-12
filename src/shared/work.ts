@@ -8,6 +8,7 @@ import {
   CARD_SOUND_KINDS,
   CARD_TYPEFACE_KINDS,
 } from "./cardPictures";
+import { changeFileStatSchema } from "./changeFileStat";
 import { crewSpeedSchema, speedSelectionSchema } from "./crewSpeed";
 import { cutOffSchema, fmEventSchema, turnFailedSchema, usageSchema } from "./events";
 import { filesAnswerSchema, filesReadInputSchema } from "./files";
@@ -1475,6 +1476,7 @@ export const workOrders = {
          * computer never receives it.
          */
         since: commitSchema.optional(),
+        fileStats: z.literal(true).optional(),
       }),
     ]),
     response: z.object({
@@ -1490,6 +1492,7 @@ export const workOrders = {
        */
       base: z.string().min(1).max(512).optional(),
       changedFiles: z.array(z.string()),
+      fileStats: z.array(changeFileStatSchema).optional(),
       /** Host-measured text lines at headSha; absent when unavailable or on an older computer. */
       changeLines: z
         .object({

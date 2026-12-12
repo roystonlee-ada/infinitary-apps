@@ -48,6 +48,7 @@ export const DECISION_USE_IDS = [
   "tags",
   "inside-job",
   "action-review",
+  "merge",
 ] as const;
 export type DecisionUseId = (typeof DECISION_USE_IDS)[number];
 
@@ -172,6 +173,13 @@ export const DECISION_USES: readonly DecisionUse[] = [
         englishOf(said("settingsDecisionUseInsideJobCost")),
       ],
     },
+  },
+  {
+    id: "merge",
+    name: englishOf(said("settingsDecisionUseMergeName")),
+    reads: englishOf(said("settingsDecisionUseMergeReads")),
+    kind: "default-on",
+    approval: DECISION_APPROVAL_VERSION,
   },
   {
     id: "action-review",

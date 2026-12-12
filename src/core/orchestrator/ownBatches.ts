@@ -76,6 +76,7 @@ export function createOwnBatches(owners: {
       approvals: Pick<KeptApproval, "endAuthorization">;
     };
   };
+  directionStands?: (record: TaskRecord, approval: MergeAuthorization, head: string) => boolean;
   firstmate: () => Pick<FirstmateAgent, "notifyOp"> | undefined;
   /** A line for the Activity feed, as a fact so it follows the language. */
   note: (fact: Said) => void;
@@ -137,6 +138,12 @@ export function createOwnBatches(owners: {
     naming: () => owners.namingRule?.() ?? null,
     approved: (taskId, head, repo) => {
       const kept = approval(taskId, head);
+      const record = tasks.get(taskId);
+      if (
+        kept?.issuer === "direction" &&
+        (!record || !owners.directionStands?.(record, kept, head))
+      )
+        return false;
       return kept ? approvedWhere(kept, repo) : false;
     },
     // The captain's words hold the task's kept merge, which its standing approval keeps
@@ -175,6 +182,8 @@ export function createOwnBatches(owners: {
       );
       if (
         !exact ||
+        exact.questionHead ||
+        exact.issuer === "direction" ||
         exact.undecided ||
         (exact.guidance && exact.guidance.latest > exact.guidance.declared)
       )
@@ -339,7 +348,7 @@ export function createOwnBatches(owners: {
         place,
         // i18n-exempt: served to the crew inside a wake, never shown to a person
         why: ended.reason ?? "it no longer stands",
-        ...(ended.issuer === "autonomy" ? { app: true as const } : {}),
+        ...(ended.issuer !== "captain" ? { app: true as const } : {}),
         ended: `${ended.id}:${ended.generation}`,
         ...(reviewOf(record, ended) ? { outside: true as const } : {}),
       };

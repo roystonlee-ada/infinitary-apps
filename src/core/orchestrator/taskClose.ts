@@ -28,6 +28,7 @@ import {
   closedLine,
   closedWithoutClick,
   closingNoteTitle,
+  mergedDirection,
   mergedLine,
   mergePendingCardId,
   pullLeftOpenText,
@@ -293,6 +294,17 @@ export class TaskClosing {
             mergedLine({
               at: this.host.now(),
               onItsOwn: actor !== "captain",
+              ...(actor !== "captain"
+                ? {
+                    direction: mergedDirection(
+                      current,
+                      delivery?.landedHead ??
+                        delivery?.mergeAuthorization?.receipt?.head ??
+                        delivery?.headSha,
+                      card.id,
+                    ),
+                  }
+                : {}),
               ...(label
                 ? { change: { label, ...(delivery?.prUrl ? { url: delivery.prUrl } : {}) } }
                 : {}),

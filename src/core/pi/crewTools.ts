@@ -208,6 +208,7 @@ export type CrewDelegate = {
     title: string;
     /** The structured intent (spawn v2); the host renders the brief. */
     intent: SpawnIntent;
+    direction?: string;
     repoId?: string;
     /**
      * The facts the Firstmate alone can see (contract v3.3): the task whose
@@ -662,6 +663,12 @@ export function createCrewTools(delegate: CrewDelegate) {
     ].join(" "),
     parameters: Type.Object({
       title: Type.String({ description: "As create_task's title." }),
+      direction: Type.Optional(
+        Type.String({
+          description:
+            "The standing direction behind autonomy_ask, if any. While the merge decision use is on, omit both: the app reads directions at the merge offer.",
+        }),
+      ),
       goal: Type.String({
         description:
           "One plain sentence: only the asked-for change. Preserve via constraints: “leave ... as it is”, not how it works now.",
@@ -819,6 +826,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       const { taskId, crewmate, review, key, title } = await delegate.commission({
         title: params.title,
         intent,
+        ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
         ...(shape ? { shape } : {}),
         ...(startAfter ? { startAfter } : {}),
