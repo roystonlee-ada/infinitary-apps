@@ -32,7 +32,6 @@ import {
   decisionUseAllowed,
   decisionUsesView,
 } from "@shared/decisionUses";
-import { cutText } from "@shared/textCut";
 import {
   QUESTION_TIMEOUT_MS,
   QuestionTurns,
@@ -146,16 +145,6 @@ export function failedAnswer(
     reason,
     ...(source ? { source } : {}),
   };
-}
-
-function unparsedAnswer(
-  caller: DecisionCaller,
-  question: DecisionQuestion,
-  version: string,
-  turn: { source: string; text: string },
-): DecisionAnswer {
-  const failed = failedAnswer(question, "unparsed", version, turn.source);
-  return caller.use === "merge" ? { ...failed, detail: cutText(turn.text, 512) } : failed;
 }
 
 export type ServedChoice = {
@@ -460,7 +449,7 @@ export class AdaptedDecisionModel implements DecisionModel {
             source: turn.source,
             version,
           }
-        : unparsedAnswer(caller, question, version, turn);
+        : failedAnswer(question, "unparsed", version, turn.source);
     }
     return { answers, usage };
   }
@@ -486,7 +475,9 @@ export class AdaptedDecisionModel implements DecisionModel {
     if ("failed" in turn)
       return { answer: failedAnswer(question, turn.failed, version, turn.source), usage };
     const value = parseOption(turn.text, adapterOptions(question));
-    if (!value) return { answer: unparsedAnswer(caller, question, version, turn), usage };
+    if (!value) {
+      return { answer: failedAnswer(question, "unparsed", version, turn.source), usage };
+    }
     return {
       answer: {
         value,
@@ -652,9 +643,6 @@ export class DecisionModels {
         detail: [
           `decision model ${native.id} failed: ${reasons}`,
           answer.source ? `answered by adapted:${answer.source}` : "no model could answer",
-          ...(caller.use === "merge" && answer.reason === "unparsed" && answer.detail
-            ? [answer.detail]
-            : []),
         ].join("; "),
       };
     }
