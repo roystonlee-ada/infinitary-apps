@@ -159,7 +159,11 @@ export type BatchesOptions = {
   /** The active naming runbook's rule, read at each use; null when no naming runbook is on. */
   naming: () => NamingRule | null;
   /** Whether a task's approval still stands at this version: only approved work merges. */
-  approved: (taskId: string, head: string, repo: RepoView) => boolean | "former-address";
+  approved: (
+    taskId: string,
+    head: string,
+    repo: RepoView,
+  ) => boolean | "former-address" | "checking";
   /**
    * Whether the approval covering a task's version holds the captain's newer words its crewmate
    * has not yet answered (FI3-662): the batch keeps it, and its last look sends no merge while

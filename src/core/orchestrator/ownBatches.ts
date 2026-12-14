@@ -76,7 +76,7 @@ export function createOwnBatches(owners: {
       approvals: Pick<KeptApproval, "endAuthorization">;
     };
   };
-  directionStands?: (record: TaskRecord, approval: MergeAuthorization, head: string) => boolean;
+  mergeDecision?: import("./mergeDirections").MergeDirections["current"];
   firstmate: () => Pick<FirstmateAgent, "notifyOp"> | undefined;
   /** A line for the Activity feed, as a fact so it follows the language. */
   note: (fact: Said) => void;
@@ -133,11 +133,13 @@ export function createOwnBatches(owners: {
   };
   const covers = (record: TaskRecord | undefined, kept: MergeAuthorization, head: string) => {
     const pinned = offerHead(kept);
-    return (
-      (!pinned || pinned === head) &&
-      (kept.issuer !== "direction" ||
-        (!!record && owners.directionStands?.(record, kept, head) === true))
-    );
+    if (!pinned) return true;
+    if (!record || pinned !== head) return false;
+    const reading = owners.mergeDecision?.(record, kept.review?.id, head);
+    if (reading === "checking") return reading;
+    return kept.issuer === "direction"
+      ? !!kept.direction && kept.direction.head === head && kept.direction.row === reading?.row
+      : !reading?.choice.startsWith("ask:");
   };
   const batches = new Batches({
     repos: owners.repos,
@@ -147,7 +149,9 @@ export function createOwnBatches(owners: {
     approved: (taskId, head, repo) => {
       const kept = approval(taskId, head);
       const record = tasks.get(taskId);
-      return kept && covers(record, kept, head) ? approvedWhere(kept, repo) : false;
+      if (!kept) return false;
+      const place = approvedWhere(kept, repo);
+      return place === true ? covers(record, kept, head) : place;
     },
     // The captain's words hold the task's kept merge, which its standing approval keeps
     // whichever of its approvals covers this version (FI3-662).
@@ -185,7 +189,7 @@ export function createOwnBatches(owners: {
       );
       if (
         !exact ||
-        !covers(record, exact, change.head) ||
+        covers(record, exact, change.head) !== true ||
         exact.undecided ||
         (exact.guidance && exact.guidance.latest > exact.guidance.declared)
       )
