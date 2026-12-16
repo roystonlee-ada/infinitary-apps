@@ -3,13 +3,15 @@ import { TROUBLE_AT, TroubleLedger, type TroubleSignal, troubleVerdict } from ".
 
 type Attempt = Parameters<typeof troubleVerdict>[0];
 
+const shape = { kind: "implement", kind_source: "none" } as const;
+
 const running: Attempt = {
   kind: "work",
   status: "active",
   startedAt: 1,
   outcome: null,
   difficulty: "medium",
-  shape: { kind: "implement", kind_source: "none" },
+  shape,
 };
 
 const twice: TroubleSignal[] = ["correction", "repetition"];
@@ -48,9 +50,16 @@ describe("the step-up verdict (intent: INA-13, at 2 signals, bounded, never prem
   });
 
   it("counts the captain's own escalations against the lineage's two", () => {
-    const second: Attempt = { ...running, difficulty: "medium", shape: { ...running.shape!, escalation: { from: "FM-1", attempt: 1, floor: "medium" } } };
+    const second: Attempt = {
+      ...running,
+      difficulty: "medium",
+      shape: { ...shape, escalation: { from: "FM-1", attempt: 1, floor: "medium" } },
+    };
     expect(troubleVerdict(second, twice, false)).toEqual({ kind: "escalate", tier: "high" });
-    const spent: Attempt = { ...second, shape: { ...second.shape!, escalation: { from: "FM-1", attempt: 2, floor: "high" } } };
+    const spent: Attempt = {
+      ...second,
+      shape: { ...second.shape!, escalation: { from: "FM-1", attempt: 2, floor: "high" } },
+    };
     expect(troubleVerdict(spent, twice, false)).toEqual({ kind: "ceiling" });
   });
 
@@ -65,12 +74,17 @@ describe("the step-up verdict (intent: INA-13, at 2 signals, bounded, never prem
   });
 
   it.each<[string, Partial<Attempt>, boolean, string]>([
-    ["a named model", { shape: { ...running.shape!, override_model_id: "x/y" } }, false, "named-model"],
+    ["a named model", { shape: { ...shape, override_model_id: "x/y" } }, false, "named-model"],
     ["a review", { shape: { kind: "review", kind_source: "none" } }, false, "review"],
     ["an open captain card", {}, true, "captain-card"],
     ["a closed task", { status: "done" }, false, "closed"],
     ["a task that never ran", { startedAt: undefined }, false, "never-ran"],
-    ["work that is not a crewmate's", { kind: "planning" as Attempt["kind"] }, false, "not-crew-work"],
+    [
+      "work that is not a crewmate's",
+      { kind: "planning" as Attempt["kind"] },
+      false,
+      "not-crew-work",
+    ],
   ])("skips %s", (_name, patch, card, why) => {
     expect(troubleVerdict({ ...running, ...patch }, twice, card)).toEqual({ kind: "skip", why });
   });

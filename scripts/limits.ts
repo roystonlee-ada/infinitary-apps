@@ -55,6 +55,14 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 
 /** Each limit that rests on a fact, consent or a physical limit, by file, with its way out. */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  // The captain's recorded answer on the trouble step-up: the app steps a task
+  // up to high on its own, and premium stays the captain's click.
+  "src/core/routing/trouble.ts": {
+    TROUBLE_CEILING: {
+      rests: "consent",
+      way: "a task at the ceiling wakes the first mate once, who asks the captain whether a premium model may take it",
+    },
+  },
   // A person's hooks cross the connection with each prompt and their kept
   // copies travel in the personal set (docs/hooks.md); the list and each
   // copy stay inside one message and one set.

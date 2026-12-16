@@ -47,10 +47,7 @@ export type TroubleVerdict =
  * own escalations too, and the one-rung step; the ceiling is read here.
  */
 export function troubleVerdict(
-  record: Pick<
-    TaskRecord,
-    "kind" | "status" | "startedAt" | "outcome" | "difficulty" | "shape"
-  >,
+  record: Pick<TaskRecord, "kind" | "status" | "startedAt" | "outcome" | "difficulty" | "shape">,
   signals: readonly TroubleSignal[],
   openCaptainCard: boolean,
   ceiling: IntelligenceBucket = TROUBLE_CEILING,
@@ -60,15 +57,15 @@ export function troubleVerdict(
   if (record.status === "done" || record.status === "dropped")
     return { kind: "skip", why: "closed" };
   if (!record.startedAt && !record.outcome) return { kind: "skip", why: "never-ran" };
-  if (record.shape?.kind === "review")
-    return { kind: "skip", why: "review" };
+  if (record.shape?.kind === "review") return { kind: "skip", why: "review" };
   if (record.shape?.override_model_id) return { kind: "skip", why: "named-model" };
   if (openCaptainCard) return { kind: "skip", why: "captain-card" };
   const floor = escalationFloor(
     record.difficulty ?? "medium",
     (record.shape?.escalation?.attempt ?? 0) + 1,
   );
-  if ("refused" in floor || (RANK[floor.floor] ?? 0) > (RANK[ceiling] ?? 0)) return { kind: "ceiling" };
+  if ("refused" in floor || (RANK[floor.floor] ?? 0) > (RANK[ceiling] ?? 0))
+    return { kind: "ceiling" };
   return { kind: "escalate", tier: floor.floor };
 }
 

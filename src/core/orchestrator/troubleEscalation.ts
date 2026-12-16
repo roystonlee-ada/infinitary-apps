@@ -1,4 +1,3 @@
-import type { TaskRecord } from "../storage/taskRecords";
 import {
   TROUBLE_AT,
   TroubleLedger,
@@ -6,6 +5,7 @@ import {
   troubleSignalWords,
   troubleVerdict,
 } from "../routing/trouble";
+import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskIntake } from "./intake";
 import type { TypedWake } from "./wakes";
 

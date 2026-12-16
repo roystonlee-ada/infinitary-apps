@@ -152,7 +152,9 @@ export function resolveEscalation(
     stamp: { from: handle, attempt: floor.attempt, floor: servedFloor },
     facts: {
       attempt: floor.attempt,
-      ...(trouble?.length ? { trouble: trouble.map((signal) => TROUBLE_SIGNAL_WORDS[signal]) } : {}),
+      ...(trouble?.length
+        ? { trouble: trouble.map((signal) => TROUBLE_SIGNAL_WORDS[signal]) }
+        : {}),
       previousKey: handle,
       tier: servedFloor,
       ...(previous.model ? { previousModel: previous.model } : {}),

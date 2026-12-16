@@ -23,7 +23,6 @@ import type { HostOps } from "./hostOps";
 import type { IdleLadder } from "./idleLadder";
 import type { InPlaceWork } from "./inPlaceWork";
 import type { TaskIntake } from "./intake";
-import type { TroubleEscalator } from "./troubleEscalation";
 import type { IntegrationAsks } from "./integrationAsks";
 import type { ReportIntake } from "./reportIntake";
 import type { WakeOpenReview } from "./reportWakes";
@@ -36,6 +35,7 @@ import type { SettleOwners } from "./settleOwners";
 import type { CrewStarts } from "./starts";
 import type { TaskMoves } from "./taskMoves";
 import type { TaskPlacement } from "./taskPlacement";
+import type { TroubleEscalator } from "./troubleEscalation";
 import type { TypedWake } from "./wakes";
 import type { WorkPostures } from "./workPosture";
 

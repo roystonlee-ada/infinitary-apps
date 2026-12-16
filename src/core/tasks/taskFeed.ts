@@ -213,8 +213,8 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
               key: continues,
             })
           : tier
-          ? said("feedMovedOnTier", { tier: tierWord(tier), key: continues })
-          : said("feedMoved", { key: continues });
+            ? said("feedMovedOnTier", { tier: tierWord(tier), key: continues })
+            : said("feedMoved", { key: continues });
       break;
     }
     case "note": {
@@ -375,7 +375,9 @@ const SIGNAL_MESSAGE = {
 /** The signals a trouble step-up saved, in the catalog's words; undefined when none is a known signal. */
 function troubleSignalsOf(
   value: unknown,
-): [(typeof SIGNAL_MESSAGE)[TroubleSignal], ...(typeof SIGNAL_MESSAGE)[TroubleSignal][]] | undefined {
+):
+  | [(typeof SIGNAL_MESSAGE)[TroubleSignal], ...(typeof SIGNAL_MESSAGE)[TroubleSignal][]]
+  | undefined {
   if (!Array.isArray(value)) return undefined;
   const names = value.flatMap((signal) =>
     typeof signal === "string" && Object.hasOwn(SIGNAL_MESSAGE, signal)

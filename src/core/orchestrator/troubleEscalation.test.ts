@@ -48,7 +48,8 @@ describe("the host's step-up (intent: INA-13, the host escalates itself at 2 sig
 
   it("wakes the first mate once at the ceiling and steps nothing up", async () => {
     const { escalator, commission, wake } = host({ difficulty: "high" });
-    for (const signal of ["correction", "repetition", "checks"] as const) escalator.note("t1", signal);
+    for (const signal of ["correction", "repetition", "checks"] as const)
+      escalator.note("t1", signal);
     await settle();
     expect(commission).not.toHaveBeenCalled();
     expect(wake).toHaveBeenCalledTimes(1);
