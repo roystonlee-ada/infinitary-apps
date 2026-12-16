@@ -352,6 +352,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Automic Vault holds at most 1 MiB per secret; a larger value arrives unticked as too large and stays where it is",
     ),
   },
+  "src/shared/secretImport.ts": {
+    SECRET_IMPORT_FILE_MAX_BYTES: physical(
+      "the file is not read and the sheet says it is larger than 8 MB; split it or import its names another way",
+    ),
+    SECRET_IMPORT_VALUE_MAX_BYTES: outside(
+      "Automic Vault holds at most 1 MiB per secret, the same bound a bring keeps; a larger value arrives unticked as too large",
+    ),
+    SECRET_IMPORT_NAMES_MAX: physical(
+      "a file with more names is refused as unreadable; import it in parts",
+    ),
+  },
   "src/core/secrets/bringJson.ts": {
     JSON_DEPTH_MAX: physical("invalid source; ask the tool for a flat object with the names to keep"),
   },

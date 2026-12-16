@@ -48632,6 +48632,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `directory, guidance, customize`;
   }
+  function commandSecretsImport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استيراد الأسرار من ملف .env`;
+      case "de":
+        return `Geheimnisse aus einer .env-Datei importieren`;
+      case "es":
+        return `Importar secretos de un archivo .env`;
+      case "fr":
+        return `Importer des secrets depuis un fichier .env`;
+      case "ja":
+        return `.env ファイルからシークレットをインポート`;
+      case "ko":
+        return `.env 파일에서 비밀 정보 가져오기`;
+      case "pt-BR":
+        return `Importar segredos de um arquivo .env`;
+      case "ru":
+        return `Импортировать секреты из файла .env`;
+      case "vi":
+        return `Nhập bí mật từ tệp .env`;
+      case "zh-Hans":
+        return `从 .env 文件导入机密`;
+      case "zh-Hant":
+        return `從 .env 檔案匯入機密`;
+      case "en-XA":
+        return `[Îɱþöŕţ šéçŕéţš ƒŕöɱ á .éñṽ ƒîļé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Import secrets from a .env file‬`;
+    }
+    return `Import secrets from a .env file`;
+  }
+  function commandSecretsImportWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `env, dotenv, استيراد, ملف, مفاتيح, نسخ`;
+      case "de":
+        return `env, dotenv, importieren, Datei, Schlüssel, kopieren`;
+      case "es":
+        return `env, dotenv, importar, archivo, claves, copiar`;
+      case "fr":
+        return `env, dotenv, importer, fichier, clés, copier`;
+      case "ja":
+        return `env, dotenv, インポート, ファイル, キー, コピー`;
+      case "ko":
+        return `env, dotenv, 가져오기, 파일, 키, 복사`;
+      case "pt-BR":
+        return `env, dotenv, importar, arquivo, chaves, copiar`;
+      case "ru":
+        return `env, dotenv, импорт, файл, ключи, копировать`;
+      case "vi":
+        return `env, dotenv, nhập, tệp, khóa, sao chép`;
+      case "zh-Hans":
+        return `env, dotenv, 导入, 文件, 密钥, 复制`;
+      case "zh-Hant":
+        return `env, dotenv, 匯入, 檔案, 金鑰, 複製`;
+      case "en-XA":
+        return `[éñṽ, ðöţéñṽ, îɱþöŕţ, ƒîļé, ķéýš, çöþý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮env, dotenv, import, file, keys, copy‬`;
+    }
+    return `env, dotenv, import, file, keys, copy`;
+  }
   function commandSecretsMove() {
     switch (currentLanguage()) {
       case "ar":
@@ -114843,6 +114905,285 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Export Secrets history`;
   }
+  function secretsImportCannotEncrypted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشفّرة بواسطة dotenvx، فلن تفيد بعد حفظها.`;
+      case "de":
+        return `Mit dotenvx verschlüsselt, daher nach dem Speichern unbrauchbar.`;
+      case "es":
+        return `Cifrado con dotenvx, así que no serviría una vez guardado.`;
+      case "fr":
+        return `Chiffré par dotenvx, donc inutilisable une fois conservé.`;
+      case "ja":
+        return `dotenvx で暗号化されているため、保存しても使えません。`;
+      case "ko":
+        return `dotenvx로 암호화되어 있어 저장해도 쓸 수 없습니다.`;
+      case "pt-BR":
+        return `Criptografado pelo dotenvx, então seria inútil depois de guardado.`;
+      case "ru":
+        return `Зашифровано dotenvx, поэтому после сохранения оно было бы бесполезно.`;
+      case "vi":
+        return `Đã được dotenvx mã hóa nên sẽ vô dụng sau khi lưu.`;
+      case "zh-Hans":
+        return `已被 dotenvx 加密，保存后也无法使用。`;
+      case "zh-Hant":
+        return `已被 dotenvx 加密，儲存後也無法使用。`;
+      case "en-XA":
+        return `[Éñçŕýþţéð ƀý ðöţéñṽẋ, šö îţ ŵöûļð ƀé ûšéļéšš öñçé ķéþţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Encrypted by dotenvx, so it would be useless once kept.‬`;
+    }
+    return `Encrypted by dotenvx, so it would be useless once kept.`;
+  }
+  function secretsImportDialogButton() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استيراد`;
+      case "de":
+        return `Importieren`;
+      case "es":
+        return `Importar`;
+      case "fr":
+        return `Importer`;
+      case "ja":
+        return `インポート`;
+      case "ko":
+        return `가져오기`;
+      case "pt-BR":
+        return `Importar`;
+      case "ru":
+        return `Импортировать`;
+      case "vi":
+        return `Nhập`;
+      case "zh-Hans":
+        return `导入`;
+      case "zh-Hant":
+        return `匯入`;
+      case "en-XA":
+        return `[Îɱþöŕţ ~~]`;
+      case "ar-XB":
+        return `‮Import‬`;
+    }
+    return `Import`;
+  }
+  function secretsImportDialogTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر ملف .env لاستيراده`;
+      case "de":
+        return `Eine .env-Datei zum Importieren wählen`;
+      case "es":
+        return `Elige un archivo .env para importar`;
+      case "fr":
+        return `Choisissez un fichier .env à importer`;
+      case "ja":
+        return `インポートする .env ファイルを選択`;
+      case "ko":
+        return `가져올 .env 파일 선택`;
+      case "pt-BR":
+        return `Escolha um arquivo .env para importar`;
+      case "ru":
+        return `Выберите файл .env для импорта`;
+      case "vi":
+        return `Chọn tệp .env để nhập`;
+      case "zh-Hans":
+        return `选择要导入的 .env 文件`;
+      case "zh-Hant":
+        return `選擇要匯入的 .env 檔案`;
+      case "en-XA":
+        return `[Çĥööšé á .éñṽ ƒîļé ţö îɱþöŕţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose a .env file to import‬`;
+    }
+    return `Choose a .env file to import`;
+  }
+  function secretsImportGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى هذا الاستيراد، فلم يُحفظ شيء. اختر الملف مرة أخرى.`;
+      case "de":
+        return `Dieser Import ist beendet, daher wurde nichts gespeichert. Wähle die Datei erneut.`;
+      case "es":
+        return `Esta importación terminó, así que no se guardó nada. Elige el archivo otra vez.`;
+      case "fr":
+        return `Cet import est terminé, donc rien n’a été conservé. Choisissez de nouveau le fichier.`;
+      case "ja":
+        return `このインポートは終了したため、何も保存されていません。もう一度ファイルを選んでください。`;
+      case "ko":
+        return `이 가져오기는 끝났으므로 아무것도 저장되지 않았습니다. 파일을 다시 선택하세요.`;
+      case "pt-BR":
+        return `Esta importação terminou, então nada foi guardado. Escolha o arquivo de novo.`;
+      case "ru":
+        return `Этот импорт завершён, поэтому ничего не сохранено. Выберите файл ещё раз.`;
+      case "vi":
+        return `Lần nhập này đã kết thúc nên không có gì được lưu. Hãy chọn lại tệp.`;
+      case "zh-Hans":
+        return `此次导入已结束，没有保存任何内容。请重新选择文件。`;
+      case "zh-Hant":
+        return `此次匯入已結束，沒有儲存任何內容。請重新選擇檔案。`;
+      case "en-XA":
+        return `[Ţĥîš îɱþöŕţ éñðéð, šö ñöţĥîñĝ ŵáš ķéþţ. Çĥööšé ţĥé ƒîļé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This import ended, so nothing was kept. Choose the file again.‬`;
+    }
+    return `This import ended, so nothing was kept. Choose the file again.`;
+  }
+  function secretsImportReason() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُوردت من ملف .env اخترته`;
+      case "de":
+        return `Aus einer von dir gewählten .env-Datei importiert`;
+      case "es":
+        return `Importado de un archivo .env que elegiste`;
+      case "fr":
+        return `Importé depuis un fichier .env que vous avez choisi`;
+      case "ja":
+        return `あなたが選んだ .env ファイルからインポート`;
+      case "ko":
+        return `직접 선택한 .env 파일에서 가져옴`;
+      case "pt-BR":
+        return `Importado de um arquivo .env que você escolheu`;
+      case "ru":
+        return `Импортировано из выбранного вами файла .env`;
+      case "vi":
+        return `Nhập từ tệp .env bạn đã chọn`;
+      case "zh-Hans":
+        return `从你选择的 .env 文件导入`;
+      case "zh-Hant":
+        return `從你選擇的 .env 檔案匯入`;
+      case "en-XA":
+        return `[Îɱþöŕţéð ƒŕöɱ á .éñṽ ƒîļé ýöû çĥöšé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Imported from a .env file you chose‬`;
+    }
+    return `Imported from a .env file you chose`;
+  }
+  function secretsImportRefusedNoNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتوي هذا الملف على أسطر NAME=value لاستيرادها.`;
+      case "de":
+        return `Diese Datei enthält keine NAME=Wert-Zeilen zum Importieren.`;
+      case "es":
+        return `Ese archivo no tiene líneas NOMBRE=valor que importar.`;
+      case "fr":
+        return `Ce fichier ne contient aucune ligne NOM=valeur à importer.`;
+      case "ja":
+        return `このファイルにはインポートできる NAME=value の行がありません。`;
+      case "ko":
+        return `이 파일에는 가져올 NAME=value 줄이 없습니다.`;
+      case "pt-BR":
+        return `Esse arquivo não tem linhas NOME=valor para importar.`;
+      case "ru":
+        return `В этом файле нет строк вида ИМЯ=значение для импорта.`;
+      case "vi":
+        return `Tệp đó không có dòng NAME=value nào để nhập.`;
+      case "zh-Hans":
+        return `该文件中没有可导入的 NAME=value 行。`;
+      case "zh-Hant":
+        return `該檔案中沒有可匯入的 NAME=value 行。`;
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ĥáš ñö ÑÅṀÉ=ṽáļûé ļîñéš ţö îɱþöŕţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file has no NAME=value lines to import.‬`;
+    }
+    return `That file has no NAME=value lines to import.`;
+  }
+  function secretsImportRefusedTooLarge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حجم هذا الملف أكبر من 8 ميغابايت، لذا لم يقرأه Infinitary.`;
+      case "de":
+        return `Diese Datei ist größer als 8 MB, daher hat Infinitary sie nicht gelesen.`;
+      case "es":
+        return `Ese archivo pesa más de 8 MB, así que Infinitary no lo leyó.`;
+      case "fr":
+        return `Ce fichier dépasse 8 Mo, donc Infinitary ne l’a pas lu.`;
+      case "ja":
+        return `このファイルは 8 MB を超えているため、Infinitary は読み込みませんでした。`;
+      case "ko":
+        return `이 파일은 8MB보다 커서 Infinitary가 읽지 않았습니다.`;
+      case "pt-BR":
+        return `Esse arquivo tem mais de 8 MB, então o Infinitary não o leu.`;
+      case "ru":
+        return `Этот файл больше 8 МБ, поэтому Infinitary не стал его читать.`;
+      case "vi":
+        return `Tệp đó lớn hơn 8 MB nên Infinitary không đọc.`;
+      case "zh-Hans":
+        return `该文件超过 8 MB，因此 Infinitary 没有读取。`;
+      case "zh-Hant":
+        return `該檔案超過 8 MB，因此 Infinitary 沒有讀取。`;
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé îš ļáŕĝéŕ ţĥáñ 8 ṀƁ, šö Îñƒîñîţáŕý ðîð ñöţ ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file is larger than 8 MB, so Infinitary did not read it.‬`;
+    }
+    return `That file is larger than 8 MB, so Infinitary did not read it.`;
+  }
+  function secretsImportRefusedUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary قراءة هذا الملف.`;
+      case "de":
+        return `Infinitary konnte diese Datei nicht lesen.`;
+      case "es":
+        return `Infinitary no pudo leer ese archivo.`;
+      case "fr":
+        return `Infinitary n’a pas pu lire ce fichier.`;
+      case "ja":
+        return `Infinitary はこのファイルを読み込めませんでした。`;
+      case "ko":
+        return `Infinitary가 이 파일을 읽지 못했습니다.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu ler esse arquivo.`;
+      case "ru":
+        return `Infinitary не удалось прочитать этот файл.`;
+      case "vi":
+        return `Infinitary không đọc được tệp đó.`;
+      case "zh-Hans":
+        return `Infinitary 无法读取该文件。`;
+      case "zh-Hant":
+        return `Infinitary 無法讀取該檔案。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð ţĥáţ ƒîļé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not read that file.‬`;
+    }
+    return `Infinitary could not read that file.`;
+  }
+  function secretsImportTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف .env`;
+      case "de":
+        return `.env-Datei`;
+      case "es":
+        return `archivo .env`;
+      case "fr":
+        return `fichier .env`;
+      case "ja":
+        return `.env ファイル`;
+      case "ko":
+        return `.env 파일`;
+      case "pt-BR":
+        return `arquivo .env`;
+      case "ru":
+        return `файл .env`;
+      case "vi":
+        return `tệp .env`;
+      case "zh-Hans":
+        return `.env 文件`;
+      case "zh-Hant":
+        return `.env 檔案`;
+      case "en-XA":
+        return `[.éñṽ ƒîļé ~~~]`;
+      case "ar-XB":
+        return `‮.env file‬`;
+    }
+    return `.env file`;
+  }
   function secretsKeyOpenTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -116675,6 +117016,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${computer}‮ deleted the Secrets use history.‬`;
     }
     return `${computer} deleted the Secrets use history.`;
+  }
+  function secretsWindowImported(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استورد ${computer} أسرارًا من ملف .env.`;
+      case "de":
+        return `${computer} hat Geheimnisse aus einer .env-Datei importiert.`;
+      case "es":
+        return `${computer} importó secretos de un archivo .env.`;
+      case "fr":
+        return `${computer} a importé des secrets depuis un fichier .env.`;
+      case "ja":
+        return `${computer} が .env ファイルからシークレットをインポートしました。`;
+      case "ko":
+        return `${computer}에서 .env 파일의 비밀 정보를 가져왔습니다.`;
+      case "pt-BR":
+        return `${computer} importou segredos de um arquivo .env.`;
+      case "ru":
+        return `Компьютер ${computer} импортировал секреты из файла .env.`;
+      case "vi":
+        return `${computer} đã nhập bí mật từ một tệp .env.`;
+      case "zh-Hans":
+        return `${computer} 从 .env 文件导入了机密。`;
+      case "zh-Hant":
+        return `${computer} 從 .env 檔案匯入了機密。`;
+      case "en-XA":
+        return `[${computer} îɱþöŕţéð šéçŕéţš ƒŕöɱ á .éñṽ ƒîļé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ imported secrets from a .env file.‬`;
+    }
+    return `${computer} imported secrets from a .env file.`;
   }
   function secretsWindowReplaced(input2) {
     const computer = input2.computer;
@@ -176721,6 +177094,381 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `History exported.`;
   }
+  function settingsSecretsImport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استيراد من ملف .env`;
+      case "de":
+        return `Aus einer .env-Datei importieren`;
+      case "es":
+        return `Importar de un archivo .env`;
+      case "fr":
+        return `Importer depuis un fichier .env`;
+      case "ja":
+        return `.env ファイルからインポート`;
+      case "ko":
+        return `.env 파일에서 가져오기`;
+      case "pt-BR":
+        return `Importar de um arquivo .env`;
+      case "ru":
+        return `Импорт из файла .env`;
+      case "vi":
+        return `Nhập từ tệp .env`;
+      case "zh-Hans":
+        return `从 .env 文件导入`;
+      case "zh-Hant":
+        return `從 .env 檔案匯入`;
+      case "en-XA":
+        return `[Îɱþöŕţ ƒŕöɱ á .éñṽ ƒîļé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Import from a .env file‬`;
+    }
+    return `Import from a .env file`;
+  }
+  function settingsSecretsImportChanged(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُستبدل لأنها تغيّرت بعد فتح هذه الورقة: ${names}`;
+      case "de":
+        return `Nicht ersetzt, weil sie sich geändert haben, nachdem du dieses Blatt geöffnet hast: ${names}`;
+      case "es":
+        return `No se reemplazaron porque cambiaron después de abrir esta hoja: ${names}`;
+      case "fr":
+        return `Non remplacés, car ils ont changé après l’ouverture de cette feuille : ${names}`;
+      case "ja":
+        return `このシートを開いた後に変更されたため、置き換えていません：${names}`;
+      case "ko":
+        return `이 시트를 연 뒤에 바뀌어서 교체하지 않았습니다: ${names}`;
+      case "pt-BR":
+        return `Não foram substituídos, porque mudaram depois que você abriu esta folha: ${names}`;
+      case "ru":
+        return `Не заменены, потому что изменились после открытия этого окна: ${names}`;
+      case "vi":
+        return `Chưa thay thế vì đã thay đổi sau khi bạn mở bảng này: ${names}`;
+      case "zh-Hans":
+        return `未替换，因为它们在你打开此面板后发生了变化：${names}`;
+      case "zh-Hant":
+        return `未取代，因為它們在你開啟此面板後發生了變化：${names}`;
+      case "en-XA":
+        return `[Ñöţ ŕéþļáçéð, ƀéçáûšé ţĥéý çĥáñĝéð áƒţéŕ ýöû öþéñéð ţĥîš šĥééţ: ${names} ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not replaced, because they changed after you opened this sheet: ‬${names}`;
+    }
+    return `Not replaced, because they changed after you opened this sheet: ${names}`;
+  }
+  function settingsSecretsImportDone(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسرار المستوردة: ${count}. الاستخدامات الجديدة تطلب الموافقة.`;
+      case "de":
+        return `Importierte Geheimnisse: ${count}. Neue Nutzungen fragen nach einer Freigabe.`;
+      case "es":
+        return `Secretos importados: ${count}. Los usos nuevos piden aprobación.`;
+      case "fr":
+        return `Secrets importés : ${count}. Les nouveaux usages demandent une approbation.`;
+      case "ja":
+        return `インポートしたシークレット：${count} 件。新しい使用は承認を求めます。`;
+      case "ko":
+        return `가져온 비밀 정보: ${count}개. 새로 사용하려면 승인이 필요합니다.`;
+      case "pt-BR":
+        return `Segredos importados: ${count}. Novos usos pedem aprovação.`;
+      case "ru":
+        return `Импортировано секретов: ${count}. Новые использования запрашивают одобрение.`;
+      case "vi":
+        return `Bí mật đã nhập: ${count}. Các lượt dùng mới sẽ xin phê duyệt.`;
+      case "zh-Hans":
+        return `已导入机密：${count} 个。新的使用需要批准。`;
+      case "zh-Hant":
+        return `已匯入機密：${count} 個。新的使用需要核准。`;
+      case "en-XA":
+        return `[Šéçŕéţš îɱþöŕţéð: ${count}. Ñéŵ ûšéš ášķ ƒöŕ áþþŕöṽáļ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets imported: ‬${count}‮. New uses ask for approval.‬`;
+    }
+    return `Secrets imported: ${count}. New uses ask for approval.`;
+  }
+  function settingsSecretsImportEverywhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في كل مكان`;
+      case "de":
+        return `Überall`;
+      case "es":
+        return `En todas partes`;
+      case "fr":
+        return `Partout`;
+      case "ja":
+        return `すべての場所`;
+      case "ko":
+        return `모든 곳`;
+      case "pt-BR":
+        return `Em todo lugar`;
+      case "ru":
+        return `Везде`;
+      case "vi":
+        return `Mọi nơi`;
+      case "zh-Hans":
+        return `所有位置`;
+      case "zh-Hant":
+        return `所有位置`;
+      case "en-XA":
+        return `[Éṽéŕýŵĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `‮Everywhere‬`;
+    }
+    return `Everywhere`;
+  }
+  function settingsSecretsImportFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملف`;
+      case "de":
+        return `Datei`;
+      case "es":
+        return `Archivo`;
+      case "fr":
+        return `Fichier`;
+      case "ja":
+        return `ファイル`;
+      case "ko":
+        return `파일`;
+      case "pt-BR":
+        return `Arquivo`;
+      case "ru":
+        return `Файл`;
+      case "vi":
+        return `Tệp`;
+      case "zh-Hans":
+        return `文件`;
+      case "zh-Hant":
+        return `檔案`;
+      case "en-XA":
+        return `[Ƒîļé ~~]`;
+      case "ar-XB":
+        return `‮File‬`;
+    }
+    return `File`;
+  }
+  function settingsSecretsImportKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استيراد`;
+      case "de":
+        return `Importieren`;
+      case "es":
+        return `Importar`;
+      case "fr":
+        return `Importer`;
+      case "ja":
+        return `インポート`;
+      case "ko":
+        return `가져오기`;
+      case "pt-BR":
+        return `Importar`;
+      case "ru":
+        return `Импортировать`;
+      case "vi":
+        return `Nhập`;
+      case "zh-Hans":
+        return `导入`;
+      case "zh-Hant":
+        return `匯入`;
+      case "en-XA":
+        return `[Îɱþöŕţ ~~]`;
+      case "ar-XB":
+        return `‮Import‬`;
+    }
+    return `Import`;
+  }
+  function settingsSecretsImportNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرأ Infinitary هذا الملف على هذا الحاسوب ويحتفظ فقط بما تحدده. لا تُعرض أي قيمة هنا ولا يتغيّر الملف.`;
+      case "de":
+        return `Infinitary hat diese Datei auf diesem Computer gelesen und speichert nur, was du ankreuzt. Hier wird kein Wert angezeigt, und die Datei bleibt unverändert.`;
+      case "es":
+        return `Infinitary leyó este archivo en este equipo y guarda solo lo que marques. Aquí no se muestra ningún valor y el archivo no cambia.`;
+      case "fr":
+        return `Infinitary a lu ce fichier sur cet ordinateur et ne conserve que ce que vous cochez. Aucune valeur n’est affichée ici, et le fichier n’est pas modifié.`;
+      case "ja":
+        return `Infinitary はこのコンピューターでこのファイルを読み込み、チェックしたものだけを保存します。値はここには表示されず、ファイルも変更されません。`;
+      case "ko":
+        return `Infinitary가 이 컴퓨터에서 이 파일을 읽었고 선택한 항목만 저장합니다. 값은 여기에 표시되지 않으며 파일은 바뀌지 않습니다.`;
+      case "pt-BR":
+        return `O Infinitary leu este arquivo neste computador e guarda só o que você marcar. Nenhum valor aparece aqui e o arquivo não muda.`;
+      case "ru":
+        return `Infinitary прочитал этот файл на этом компьютере и сохранит только отмеченное. Значения здесь не показываются, а файл не меняется.`;
+      case "vi":
+        return `Infinitary đã đọc tệp này trên máy tính này và chỉ lưu những mục bạn đánh dấu. Không có giá trị nào hiện ở đây và tệp không bị thay đổi.`;
+      case "zh-Hans":
+        return `Infinitary 已在这台电脑上读取此文件，只会保存你勾选的内容。这里不显示任何值，文件也不会被修改。`;
+      case "zh-Hant":
+        return `Infinitary 已在這台電腦上讀取此檔案，只會儲存你勾選的內容。這裡不顯示任何值，檔案也不會被修改。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéáð ţĥîš ƒîļé öñ ţĥîš çöɱþûţéŕ áñð ķééþš öñļý ŵĥáţ ýöû ţîçķ. Ñö ṽáļûé îš šĥöŵñ ĥéŕé, áñð ţĥé ƒîļé îš ñöţ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary read this file on this computer and keeps only what you tick. No value is shown here, and the file is not changed.‬`;
+    }
+    return `Infinitary read this file on this computer and keeps only what you tick. No value is shown here, and the file is not changed.`;
+  }
+  function settingsSecretsImportPicks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّد كل سرّ تريد حفظه`;
+      case "de":
+        return `Hake jedes Geheimnis an, das gespeichert werden soll`;
+      case "es":
+        return `Marca cada secreto que quieras guardar`;
+      case "fr":
+        return `Cochez chaque secret à conserver`;
+      case "ja":
+        return `保存するシークレットにチェックを入れてください`;
+      case "ko":
+        return `저장할 비밀 정보를 선택하세요`;
+      case "pt-BR":
+        return `Marque cada segredo que quer guardar`;
+      case "ru":
+        return `Отметьте каждый секрет, который нужно сохранить`;
+      case "vi":
+        return `Đánh dấu từng bí mật cần lưu`;
+      case "zh-Hans":
+        return `勾选要保存的每个机密`;
+      case "zh-Hant":
+        return `勾選要儲存的每個機密`;
+      case "en-XA":
+        return `[Ţîçķ éáçĥ šéçŕéţ ţö ķééþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tick each secret to keep‬`;
+    }
+    return `Tick each secret to keep`;
+  }
+  function settingsSecretsImportPlace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المكان`;
+      case "de":
+        return `Ort`;
+      case "es":
+        return `Lugar`;
+      case "fr":
+        return `Emplacement`;
+      case "ja":
+        return `場所`;
+      case "ko":
+        return `장소`;
+      case "pt-BR":
+        return `Local`;
+      case "ru":
+        return `Место`;
+      case "vi":
+        return `Nơi dùng`;
+      case "zh-Hans":
+        return `位置`;
+      case "zh-Hant":
+        return `位置`;
+      case "en-XA":
+        return `[Þļáçé ~~]`;
+      case "ar-XB":
+        return `‮Place‬`;
+    }
+    return `Place`;
+  }
+  function settingsSecretsImportPlaceNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المكان تسمية تميّز بين سرّين يحملان الاسم نفسه. وهو لا يحدّ من المهام التي يمكنها استخدامهما.`;
+      case "de":
+        return `Ein Ort ist eine Bezeichnung, die zwei Geheimnisse mit demselben Namen unterscheidet. Er schränkt nicht ein, welche Aufgaben sie nutzen dürfen.`;
+      case "es":
+        return `Un lugar es una etiqueta que distingue dos secretos con el mismo nombre. No limita qué tareas pueden usarlos.`;
+      case "fr":
+        return `Un emplacement est une étiquette qui distingue deux secrets portant le même nom. Il ne limite pas les tâches qui peuvent les utiliser.`;
+      case "ja":
+        return `場所は、同じ名前の 2 つのシークレットを区別するラベルです。使用できるタスクを制限するものではありません。`;
+      case "ko":
+        return `장소는 이름이 같은 비밀 정보 두 개를 구분하는 라벨입니다. 어떤 작업이 사용할 수 있는지를 제한하지는 않습니다.`;
+      case "pt-BR":
+        return `Um local é um rótulo que distingue dois segredos com o mesmo nome. Ele não limita quais tarefas podem usá-los.`;
+      case "ru":
+        return `Место — это метка, которая отличает два секрета с одним именем. Она не ограничивает, какие задачи могут их использовать.`;
+      case "vi":
+        return `Nơi dùng là nhãn giúp phân biệt hai bí mật cùng tên. Nó không giới hạn tác vụ nào được dùng chúng.`;
+      case "zh-Hans":
+        return `位置是用来区分两个同名机密的标签，并不限制哪些任务可以使用它们。`;
+      case "zh-Hant":
+        return `位置是用來區分兩個同名機密的標籤，並不限制哪些任務可以使用它們。`;
+      case "en-XA":
+        return `[Å þļáçé îš á ļáƀéļ ţĥáţ ţéļļš ţŵö šéçŕéţš ŵîţĥ öñé ñáɱé áþáŕţ. Îţ ðöéš ñöţ ļîɱîţ ŵĥîçĥ ţášķš çáñ ûšé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A place is a label that tells two secrets with one name apart. It does not limit which tasks can use them.‬`;
+    }
+    return `A place is a label that tells two secrets with one name apart. It does not limit which tasks can use them.`;
+  }
+  function settingsSecretsImportUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لاستيراد ملف .env من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um von hier aus eine .env-Datei zu importieren.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para importar un archivo .env desde aquí.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour importer un fichier .env d’ici.`;
+      case "ja":
+        return `ここから .env ファイルをインポートするには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 .env 파일을 가져오려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para importar um arquivo .env daqui.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы импортировать файл .env отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để nhập tệp .env từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里导入 .env 文件。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡匯入 .env 檔案。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö îɱþöŕţ ƒŕöɱ á .éñṽ ƒîļé ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to import from a .env file here.‬`;
+    }
+    return `Update Infinitary on ${mac} to import from a .env file here.`;
+  }
+  function settingsSecretsImporting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الاستيراد…`;
+      case "de":
+        return `Wird importiert …`;
+      case "es":
+        return `Importando…`;
+      case "fr":
+        return `Importation…`;
+      case "ja":
+        return `インポート中…`;
+      case "ko":
+        return `가져오는 중…`;
+      case "pt-BR":
+        return `Importando…`;
+      case "ru":
+        return `Импорт…`;
+      case "vi":
+        return `Đang nhập…`;
+      case "zh-Hans":
+        return `正在导入…`;
+      case "zh-Hant":
+        return `匯入中…`;
+      case "en-XA":
+        return `[Îɱþöŕţîñĝ… ~~~~]`;
+      case "ar-XB":
+        return `‮Importing…‬`;
+    }
+    return `Importing…`;
+  }
   function settingsSecretsKeptDecisionModels() {
     switch (currentLanguage()) {
       case "ar":
@@ -221813,6 +222561,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandRegionsUpWords,
     commandRunbooksOpenFolder,
     commandRunbooksOpenFolderWords,
+    commandSecretsImport,
+    commandSecretsImportWords,
     commandSecretsMove,
     commandSecretsMoveWords,
     commandSettingsAutomation,
@@ -223752,6 +224502,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsEnrollConfirmReason,
     secretsEnrollHomeReason,
     secretsHistoryExportTitle,
+    secretsImportCannotEncrypted,
+    secretsImportDialogButton,
+    secretsImportDialogTitle,
+    secretsImportGone,
+    secretsImportReason,
+    secretsImportRefusedNoNames,
+    secretsImportRefusedTooLarge,
+    secretsImportRefusedUnreadable,
+    secretsImportTool,
     secretsKeyOpenTitle,
     secretsKeySaveMessage,
     secretsKeySaveTitle,
@@ -223795,6 +224554,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsWindowEnded,
     secretsWindowForgot,
     secretsWindowHistory,
+    secretsWindowImported,
     secretsWindowReplaced,
     sentFilePasted,
     sentPictureGone,
@@ -225607,6 +226367,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsForgetRemovesThere,
     settingsSecretsForgottenThere,
     settingsSecretsHistoryExported,
+    settingsSecretsImport,
+    settingsSecretsImportChanged,
+    settingsSecretsImportDone,
+    settingsSecretsImportEverywhere,
+    settingsSecretsImportFile,
+    settingsSecretsImportKeep,
+    settingsSecretsImportNote,
+    settingsSecretsImportPicks,
+    settingsSecretsImportPlace,
+    settingsSecretsImportPlaceNote,
+    settingsSecretsImportUpdateThere,
+    settingsSecretsImporting,
     settingsSecretsKeptDecisionModels,
     settingsSecretsKeptForProgram,
     settingsSecretsKeptLeftOver,
@@ -228157,6 +228929,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandRegionsUpWords": [],
     "commandRunbooksOpenFolder": [],
     "commandRunbooksOpenFolderWords": [],
+    "commandSecretsImport": [],
+    "commandSecretsImportWords": [],
     "commandSecretsMove": [],
     "commandSecretsMoveWords": [],
     "commandSettingsAutomation": [],
@@ -230096,6 +230870,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsEnrollConfirmReason": ["device", "home"],
     "secretsEnrollHomeReason": ["device"],
     "secretsHistoryExportTitle": [],
+    "secretsImportCannotEncrypted": [],
+    "secretsImportDialogButton": [],
+    "secretsImportDialogTitle": [],
+    "secretsImportGone": [],
+    "secretsImportReason": [],
+    "secretsImportRefusedNoNames": [],
+    "secretsImportRefusedTooLarge": [],
+    "secretsImportRefusedUnreadable": [],
+    "secretsImportTool": [],
     "secretsKeyOpenTitle": [],
     "secretsKeySaveMessage": [],
     "secretsKeySaveTitle": [],
@@ -230139,6 +230922,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsWindowEnded": ["computer", "secret"],
     "secretsWindowForgot": ["computer", "secret"],
     "secretsWindowHistory": ["computer"],
+    "secretsWindowImported": ["computer"],
     "secretsWindowReplaced": ["computer", "secret"],
     "sentFilePasted": [],
     "sentPictureGone": [],
@@ -231951,6 +232735,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsForgetRemovesThere": ["mac"],
     "settingsSecretsForgottenThere": ["mac"],
     "settingsSecretsHistoryExported": [],
+    "settingsSecretsImport": [],
+    "settingsSecretsImportChanged": ["names"],
+    "settingsSecretsImportDone": ["count"],
+    "settingsSecretsImportEverywhere": [],
+    "settingsSecretsImportFile": [],
+    "settingsSecretsImportKeep": [],
+    "settingsSecretsImportNote": [],
+    "settingsSecretsImportPicks": [],
+    "settingsSecretsImportPlace": [],
+    "settingsSecretsImportPlaceNote": [],
+    "settingsSecretsImportUpdateThere": ["mac"],
+    "settingsSecretsImporting": [],
     "settingsSecretsKeptDecisionModels": [],
     "settingsSecretsKeptForProgram": [],
     "settingsSecretsKeptLeftOver": [],
@@ -241364,6 +242160,21 @@ ${FRAME_KEYBOARD_SCRIPT}
       keys: [],
       get searchWords() {
         return searchWords(commandSecretsMoveWords());
+      },
+      section: "secrets"
+    },
+    // Opens Settings → Secrets and presses Import from a .env file; no default key.
+    "secrets.import-env": {
+      get label() {
+        return commandSecretsImport();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandSecretsImportWords());
       },
       section: "secrets"
     },

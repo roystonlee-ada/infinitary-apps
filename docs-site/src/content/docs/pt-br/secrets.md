@@ -20,6 +20,8 @@ source:
     "b52e6b6584befbef"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
+  "#import-secrets-from-a-env-file":
+    "9a71aa7b74f3cf57"
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
@@ -203,6 +205,24 @@ O cartão continua aparecendo no computador onde seu imediato mora, com uma linh
 Quando você escolhe **Trazer para Segredos**, esse computador executa o comando e envia só os segredos que você marcou, uma vez, pela conexão entre seus computadores.
 **Ler** envia uma vez cada valor que o arquivo contém, para que o cartão possa listar os nomes, e Segredos continua guardando só o que você marcar.
 Quando esse comando precisa de uma chave que o Segredos guarda, você confirma do mesmo jeito, e o Infinitary envia a chave para esse computador só para essa execução.
+
+## Importar segredos de um arquivo .env {#import-secrets-from-a-env-file}
+
+Para copiar muitos segredos de um arquivo .env de uma vez, sem tripulante:
+
+1. Escolha **Importar de um arquivo .env** em Ajustes → Segredos, ou **Importar segredos de um arquivo .env** na busca de comandos.
+2. Escolha o arquivo na caixa de diálogo Abrir do seu computador.
+3. Confira o local, marque cada segredo que quer guardar e escolha **Importar**.
+
+O Infinitary lê o arquivo sozinho e guarda só o que você marcar.
+Nenhum tripulante nem modelo vê um valor, e o arquivo nunca é alterado.
+O local começa como o projeto cuja pasta contém o arquivo, ou **Em todo lugar** para um arquivo fora de qualquer projeto; é um rótulo que distingue dois segredos com o mesmo nome e não limita quais tarefas podem usá-los.
+Um nome que você já guarda nesse local chega desmarcado e diz qual versão substituiria.
+Um nome com valor vazio, grande demais, que não é texto ou criptografado com dotenvx não pode ser marcado.
+Cada segredo recebe uma referência feita do seu nome, como `OPENAI_API_KEY` em `openai-api-key`.
+O histórico de uso lista uma entrada que nomeia o arquivo e as referências.
+
+Em uma janela de outro dos seus computadores, a caixa de diálogo e o arquivo são desse computador, e os valores marcados viajam uma vez pela conexão entre os seus computadores.
 
 ## Chaves das suas integrações {#keys-for-your-integrations}
 

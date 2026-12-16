@@ -20,6 +20,8 @@ source:
     "b52e6b6584befbef"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
+  "#import-secrets-from-a-env-file":
+    "9a71aa7b74f3cf57"
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
@@ -221,7 +223,6 @@ Cada secreto recibe una referencia hecha con su nombre, como `OPENAI_API_KEY` co
 El historial de uso enumera una entrada que nombra el archivo y las referencias.
 
 En una ventana de otra de tus computadoras, el diálogo y el archivo son de esa computadora, y los valores marcados viajan una vez por la conexión entre tus computadoras.
-**Importar de un archivo .env** está desactivado donde **Agregar secreto** lo está.
 
 ## Claves de tus integraciones {#keys-for-your-integrations}
 

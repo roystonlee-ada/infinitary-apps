@@ -20,6 +20,8 @@ source:
     "b52e6b6584befbef"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
+  "#import-secrets-from-a-env-file":
+    "9a71aa7b74f3cf57"
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
@@ -203,6 +205,24 @@ La carte s’affiche toujours sur l’ordinateur où vit votre second, avec une 
 Quand vous choisissez **Importer dans Secrets**, cet ordinateur exécute la commande et n’envoie que les secrets que vous avez cochés, une seule fois, par la connexion entre vos ordinateurs.
 **Le lire** envoie une fois chaque valeur que contient le fichier, pour que la carte puisse lister leurs noms, et Secrets ne garde toujours que ce que vous cochez.
 Quand cette commande a besoin d’une clé que Secrets conserve, vous confirmez de la même façon, et Infinitary envoie la clé à cet ordinateur pour cette seule exécution.
+
+## Importer des secrets depuis un fichier .env {#import-secrets-from-a-env-file}
+
+Pour copier beaucoup de secrets d’un fichier .env d’un coup, sans équipier :
+
+1. Choisissez **Importer depuis un fichier .env** dans Réglages → Secrets, ou **Importer des secrets depuis un fichier .env** dans la recherche de commandes.
+2. Choisissez le fichier dans la boîte de dialogue Ouvrir de votre ordinateur.
+3. Vérifiez l’emplacement, cochez chaque secret à conserver et choisissez **Importer**.
+
+Infinitary lit le fichier lui-même et ne conserve que ce que vous cochez.
+Aucun équipier ni modèle ne voit une valeur, et le fichier n’est jamais modifié.
+L’emplacement commence par le projet dont le dossier contient le fichier, ou **Partout** pour un fichier hors de tout projet ; c’est une étiquette qui distingue deux secrets de même nom et ne limite pas les tâches qui peuvent les utiliser.
+Un nom que vous conservez déjà à cet emplacement arrive décoché et indique la version qu’il remplacerait.
+Un nom dont la valeur est vide, trop grande, non textuelle ou chiffrée par dotenvx ne peut pas être coché.
+Chaque secret reçoit une référence tirée de son nom, comme `OPENAI_API_KEY` en `openai-api-key`.
+L’historique d’utilisation liste une entrée qui nomme le fichier et les références.
+
+Dans une fenêtre sur un autre de vos ordinateurs, la boîte de dialogue et le fichier sont ceux de cet ordinateur, et les valeurs cochées transitent une fois par la connexion entre vos ordinateurs.
 
 ## Les clés de vos intégrations {#keys-for-your-integrations}
 

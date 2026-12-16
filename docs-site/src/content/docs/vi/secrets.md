@@ -20,6 +20,8 @@ source:
     "b52e6b6584befbef"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
+  "#import-secrets-from-a-env-file":
+    "9a71aa7b74f3cf57"
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
@@ -203,6 +205,24 @@ Thẻ vẫn xuất hiện trên máy tính nơi thuyền phó của bạn đang 
 Khi bạn chọn **Đưa vào Bí mật**, máy tính đó chạy lệnh và chỉ gửi những bí mật bạn đã đánh dấu, một lần, qua kết nối giữa các máy tính của bạn.
 **Đọc tệp** gửi mọi giá trị trong tệp một lần, để thẻ có thể liệt kê tên của chúng, và Bí mật vẫn chỉ giữ những gì bạn đánh dấu.
 Khi lệnh đó cần một khóa mà Bí mật đang giữ, bạn xác nhận theo cùng cách đó, và Infinitary gửi khóa đến máy tính đó chỉ cho đúng một lần chạy ấy.
+
+## Nhập bí mật từ tệp .env {#import-secrets-from-a-env-file}
+
+Để sao chép nhiều bí mật từ một tệp .env cùng lúc mà không cần thành viên phi hành đoàn:
+
+1. Chọn **Nhập từ tệp .env** trong Cài đặt → Bí mật, hoặc **Nhập bí mật từ tệp .env** trong tìm kiếm lệnh.
+2. Chọn tệp trong hộp thoại Mở của máy tính bạn.
+3. Kiểm tra nơi dùng, đánh dấu từng bí mật cần lưu và chọn **Nhập**.
+
+Infinitary tự đọc tệp và chỉ lưu những gì bạn đánh dấu.
+Không thành viên phi hành đoàn hay mô hình nào thấy giá trị, và tệp không bao giờ bị thay đổi.
+Nơi dùng bắt đầu là dự án có thư mục chứa tệp, hoặc **Mọi nơi** với tệp nằm ngoài mọi dự án; đó là nhãn giúp phân biệt hai bí mật cùng tên và không giới hạn tác vụ nào được dùng chúng.
+Một tên bạn đã lưu ở nơi đó sẽ xuất hiện chưa được đánh dấu và cho biết phiên bản sẽ bị thay thế.
+Không thể đánh dấu tên có giá trị trống, quá lớn, không phải văn bản hoặc được dotenvx mã hóa.
+Mỗi bí mật nhận một tham chiếu tạo từ tên của nó, như `OPENAI_API_KEY` thành `openai-api-key`.
+Lịch sử sử dụng liệt kê một mục nêu tên tệp và các tham chiếu.
+
+Trong cửa sổ trên một máy tính khác của bạn, hộp thoại và tệp thuộc về máy tính đó, và các giá trị đã đánh dấu được gửi một lần qua kết nối giữa các máy tính của bạn.
 
 ## Khóa cho các tích hợp của bạn {#keys-for-your-integrations}
 

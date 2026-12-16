@@ -20,6 +20,8 @@ source:
     "b52e6b6584befbef"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
+  "#import-secrets-from-a-env-file":
+    "9a71aa7b74f3cf57"
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
@@ -203,6 +205,24 @@ Die Karte erscheint trotzdem auf dem Computer, auf dem dein erster Offizier lebt
 Wenn du **In Geheimnisse übernehmen** wählst, führt dieser Computer den Befehl aus und schickt nur die angehakten Geheimnisse einmal über die Verbindung zwischen deinen Computern.
 **Datei lesen** schickt jeden Wert der Datei einmal, damit die Karte ihre Namen auflisten kann, und Geheimnisse behält trotzdem nur, was du anhakst.
 Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestätigst du das genauso, und Infinitary schickt den Schlüssel nur für diesen einen Lauf an diesen Computer.
+
+## Geheimnisse aus einer .env-Datei importieren {#import-secrets-from-a-env-file}
+
+So kopierst du viele Geheimnisse auf einmal aus einer .env-Datei, ganz ohne Crewmitglied:
+
+1. Wähle **Aus einer .env-Datei importieren** in Einstellungen → Geheimnisse oder **Geheimnisse aus einer .env-Datei importieren** in der Befehlssuche.
+2. Wähle die Datei im Öffnen-Dialog deines Computers.
+3. Prüfe den Ort, hake jedes Geheimnis an, das gespeichert werden soll, und wähle **Importieren**.
+
+Infinitary liest die Datei selbst und speichert nur, was du angehakt hast.
+Kein Crewmitglied und kein Modell sieht einen Wert, und die Datei wird nie verändert.
+Der Ort beginnt als das Projekt, dessen Ordner die Datei enthält, oder **Überall** für eine Datei außerhalb jedes Projekts; er ist eine Bezeichnung, die zwei Geheimnisse mit demselben Namen unterscheidet, und schränkt nicht ein, welche Aufgaben sie nutzen dürfen.
+Ein Name, den du an diesem Ort schon hast, erscheint nicht angehakt und nennt die Version, die er ersetzen würde.
+Ein Name mit leerem, zu großem, nicht textlichem oder mit dotenvx verschlüsseltem Wert lässt sich nicht anhaken.
+Jedes Geheimnis bekommt eine Referenz aus seinem Namen, etwa `OPENAI_API_KEY` als `openai-api-key`.
+Der Nutzungsverlauf zeigt einen Eintrag mit der Datei und den Referenzen.
+
+In einem Fenster auf einem anderen deiner Computer gehören Dialog und Datei zu diesem Computer, und die angehakten Werte laufen einmal über die Verbindung zwischen deinen Computern.
 
 ## Schlüssel für deine Integrationen {#keys-for-your-integrations}
 
