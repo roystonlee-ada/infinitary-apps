@@ -58,7 +58,7 @@ describe("the step-up verdict (intent: INA-13, at 2 signals, bounded, never prem
     expect(troubleVerdict(second, twice, false)).toEqual({ kind: "escalate", tier: "high" });
     const spent: Attempt = {
       ...second,
-      shape: { ...second.shape!, escalation: { from: "FM-1", attempt: 2, floor: "high" } },
+      shape: { ...shape, escalation: { from: "FM-1", attempt: 2, floor: "high" } },
     };
     expect(troubleVerdict(spent, twice, false)).toEqual({ kind: "ceiling" });
   });
