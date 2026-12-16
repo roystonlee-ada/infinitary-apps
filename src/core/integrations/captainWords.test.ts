@@ -37,7 +37,7 @@ function models(
     decide: async (caller, state, questions) => {
       asked.push({ use: caller.use, state, question: questions.words as DecisionQuestion });
       return {
-        words: { outcome: "answered", version: "cw3", ...answer } as DecisionAnswer,
+        words: { outcome: "answered", version: "cw4", ...answer } as DecisionAnswer,
       };
     },
   };
