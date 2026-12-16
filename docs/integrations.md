@@ -181,7 +181,7 @@ The question reads only what the captain typed, never the crewmate's reason, a t
 The messages are listed oldest first by when the captain typed them, a repeated message counting at its latest time, so the last one is his current message and a later "stop" comes after the approval it cancels.
 It is not asked with no words, with more than twenty messages (the oldest are left out), or when one message is longer than 8,000 characters, since a limit may sit at its end.
 A production rule is a direction the captain wrote, such as "change a LaunchDarkly production flag only when my current message approves that exact flag"; the question applies it, so a message naming only a test environment never covers production, and one naming every client never covers a change to one.
-It answers `inside`, `outside` or `unsure` under the same 15-second deadline (`INSIDE_JOB_DEADLINE_MS`); on `inside` a second question names the one message or direction the approval rests on, and an unclear source raises the card.
+One answer, under the same 15-second deadline (`INSIDE_JOB_DEADLINE_MS`), either names the one message or direction that approves exactly the call, or says `outside` or `unsure`; an answer that names no message or direction raises the card.
 An answer counts only while the switch is on and untouched since the screening began.
 Then the connection, the action's signature, its switch, the input and a Not now are read again, the call runs once and keeps no yes, and one line on the task's timeline names the action, the exact input and the message or direction it ran on, quoted, and how it ended.
 `outside`, `unsure`, a failed call, no answer in time or any failed check raise the card as before.

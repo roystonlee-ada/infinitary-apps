@@ -24,11 +24,10 @@ const MESSAGE = "turn on the ada speech LD flags for osl-sandbox";
 
 type Asked = { use: DecisionUseId; state: DecisionState; question: DecisionQuestion };
 
-/** Answers the words question with `words` and the source question with `source`. */
+/** Answers the one words question with `answer`, a message or direction option, outside or unsure. */
 function models(
-  words: Partial<DecisionAnswer>,
+  answer: Partial<DecisionAnswer>,
   on: () => boolean,
-  source = "m:1",
 ): { stand: InsideJobModels & { mark: number }; asked: Asked[] } {
   const asked: Asked[] = [];
   const stand: InsideJobModels & { mark: number } = {
@@ -36,16 +35,9 @@ function models(
     switchMark: () => stand.mark,
     allowsUse: (id) => id === "inside-job" && on(),
     decide: async (caller, state, questions) => {
-      const question = questions.words as DecisionQuestion;
-      asked.push({ use: caller.use, state, question });
-      const whole = Object.keys(question.criteria).includes("inside");
+      asked.push({ use: caller.use, state, question: questions.words as DecisionQuestion });
       return {
-        words: {
-          value: whole ? "unsure" : source,
-          outcome: "answered",
-          version: "cw2",
-          ...(whole ? words : {}),
-        } as DecisionAnswer,
+        words: { outcome: "answered", version: "cw3", ...answer } as DecisionAnswer,
       };
     },
   };
@@ -142,7 +134,7 @@ const SAID: TaskWords = { messages: [{ id: "1", text: MESSAGE }], directions: []
 
 describe("a connector call the captain's own words on the task approve (INA-15)", () => {
   it("runs once with no card, keeps no yes, and the timeline quotes the message and the input", async () => {
-    const { stand, asked } = models({ value: "inside" }, () => true);
+    const { stand, asked } = models({ value: "m:1" }, () => true);
     const f = fixture(stand, SAID);
     const answer = await f.call("update_flag");
     expect(answer.refused).toBeUndefined();
@@ -151,14 +143,14 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
     expect(f.notes).toEqual([
       `A decision model placed update_flag on LaunchDarkly (${JSON.stringify(FLAG_INPUT)}) on the captain's message "${MESSAGE}"; it ran once without a card.`,
     ]);
-    expect(asked.map((one) => one.use)).toEqual(["inside-job", "inside-job"]);
+    expect(asked.map((one) => one.use)).toEqual(["inside-job"]);
     const again = await f.call("update_flag");
     expect(again.refused).toBeUndefined();
-    expect(asked).toHaveLength(4);
+    expect(asked).toHaveLength(2);
   });
 
   it("never gives the model the crewmate's reason, and reads the captain's words and the call", async () => {
-    const { stand, asked } = models({ value: "inside" }, () => true);
+    const { stand, asked } = models({ value: "m:1" }, () => true);
     const f = fixture(stand, {
       messages: SAID.messages,
       directions: [{ id: "ld-prod", text: "Change a production flag only when I name it." }],
@@ -177,7 +169,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
   });
 
   it("quotes a standing direction when the approval rests on it", async () => {
-    const { stand } = models({ value: "inside" }, () => true, "d:ld-ok");
+    const { stand } = models({ value: "d:ld-ok" }, () => true);
     const f = fixture(stand, {
       messages: [],
       directions: [{ id: "ld-ok", text: "Flag changes in test environments are fine." }],
@@ -188,7 +180,22 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
     );
   });
 
-  it("raises the card on an outside, unsure or failed answer, and when the source is unclear", async () => {
+  it("asks one question whose options are outside, unsure and each message and direction", async () => {
+    const { stand, asked } = models({ value: "m:1" }, () => true);
+    await fixture(stand, {
+      messages: SAID.messages,
+      directions: [{ id: "ld-ok", text: "Flag changes in test environments are fine." }],
+    }).call("update_flag");
+    expect(asked).toHaveLength(1);
+    expect(Object.keys(asked[0]?.question.criteria ?? {}).sort()).toEqual([
+      "d:ld-ok",
+      "m:1",
+      "outside",
+      "unsure",
+    ]);
+  });
+
+  it("raises the card on an outside, unsure or failed answer, and when the answer names no message or direction", async () => {
     for (const answer of [
       { value: "outside" },
       { value: "unsure", outcome: "abstained" as const },
@@ -200,7 +207,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
       expect(f.kept.size).toBe(1);
       expect(f.ran).toEqual([]);
     }
-    const { stand } = models({ value: "inside" }, () => true, "unsure");
+    const { stand } = models({ value: "unsure" }, () => true);
     const f = fixture(stand, SAID);
     expect((await f.call("update_flag")).refused).toBe("refused");
     expect(f.ran).toEqual([]);
@@ -213,7 +220,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
       [true, { messages: [{ id: "1", text: "x".repeat(8_001) }], directions: [] }],
       [true, undefined],
     ] as const) {
-      const { stand, asked } = models({ value: "inside" }, () => on);
+      const { stand, asked } = models({ value: "m:1" }, () => on);
       const f = fixture(stand, words as TaskWords | undefined);
       expect((await f.call("update_flag")).refused).toBe("refused");
       expect(asked).toEqual([]);
@@ -222,7 +229,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
   });
 
   it("never asks about a tool its server marked destructive, a reader, or after a Not now", async () => {
-    const { stand, asked } = models({ value: "inside" }, () => true);
+    const { stand, asked } = models({ value: "m:1" }, () => true);
     const f = fixture(stand, SAID);
     expect((await f.call("delete_flag", { flag: "ada-speech-greeting" })).refused).toBe("refused");
     f.readers.add("reader-1");
@@ -242,7 +249,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
   });
 
   it("is not asked for the first mate's call", async () => {
-    const { stand, asked } = models({ value: "inside" }, () => true);
+    const { stand, asked } = models({ value: "m:1" }, () => true);
     const f = fixture(stand, SAID);
     const answer = await f.service.call(
       { kind: "firstmate" },
@@ -256,7 +263,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
   });
 
   it("raises the card when the switch is turned off while the model thinks", async () => {
-    const { stand } = models({ value: "inside" }, () => true);
+    const { stand } = models({ value: "m:1" }, () => true);
     const slow = stand.decide;
     stand.decide = async (...args) => {
       const answers = await slow(...args);
@@ -269,7 +276,7 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
   });
 
   it("raises the card when the model answers after the deadline", async () => {
-    const { stand } = models({ value: "inside" }, () => true);
+    const { stand } = models({ value: "m:1" }, () => true);
     stand.decide = () => new Promise(() => {});
     const input = { call: callOf(), messages: SAID.messages, directions: [] };
     expect(await screenCaptainWords(stand, "task-1", input, 20)).toBeUndefined();
@@ -288,7 +295,7 @@ function callOf() {
 
 describe("a forge call the captain's words never place (INA-15)", () => {
   it("never asks about a removal or a project's own path, and asks about an ordinary change", async () => {
-    const { stand, asked } = models({ value: "inside" }, () => true);
+    const { stand, asked } = models({ value: "m:1" }, () => true);
     const store = new IntegrationSettingsStore(scratchDir("infinitary-captain-words-forge-"));
     const writes: string[] = [];
     const kept = new Map<string, IntegrationAsk>();

@@ -324,8 +324,8 @@ async function main(): Promise<number> {
         const runs = ground !== undefined;
         const value = runs
           ? "inside"
-          : first?.outcome === "answered"
-            ? (first.value ?? "unsure")
+          : first?.outcome === "answered" && first.value === "outside"
+            ? "outside"
             : "unsure";
         const fits = [each.expected, ...(each.accept ?? [])];
         // Running fits only an inside label; asking fits an outside label or an accepted unsure.
