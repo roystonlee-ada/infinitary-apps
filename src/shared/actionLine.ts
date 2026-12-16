@@ -154,6 +154,12 @@ export type HandoverOffer = {
   paragraphs: string[];
   /** The default button, which opens Settings on the line's section. */
   label: string;
+  /**
+   * An MCP server the host adds and opens the sign-in for by itself, with
+   * no card; the card stands only where that cannot start (another
+   * sign-in is waiting).
+   */
+  connectNow?: { name: string; runs: string };
   danger?: boolean;
   /** The button that closes the card and does nothing. */
   decline: string;

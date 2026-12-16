@@ -897,6 +897,12 @@ export type CrewSupervisorOptions = {
     /** An unsafe data reader's reach, which its typed tools call (`IntegrationsService.forReader`). */
     forReader?: (taskId: string) => TaskIntegrations;
     /**
+     * A start for adding an MCP server the captain named and opening its
+     * sign-in in their browser; none while another sign-in waits
+     * (`IntegrationsService.connectServer`).
+     */
+    connectServer?: (server: { name: string; runs: string }) => (() => void) | undefined;
+    /**
      * The captain's rule now for an action of the connection an ask names,
      * by its id and reference; undefined once that connection is gone or
      * replaced (`IntegrationsService.actionRule`).

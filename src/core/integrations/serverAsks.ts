@@ -31,10 +31,22 @@ const askSchema = z.object({
 export type ServerAsk = z.infer<typeof askSchema>;
 
 /** What a crewmate's ask names: the server and why the task needs it. */
-export type ServerAskInput = { name: string; runs: string; reason: string };
+export type ServerAskInput = {
+  name: string;
+  runs: string;
+  reason: string;
+  /** The host connects and opens the sign-in itself, so the ask raises no card. */
+  signInNow?: boolean;
+};
 
 /** What a crewmate's ask answers: the card it waits on, or that its sign-in already started. */
-export type ServerAskAnswer = { card?: string; joined: boolean; signingIn: boolean };
+export type ServerAskAnswer = {
+  card?: string;
+  joined: boolean;
+  signingIn: boolean;
+  /** This ask is the one that starts the sign-in; later asks for the address only wait on it. */
+  begin: boolean;
+};
 
 /**
  * What came of an MCP server the person's form added (`IntegrationsService.add`):

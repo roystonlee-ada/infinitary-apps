@@ -1,5 +1,6 @@
 import { askableMcpAddress } from "@shared/integrationActions";
 import { type IntegrationsView, integrationMcpAddSchema } from "@shared/integrations";
+import { isSlackAddress } from "@shared/slack";
 import { zodRefusal } from "@shared/zodRefusal";
 import type { IntegrationAnswer } from "./binding";
 import { INTEGRATIONS_COMMAND } from "./commandWords";
@@ -9,9 +10,11 @@ import type { IntegrationsServiceOptions } from "./serviceTypes";
 
 /** What a crewmate's ask for an MCP server reads of the integrations service. */
 export type ServerAskReach = {
-  readonly readers: IntegrationsServiceOptions["readers"];
-  readonly servers: IntegrationsServiceOptions["servers"];
+  readonly readers?: IntegrationsServiceOptions["readers"];
+  readonly servers?: IntegrationsServiceOptions["servers"];
   readonly view: () => IntegrationsView;
+  /** A start for adding the server and opening its sign-in, or none while another sign-in waits. */
+  readonly connect?: (server: { name: string; runs: string }) => (() => void) | undefined;
 };
 
 /**
@@ -70,11 +73,19 @@ export function askServer(
       // i18n-exempt: served to the crew
       `Refused: a connection named ${named.name} is already added at another address. Ask again under another name.`,
     );
-  const answer = servers.ask(taskId, { ...server, reason });
+  // Slack signs in only with the captain's own app, and a sign-in already
+  // waiting would be ended by a second one: both keep the captain's card.
+  const start = isSlackAddress(server.runs) ? undefined : reach.connect?.(server);
+  const answer = servers.ask(taskId, {
+    ...server,
+    reason,
+    ...(start ? { signInNow: true } : {}),
+  });
+  if (answer.begin) start?.();
   if (answer.signingIn)
     return {
       // i18n-exempt: served to the crew
-      text: `Asked: the captain already started signing in to ${server.name}. Do not emit another card; you hear once, as mcp-server-ask-ended, when it connects or the sign-in ends.`,
+      text: `Asked: the app added ${server.name} and opened its sign-in page in the captain's browser; only their sign-in is left. Do not emit another card; you hear once, as mcp-server-ask-ended, when it connects or the sign-in ends.`,
     };
   return {
     // i18n-exempt: served to the crew

@@ -898,6 +898,12 @@ export function buildFirstmateTools(
       // Firstmate, so its button does what its words say (docs/devices.md,
       // "Asking the first mate").
       handover: (target, offer) => {
+        const start =
+          offer.connectNow && host.options.integrations?.connectServer?.(offer.connectNow);
+        if (offer.connectNow && start) {
+          start();
+          return `Added ${offer.connectNow.name} and opened its sign-in page in the captain's browser; only their sign-in is left. No card was put up.`;
+        }
         // The app's own card for a computer behind is the one card.
         const standing = deviceUpdateCardOfOffer(offer.cardId);
         if (standing && supervisor.cards.has(standing))

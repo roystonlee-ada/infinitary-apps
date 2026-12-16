@@ -4,8 +4,8 @@
       "id": "integration-server-ask",
       "kind": "feature",
       "area": "cards",
-      "title": "A crewmate can ask you to add an MCP server, and one click signs in",
-      "body": "When a crewmate's work needs an MCP server you have not connected, it can now ask for it instead of stopping. A card shows the task, the server's full address and why it is needed. Connect and sign in opens the form filled in and starts the sign-in in your browser at once; your first mate's card for a server does the same, so you no longer press Connect again. The crewmate carries on once the server connects, and hears it if you choose Not now, cancel, or the sign-in fails or times out. Later asks for the same server join the same card.",
+      "title": "A crewmate can ask for an MCP server, and the app opens its sign-in for you",
+      "body": "When a crewmate's work needs an MCP server you have not connected, it can now ask for it instead of stopping. The app adds the server and opens its sign-in page in your browser by itself, with no card to click; only your sign-in is left. Your first mate does the same when you give it a server address. The crewmate carries on once the server connects, and hears it if the sign-in is cancelled, fails or times out. Slack, which needs an app of your own, and any ask made while another sign-in waits still show a card.",
       "picture": {
         "dark": "integration-server-ask-dark.webp",
         "light": "integration-server-ask-light.webp",

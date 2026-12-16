@@ -85,6 +85,7 @@ export class ServerAsks {
     const key = serverAddressKey(input.runs);
     const others = store.forKey(key).filter((ask) => ask.task !== taskId);
     const own = store.forKey(key).find((ask) => ask.task === taskId);
+    const waitingOnSignIn = store.forKey(key).some((ask) => ask.state === "signing-in");
     const ask: ServerAsk = own
       ? { ...own, name: input.name, reason: input.reason }
       : {
@@ -95,7 +96,7 @@ export class ServerAsks {
           key,
           reason: input.reason,
           at: this.options.now?.() ?? Date.now(),
-          state: others.some((other) => other.state === "signing-in") ? "signing-in" : "asked",
+          state: waitingOnSignIn || input.signInNow ? "signing-in" : "asked",
         };
     store.keep(ask);
     const card = this.draw(key);
@@ -103,6 +104,7 @@ export class ServerAsks {
       ...(card ? { card } : {}),
       joined: own !== undefined || others.length > 0,
       signingIn: ask.state === "signing-in",
+      begin: ask.state === "signing-in" && !waitingOnSignIn,
     };
   }
 

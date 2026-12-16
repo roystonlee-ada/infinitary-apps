@@ -1131,11 +1131,17 @@ Do not repeat this call; read ${name} to check what happened first.`
       ahead: (rows) => this.ahead(taskId, rows),
       add: async (name, runs, reason) =>
         askServer(
-          { readers: this.options.readers, servers: this.options.servers, view: () => this.view() },
+          { ...this.options, view: () => this.view(), connect: (one) => this.connectServer(one) },
           taskId,
           { name, runs, reason },
         ),
     };
+  }
+
+  /** A start for adding an MCP server and opening its sign-in; none while another sign-in waits. */
+  connectServer(server: { name: string; runs: string }): (() => void) | undefined {
+    if (this.signingIn) return undefined;
+    return () => void this.add("mcp", server, true).catch(() => undefined);
   }
 
   /**

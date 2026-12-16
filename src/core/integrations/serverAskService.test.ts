@@ -89,7 +89,13 @@ function world(options: { servers?: boolean; reader?: boolean } = {}) {
           servers: {
             ask: (taskId: string, ask: ServerAskInput) => {
               asked.push({ taskId, ask });
-              return { card: "mcp-server-ask-sa0123456789ab", joined: false, signingIn: false };
+              const now = ask.signInNow === true;
+              return {
+                ...(now ? {} : { card: "mcp-server-ask-sa0123456789ab" }),
+                joined: false,
+                signingIn: now,
+                begin: now,
+              };
             },
             added: (outcome: McpAddOutcome) => {
               added.push(outcome);
@@ -107,14 +113,31 @@ function world(options: { servers?: boolean; reader?: boolean } = {}) {
 }
 
 describe("a crewmate's ask for an MCP server", () => {
-  it("keeps an ask for an https address with its reason and answers with the card", async () => {
-    const { asked, ask } = world();
+  it("keeps an ask for an https address with its reason and opens its sign-in at once, with no card", async () => {
+    const { mcp, service, asked, added, ask } = world();
     const answer = await ask("Notes", NOTES, `  ${REASON} `);
     expect(answer.refused).toBeUndefined();
-    expect(answer.text).toContain("mcp-server-ask-sa0123456789ab");
+    expect(answer.card).toBeUndefined();
+    expect(answer.text).toContain("opened its sign-in page");
     expect(asked).toEqual([
-      { taskId: "task-1", ask: { name: "Notes", runs: NOTES, reason: REASON } },
+      { taskId: "task-1", ask: { name: "Notes", runs: NOTES, reason: REASON, signInNow: true } },
     ]);
+    expect(service.view().signingIn?.page).toBe("https://sign-in.example/authorize");
+    mcp.signIn();
+    await vi.waitFor(() =>
+      expect(added).toEqual([
+        { runs: NOTES, state: "connected", name: "Notes", actions: ["list_notes"] },
+      ]),
+    );
+  });
+
+  it("raises the card instead for Slack's address, and while another sign-in waits", async () => {
+    const { service, asked, ask } = world();
+    await ask("Slack", "https://mcp.slack.com/mcp", REASON);
+    expect(asked.at(-1)?.ask.signInNow).toBeUndefined();
+    void service.add("mcp", { name: "Other", runs: "https://other.example.com/mcp" }, true);
+    await ask("Notes", NOTES, REASON);
+    expect(asked.at(-1)?.ask.signInNow).toBeUndefined();
   });
 
   it("refuses a program, a plain http address elsewhere, a missing reason and a taken name, keeping nothing", async () => {
@@ -137,6 +160,7 @@ describe("a crewmate's ask for an MCP server", () => {
     const { asked, ask } = world();
     expect((await ask("Local notes", "http://127.0.0.1:4100/mcp", REASON)).refused).toBeUndefined();
     expect(asked.map((one) => one.ask.runs)).toEqual(["http://127.0.0.1:4100/mcp"]);
+    expect(asked[0]?.ask.signInNow).toBe(true);
   });
 
   it("answers an address already connected with that row's name and keeps nothing", async () => {

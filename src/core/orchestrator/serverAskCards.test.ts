@@ -132,6 +132,30 @@ describe("a crewmate's ask for an MCP server", () => {
     expect(cards()).toEqual([]);
   });
 
+  it("an ask the host signs in for raises no card and ends once on the connection", async () => {
+    const { h, crewmate, commission, cards } = await world();
+    const taskId = await commission("Summarise the meeting notes");
+    const since = crewmate.promptCalls.length;
+    const asked = h.supervisor.serverAsks.ask(taskId, {
+      name: "Notes",
+      runs: NOTES,
+      reason: REASON,
+      signInNow: true,
+    });
+    expect(asked).toMatchObject({ joined: false, signingIn: true, begin: true });
+    expect(cards()).toEqual([]);
+    const second = h.supervisor.serverAsks.ask(taskId, {
+      name: "Notes",
+      runs: NOTES,
+      reason: REASON,
+      signInNow: true,
+    });
+    expect(second.begin).toBe(false);
+    h.supervisor.serverAsks.added({ runs: NOTES, state: "connected", name: "Notes", actions: [] });
+    await idle(crewmate, taskId);
+    expect(told(crewmate, since)).toHaveLength(1);
+  });
+
   it("Not now ends every ask on its card with one wake each, and the card goes", async () => {
     const { h, crewmate, commission, cards, store } = await world();
     const taskId = await commission("Summarise the meeting notes");
