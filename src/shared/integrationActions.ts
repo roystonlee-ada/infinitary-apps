@@ -40,24 +40,60 @@ function mcpOfferCardId(server: { name: string; runs: string }): string {
 }
 
 /**
+ * Where a card's click on an MCP server lands in Settings: Slack's setup by
+ * the name asked, since Slack signs in only with the team's own app, or the
+ * MCP form filled in, which connects at once. An arrival is capped at 128
+ * characters (`settingsItemSchema`): a longer one opens the setup with
+ * Slack's own name, or the form empty, rather than cut.
+ */
+export function mcpServerArrival(server: { name: string; runs: string }): {
+  section: "integrations";
+  item: string;
+} {
+  if (isSlackAddress(server.runs)) {
+    const slack = `slack?${new URLSearchParams({ name: server.name })}`;
+    return { section: "integrations", item: slack.length <= 128 ? slack : "slack" };
+  }
+  const item = `mcp?${new URLSearchParams({ name: server.name, runs: server.runs })}`;
+  return { section: "integrations", item: item.length <= 128 ? item : "mcp" };
+}
+
+/**
+ * Whether an MCP server at this address can be offered for a sign-in or
+ * asked for by a crewmate: a web address at https, or plain http on this
+ * computer, the way the server's own sign-in is held (`guardedFetch.ts`).
+ * Anything else, a program above all, runs code here and stays the first
+ * mate's `integration-add-mcp`.
+ */
+export function askableMcpAddress(runs: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(runs.trim());
+  } catch {
+    return false;
+  }
+  if (url.protocol === "https:") return true;
+  return url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+}
+
+/**
  * The first mate's offer of an MCP server that asks for a sign-in: the
- * captain's click opens the MCP form filled in, and their Connect opens the
- * sign-in page, so the browser never opens from the first mate's turn.
+ * captain's click opens the MCP form filled in, which connects and opens
+ * the sign-in page, so the browser never opens from the first mate's turn.
  */
 function mcpSignInOffer(v: Record<string, unknown>, view: IntegrationsView) {
   const server = integrationMcpAddSchema.parse({ name: v.name, runs: v.runs });
   if (v.host) throw new Error("An MCP server takes no host; its address is runs.");
-  if (!/^https:\/\//i.test(server.runs))
+  if (!askableMcpAddress(server.runs))
     throw new Error(
-      "Only an MCP server at an https address signs in; add a program through integration-add-mcp.",
+      "Only an MCP server at an https address, or plain http on this computer, signs in; add a program through integration-add-mcp.",
     );
   if (view.integrations.some((row) => row.kind === "mcp" && row.name === server.name))
     throw new Error(`An MCP server named ${server.name} is already added; integrations lists it.`);
   if (!view.addable.some((entry) => entry.kind === "mcp"))
     throw new Error("MCP servers cannot be added in this version of the app.");
   // Slack signs in only with the team's own app: its card opens Slack's setup by the name asked.
-  if (isSlackAddress(server.runs)) {
-    const slack = `slack?${new URLSearchParams({ name: server.name })}`;
+  if (isSlackAddress(server.runs))
     return {
       cardId: mcpOfferCardId(server),
       title: m.integrationsMcpAdd({ name: server.name }),
@@ -67,19 +103,15 @@ function mcpSignInOffer(v: Record<string, unknown>, view: IntegrationsView) {
       ],
       label: m.integrationsMcpOfferButton(),
       decline: m.integrationsMcpOfferNotNow(),
-      // A name too long for the arrival opens the setup with Slack's own.
-      arrival: { section: "integrations", item: slack.length <= 128 ? slack : "slack" },
+      arrival: mcpServerArrival(server),
     };
-  }
-  const item = `mcp?${new URLSearchParams({ name: server.name, runs: server.runs })}`;
   return {
     cardId: mcpOfferCardId(server),
     title: m.integrationsMcpAdd({ name: server.name }),
     paragraphs: [m.integrationsMcpOfferBody({ name: server.name }), m.integrationsMcpOfferOpen()],
-    label: m.integrationsMcpOfferButton(),
+    label: m.integrationsMcpConnectAndSignIn(),
     decline: m.integrationsMcpOfferNotNow(),
-    // An address too long for the arrival opens the form empty rather than cut.
-    arrival: { section: "integrations", item: item.length <= 128 ? item : "mcp" },
+    arrival: mcpServerArrival(server),
   };
 }
 

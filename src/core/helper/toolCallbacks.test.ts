@@ -261,3 +261,51 @@ describe("asking ahead from a computer that runs work", () => {
     }
   });
 });
+
+// docs/integrations.md, "On a computer that runs work": an ask for an MCP
+// server goes to the home only when the home lists the
+// integrations-ask-server change, whose card and sign-in stay there.
+describe("asking for an MCP server from a computer that runs work", () => {
+  const runs = "https://notes.example.com/mcp";
+  const reason = "The brief asks for the meeting notes kept in Notes.";
+  function asksRecording() {
+    const asked: { channel: string; fields: Record<string, unknown> }[] = [];
+    const asks: TaskAsks = {
+      task: TASK,
+      call: async (channel, fields) => {
+        asked.push({ channel, fields: fields as Record<string, unknown> });
+        return { text: "Asked: the app raised its card mcp-server-ask-sa0123456789ab." };
+      },
+      withDeadline: (_channel, run, toolSignal) => run(toolSignal ?? new AbortController().signal),
+      log: () => {},
+    };
+    return { asked, asks };
+  }
+
+  it("asks the home that lists the change with the name, address and reason", async () => {
+    const { asked, asks } = asksRecording();
+    const answer = await integrationsCommand(asks, () => ["integrations-ask-server"]).add?.(
+      "Notes",
+      runs,
+      reason,
+    );
+    expect(answer).toMatchObject({
+      text: "Asked: the app raised its card mcp-server-ask-sa0123456789ab.",
+    });
+    expect(asked).toHaveLength(1);
+    expect(asked[0]?.channel).toBe("inf:work:ask-mcp-server");
+    const [request] = workRequests["inf:work:ask-mcp-server"].request.parse([
+      { task: TASK, ...asked[0]?.fields },
+    ]);
+    expect(request.input).toEqual({ name: "Notes", runs, reason });
+  });
+
+  it("refuses without asking a home that does not list the change, or whose changes are unknown", async () => {
+    for (const changes of [() => ["integrations-ask-ahead"], () => null]) {
+      const { asked, asks } = asksRecording();
+      const answer = await integrationsCommand(asks, changes).add?.("Notes", runs, reason);
+      expect(answer?.refused).toBe("refused");
+      expect(asked).toEqual([]);
+    }
+  });
+});

@@ -29,6 +29,7 @@ import {
   mergeApprover,
   NEW_MERGE_OFFER,
 } from "./mergeIssuerWords";
+import type { ServerAskEnded } from "./serverAskCards";
 import type { KindWords, TypedWake, WakeFacts, WakeTask } from "./wakes";
 
 export type DeliveryFacts =
@@ -58,6 +59,8 @@ export type DeliveryFacts =
   | { kind: "secrets-use-ended"; receipt: EndedUseReceipt; restarted?: true }
   /** An ask to keep a secret ended (docs/secrets.md, "Asking to keep a secret"): names and references, never a value. */
   | { kind: "secrets-ask-ended"; ended: SecretAskEnded }
+  /** A crewmate's ask for an MCP server ended (docs/integrations.md, "Asking for a server"). */
+  | { kind: "mcp-server-ask-ended"; ended: ServerAskEnded }
   /** A bring from another tool ended (docs/secrets.md, "Bringing secrets from another tool"): names, references and outcomes, never a value. */
   | { kind: "secrets-bring-ended"; ended: SecretBringEnded }
   | {
@@ -1380,6 +1383,7 @@ export const DELIVERY_WORDS: KindWords<DeliveryFacts> = {
   "secrets-use-ended": (facts) =>
     `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.receipt.request}: ${facts.receipt.state}.${facts.restarted ? ` ${SECRETS_USE_RESTARTED}` : ""}${facts.receipt.exitCode === undefined ? "" : ` The recipient exited with status ${facts.receipt.exitCode}.`} This is a receipt, not permission for another use or an external action.${facts.receipt.state === "unknown" ? " Do not repeat this request; reconcile what happened before depending on it." : ""}`,
   "secrets-ask-ended": (facts) => secretsAskEndedWords(facts.ended),
+  "mcp-server-ask-ended": (facts) => serverAskEndedWords(facts.ended),
   "secrets-bring-ended": (facts) => secretsBringEndedWords(facts.ended),
   // i18n-exempt: the settlement wake served to the first mate
   settled: (facts) =>
@@ -1459,6 +1463,26 @@ function secretsAskEndedWords(ended: SecretAskEnded): string {
     )
     .join("; ");
   return `${lead}: kept in Secrets: ${kept}. Use a secret by its reference; each use still asks the captain unless a saved decision allows it. You never receive a value.`;
+}
+
+export const SERVER_ASK_ENDED_LEAD = "Your ask for the MCP server";
+
+/** How a crewmate's ask for an MCP server ended, in its own words: the server, its actions, or why nothing was added. */
+function serverAskEndedWords(ended: ServerAskEnded): string {
+  const lead = `[fm-op] ${SERVER_ASK_ENDED_LEAD} ${ended.server} at ${ended.runs} (ask ${ended.ask})`;
+  const again =
+    "Do not ask again for the same server unless the captain says to; say in your answer or report that the work still needs it.";
+  if (ended.state === "connected") {
+    const actions = ended.actions?.length ? ended.actions.join(", ") : "none listed yet";
+    return `${lead}: the captain connected it, so your integrations list has it as ${ended.server}, with actions ${actions}. Run \`${INTEGRATIONS_COMMAND} show ${ended.server}\` for their input; each action still asks the captain on the app's card until allowed.`;
+  }
+  if (ended.state === "declined")
+    return `${lead}: the captain chose Not now, and nothing was added. ${again}`;
+  if (ended.state === "cancelled")
+    return `${lead}: the captain cancelled the sign-in, and nothing was added. ${again}`;
+  if (ended.state === "timed-out")
+    return `${lead}: the sign-in page never came back within 15 minutes, and nothing was added. ${again}`;
+  return `${lead}: the sign-in failed, and nothing was added: ${ended.why ?? "no reason given"} ${again}`;
 }
 
 export const SECRETS_BRING_ENDED_LEAD = "Your bring of secrets from another tool";

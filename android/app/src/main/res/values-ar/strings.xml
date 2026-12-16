@@ -2926,6 +2926,7 @@
     <string name="integrationsMcpAdd">إضافة %1$s</string>
     <string name="integrationsMcpBlocked">حظرته مؤسستك</string>
     <string name="integrationsMcpBlockedDetail">لا تسمح سياسة مؤسستك بخادم MCP هذا، لذا لا يبدأ. تبقى مفاتيحه وتسجيل دخوله محفوظة. أزِله، أو اطلب من مؤسستك السماح به.</string>
+    <string name="integrationsMcpConnectAndSignIn">اتصال وتسجيل الدخول</string>
     <string name="integrationsMcpEditCannotConnect">لم يستجب الأمر الجديد كخادم MCP. لم يتغيّر الأمر المحفوظ.</string>
     <string name="integrationsMcpEditChanged">تغيّر الاتصال أثناء الحفظ. افتحه مرة أخرى وأعد المحاولة.</string>
     <string name="integrationsMcpEditCommand">تحرير الأمر</string>
@@ -2948,7 +2949,7 @@
     <string name="integrationsMcpOfferBody">يطلب %1$s تسجيل الدخول، وتُجريه في متصفحك. بعدها تسألك أدواته في بطاقة حتى تختار «مسموح دائمًا».</string>
     <string name="integrationsMcpOfferButton">فتح التكاملات</string>
     <string name="integrationsMcpOfferNotNow">ليس الآن</string>
-    <string name="integrationsMcpOfferOpen">افتح التكاملات: نموذج خادم MCP معبّأ، والاتصال يفتح صفحة تسجيل الدخول.</string>
+    <string name="integrationsMcpOfferOpen">يفتح «اتصال وتسجيل الدخول» نموذج خادم MCP معبّأً ويتصل، فتُفتح صفحة تسجيل الدخول في متصفحك.</string>
     <string name="integrationsMcpOwnApp">استخدم تطبيقًا خاصًا بك</string>
     <string name="integrationsMcpOwnAppCopied">نُسخ</string>
     <string name="integrationsMcpOwnAppCopy">نسخ</string>
@@ -2975,6 +2976,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">لا يشغّل Windows الملف %1$s بمفرده: ضع قبله البرنامج الذي يشغّله، مثل node.exe لملف JavaScript أو python.exe لملف Python.</string>
     <string name="integrationsPlaceChanges">أي إضافة أو تغيير في %1$s</string>
     <string name="integrationsPlaceRemovals">أي حذف في %1$s</string>
+    <string name="integrationsServerAskAddress">العنوان</string>
+    <string name="integrationsServerAskAsked">يطلب عضو الطاقم في «%1$s» إضافة خادم MCP هذا.</string>
+    <string name="integrationsServerAskSignIn">يفتح «اتصال وتسجيل الدخول» صفحة تسجيل الدخول في متصفحك، وتسجّل الدخول هناك. تتابع المهمة عملها حين يتصل %1$s، وتظل أدواته تسألك في بطاقة حتى تختار «مسموح دائمًا».</string>
+    <string name="integrationsServerAskTitle">إضافة %1$s؟</string>
     <string name="integrationsSignInAgain">فتح الصفحة مرة أخرى</string>
     <string name="integrationsSignInCancel">إلغاء</string>
     <string name="integrationsSignInCancelled">أُلغي تسجيل الدخول.</string>

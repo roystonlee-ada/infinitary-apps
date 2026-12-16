@@ -421,7 +421,9 @@ export function IntegrationsTab() {
   };
 
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
-  // filled in; connecting stays the captain's press.
+  // filled in and connects at once: the captain's click on that card is the
+  // press that starts the sign-in (docs/integrations.md, "MCP servers that
+  // sign in"). Settings opened any other way waits for Connect.
   const mcpArrival = useShellStore((s) =>
     s.settingsItem?.section === "integrations" && /^mcp(\?|$)/.test(s.settingsItem.item)
       ? s.settingsItem.item
@@ -431,10 +433,10 @@ export function IntegrationsTab() {
     if (!mcpArrival || !loaded) return;
     useShellStore.getState().clearSettingsItem();
     const asked = new URLSearchParams(mcpArrival.slice("mcp".length));
-    openMcpForm({
-      server: { name: asked.get("name") ?? "", runs: asked.get("runs") ?? "" },
-      go: false,
-    });
+    const server = { name: asked.get("name") ?? "", runs: asked.get("runs") ?? "" };
+    // An address too long for the arrival comes as a bare "mcp": that form
+    // opens empty, its name field focused, and waits for the person.
+    openMcpForm({ server, go: server.name !== "" && server.runs !== "" });
   }, [mcpArrival, loaded, openMcpForm]);
   // A card's Slack (`settingsItem` "slack?name=…") opens Slack's setup; nothing starts before Connect.
   const slackArrival = useShellStore((s) =>

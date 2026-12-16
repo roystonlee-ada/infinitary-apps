@@ -13,7 +13,7 @@ source:
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "f903cfcd02a2132d"
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
@@ -220,6 +220,10 @@ Infinitary 會保留已儲存的金鑰、檢查新程式的動作，並在新程
 如果你取消，Infinitary 不會留下那一列，也不會保存任何金鑰。
 15 分鐘內沒有回來的登入會自行結束，表單會說明登入已逾時。
 為另一個伺服器開啟表單（例如從第二張卡片開啟）時，仍在為上一個伺服器等待的登入會結束。
+
+當你的大副或船員需要一個你還沒連線的伺服器時，會有一張卡片請你新增它，並寫出完整位址和原因。
+**連線並登入** 會開啟已填好的表單並立即連線，所以按這一下瀏覽器就會開啟，你在那裡登入。
+**暫時不要** 不會新增任何東西，提出請求的船員會知道你拒絕了。
 
 **MCP 伺服器** 旁邊的 **Notion**、**Linear** 和 **Atlassian**，按一下就能連結這三項服務。
 

@@ -13,7 +13,7 @@ source:
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "f903cfcd02a2132d"
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
@@ -220,6 +220,10 @@ Une fois que vous avez terminé dans votre navigateur, la nouvelle ligne s’ouv
 Si vous annulez, Infinitary ne garde ni ligne ni clé.
 Une connexion qui ne revient pas dans les 15 minutes prend fin d’elle-même, et le formulaire indique que le délai est dépassé.
 Ouvrir le formulaire pour un autre serveur, par exemple depuis une deuxième carte, met fin à une connexion qui attend encore pour le serveur précédent.
+
+Quand votre second ou un équipier a besoin d’un serveur que vous n’avez pas connecté, une carte vous demande de l’ajouter, avec son adresse complète et la raison.
+**Connecter et se connecter** ouvre le formulaire rempli et se connecte aussitôt : votre navigateur s’ouvre sur ce seul clic, et vous vous y connectez.
+**Pas maintenant** n’ajoute rien, et l’équipier qui l’a demandé apprend que vous avez refusé.
 
 **Notion**, **Linear** et **Atlassian**, à côté de **Serveur MCP**, connectent ces trois services en un seul appui.
 

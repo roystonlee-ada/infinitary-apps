@@ -2305,6 +2305,7 @@ public enum PhoneMessages {
     public static func `integrationsMcpAdd`(`name`: String) -> String { PhoneWords.format("integrationsMcpAdd", [`name`]) }
     public static func `integrationsMcpBlocked`() -> String { PhoneWords.format("integrationsMcpBlocked", []) }
     public static func `integrationsMcpBlockedDetail`() -> String { PhoneWords.format("integrationsMcpBlockedDetail", []) }
+    public static func `integrationsMcpConnectAndSignIn`() -> String { PhoneWords.format("integrationsMcpConnectAndSignIn", []) }
     public static func `integrationsMcpEditCannotConnect`() -> String { PhoneWords.format("integrationsMcpEditCannotConnect", []) }
     public static func `integrationsMcpEditChanged`() -> String { PhoneWords.format("integrationsMcpEditChanged", []) }
     public static func `integrationsMcpEditCommand`() -> String { PhoneWords.format("integrationsMcpEditCommand", []) }
@@ -2354,6 +2355,10 @@ public enum PhoneMessages {
     public static func `integrationsMcpWindowsOpensWithApp`(`file`: String) -> String { PhoneWords.format("integrationsMcpWindowsOpensWithApp", [`file`]) }
     public static func `integrationsPlaceChanges`(`project`: String) -> String { PhoneWords.format("integrationsPlaceChanges", [`project`]) }
     public static func `integrationsPlaceRemovals`(`project`: String) -> String { PhoneWords.format("integrationsPlaceRemovals", [`project`]) }
+    public static func `integrationsServerAskAddress`() -> String { PhoneWords.format("integrationsServerAskAddress", []) }
+    public static func `integrationsServerAskAsked`(`task`: String) -> String { PhoneWords.format("integrationsServerAskAsked", [`task`]) }
+    public static func `integrationsServerAskSignIn`(`name`: String) -> String { PhoneWords.format("integrationsServerAskSignIn", [`name`]) }
+    public static func `integrationsServerAskTitle`(`name`: String) -> String { PhoneWords.format("integrationsServerAskTitle", [`name`]) }
     public static func `integrationsSignInAgain`() -> String { PhoneWords.format("integrationsSignInAgain", []) }
     public static func `integrationsSignInCancel`() -> String { PhoneWords.format("integrationsSignInCancel", []) }
     public static func `integrationsSignInCancelled`() -> String { PhoneWords.format("integrationsSignInCancelled", []) }
@@ -9971,6 +9976,7 @@ extension PhoneWords {
         "integrationsMcpAdd": ["name"],
         "integrationsMcpBlocked": [],
         "integrationsMcpBlockedDetail": [],
+        "integrationsMcpConnectAndSignIn": [],
         "integrationsMcpEditCannotConnect": [],
         "integrationsMcpEditChanged": [],
         "integrationsMcpEditCommand": [],
@@ -10020,6 +10026,10 @@ extension PhoneWords {
         "integrationsMcpWindowsOpensWithApp": ["file"],
         "integrationsPlaceChanges": ["project"],
         "integrationsPlaceRemovals": ["project"],
+        "integrationsServerAskAddress": [],
+        "integrationsServerAskAsked": ["task"],
+        "integrationsServerAskSignIn": ["name"],
+        "integrationsServerAskTitle": ["name"],
         "integrationsSignInAgain": [],
         "integrationsSignInCancel": [],
         "integrationsSignInCancelled": [],

@@ -51,6 +51,7 @@ import {
 } from "./pictureHandover";
 import { noteSend } from "./repairConversations";
 import { reviewHandoffOf } from "./reportWakes";
+import type { ServerAskEnded } from "./serverAskCards";
 import { describeStatus } from "./settleService";
 import { toldInCrewmateTabLine } from "./threadWords";
 import {
@@ -162,6 +163,24 @@ export class CrewSteer {
       cardId: null,
     }).catch(() => {
       console.warn("[crew] Secrets ask's steer not delivered.");
+    });
+  }
+
+  /**
+   * A crewmate's ask for an MCP server ended (docs/integrations.md, "Asking
+   * for a server"): its task hears once, through its lane, whether the
+   * server connected and with which actions, or why nothing was added.
+   */
+  serverAskEnded(taskId: string, ended: ServerAskEnded): void {
+    const once = `mcp-server-ask-ended:${taskId}:${ended.ask}`;
+    if (this.core.options.inbox.woken(taskId, once)) return;
+    this.core.options.tasks.turns.endIdle(taskId);
+    void this.steerInternal(
+      taskId,
+      { facts: { kind: "mcp-server-ask-ended", ended }, once },
+      { actor: "supervisor", via: "supervision", decision: null, cardId: null },
+    ).catch(() => {
+      console.warn("[crew] MCP server ask's steer not delivered.");
     });
   }
 

@@ -121,6 +121,12 @@ export const CHANGE_RECOVERY: Partial<
     "its rows may already wait on the app's approval card",
     "Check your task's cards with {{tool:tasks}} before asking ahead again.",
   ],
+  // i18n-exempt: words served to the crew, which stay English
+  "inf:work:ask-mcp-server": [
+    "asking the captain to add this MCP server",
+    "the ask may already wait on the app's card",
+    "Check your task's cards with {{tool:tasks}} before asking for the server again.",
+  ],
 };
 
 /** The operation's reachable check, shared by crash and unanswered-request recovery. */

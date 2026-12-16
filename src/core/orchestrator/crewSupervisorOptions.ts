@@ -682,6 +682,11 @@ export type CrewSupervisorOptions = {
    */
   panelAskAnswered?: (askId: string, declined: boolean) => void;
   /**
+   * A crewmate's kept asks for an MCP server (docs/integrations.md, "Asking
+   * for a server"); absent, no task can ask for one.
+   */
+  serverAsks?: import("../integrations/serverAsks").ServerAskStore;
+  /**
    * The pinned pull request by its number, for a kept approval's reconcile,
    * in the repository it pinned (`place`) when named. `mergeTask` asks the
    * host how a merge it took and had not confirmed ended (`ForgePull.mergeTaskRefused`).

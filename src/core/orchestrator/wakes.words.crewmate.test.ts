@@ -159,6 +159,58 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       words: `[fm-op] Your ask to keep a secret stripe-key ended with nothing kept: ${SECRET_ASK_WORDS.cancelled}`,
     },
   ],
+  "mcp-server-ask-ended": [
+    {
+      name: "a server the captain connected",
+      wake: {
+        facts: {
+          kind: "mcp-server-ask-ended",
+          ended: {
+            ask: "sa4f2a9c1d0e7b",
+            server: "Notes",
+            runs: "https://notes.example.com/mcp",
+            state: "connected",
+            actions: ["list_notes", "add_note"],
+          },
+        },
+      },
+      words:
+        "[fm-op] Your ask for the MCP server Notes at https://notes.example.com/mcp (ask sa4f2a9c1d0e7b): the captain connected it, so your integrations list has it as Notes, with actions list_notes, add_note. Run `infinitary-integrations-axi show Notes` for their input; each action still asks the captain on the app's card until allowed.",
+    },
+    {
+      name: "an ask the captain declined",
+      wake: {
+        facts: {
+          kind: "mcp-server-ask-ended",
+          ended: {
+            ask: "sa4f2a9c1d0e7b",
+            server: "Notes",
+            runs: "https://notes.example.com/mcp",
+            state: "declined",
+          },
+        },
+      },
+      words:
+        "[fm-op] Your ask for the MCP server Notes at https://notes.example.com/mcp (ask sa4f2a9c1d0e7b): the captain chose Not now, and nothing was added. Do not ask again for the same server unless the captain says to; say in your answer or report that the work still needs it.",
+    },
+    {
+      name: "a sign-in that failed",
+      wake: {
+        facts: {
+          kind: "mcp-server-ask-ended",
+          ended: {
+            ask: "sa4f2a9c1d0e7b",
+            server: "Notes",
+            runs: "https://notes.example.com/mcp",
+            state: "failed",
+            why: "The sign-in was declined.",
+          },
+        },
+      },
+      words:
+        "[fm-op] Your ask for the MCP server Notes at https://notes.example.com/mcp (ask sa4f2a9c1d0e7b): the sign-in failed, and nothing was added: The sign-in was declined. Do not ask again for the same server unless the captain says to; say in your answer or report that the work still needs it.",
+    },
+  ],
   "secrets-bring-ended": [
     {
       name: "a bring that kept one and skipped one",

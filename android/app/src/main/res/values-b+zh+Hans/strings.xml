@@ -2481,6 +2481,7 @@
     <string name="integrationsMcpAdd">添加 %1$s</string>
     <string name="integrationsMcpBlocked">已被你的组织阻止</string>
     <string name="integrationsMcpBlockedDetail">你的组织的策略不允许这个 MCP 服务器，所以它不会启动。它的密钥和登录都会保留。移除它，或请你的组织允许它。</string>
+    <string name="integrationsMcpConnectAndSignIn">连接并登录</string>
     <string name="integrationsMcpEditCannotConnect">新命令未以 MCP 服务器的身份响应。已保存的命令未更改。</string>
     <string name="integrationsMcpEditChanged">保存时连接发生了变化。请重新打开后重试。</string>
     <string name="integrationsMcpEditCommand">编辑命令</string>
@@ -2503,7 +2504,7 @@
     <string name="integrationsMcpOfferBody">%1$s 需要登录，你在浏览器中完成。之后它的工具会在卡片上询问你，直到你选择“始终允许”。</string>
     <string name="integrationsMcpOfferButton">打开集成</string>
     <string name="integrationsMcpOfferNotNow">暂不</string>
-    <string name="integrationsMcpOfferOpen">打开“集成”：MCP 服务器表单已填好，连接后会打开登录页面。</string>
+    <string name="integrationsMcpOfferOpen">“连接并登录”会打开已填好的 MCP 服务器表单并连接，随即在你的浏览器中打开登录页面。</string>
     <string name="integrationsMcpOwnApp">使用你自己的应用</string>
     <string name="integrationsMcpOwnAppCopied">已复制</string>
     <string name="integrationsMcpOwnAppCopy">拷贝</string>
@@ -2530,6 +2531,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows 不会直接启动 %1$s：请在它前面写上运行它的程序，例如 JavaScript 文件用 node.exe，Python 文件用 python.exe。</string>
     <string name="integrationsPlaceChanges">%1$s 中的任何添加或更改</string>
     <string name="integrationsPlaceRemovals">%1$s 中的任何删除</string>
+    <string name="integrationsServerAskAddress">地址</string>
+    <string name="integrationsServerAskAsked">“%1$s”的船员请求添加这个 MCP 服务器。</string>
+    <string name="integrationsServerAskSignIn">“连接并登录”会在你的浏览器中打开登录页面，你在那里登录。%1$s 连接后任务就会继续；在你选择“始终允许”之前，它的工具仍会在卡片上询问你。</string>
+    <string name="integrationsServerAskTitle">添加 %1$s？</string>
     <string name="integrationsSignInAgain">重新打开页面</string>
     <string name="integrationsSignInCancel">取消</string>
     <string name="integrationsSignInCancelled">登录已取消。</string>

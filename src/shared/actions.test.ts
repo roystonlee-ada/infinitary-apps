@@ -179,9 +179,11 @@ describe("action permissions and channel parity", () => {
     expect(offer?.arrival).not.toHaveProperty("signIn");
   });
   // The plan for web MCP sign-ins: the first mate's add of a server that
-  // asks for a sign-in opens no browser; its card hands the captain the
-  // MCP form, filled in.
-  it("integration-add for an MCP server opens the MCP form filled in, never a sign-in", () => {
+  // asks for a sign-in opens no browser itself. The plan for one-click MCP
+  // sign-in: its card's one button, Connect and sign in, hands the captain the
+  // MCP form filled in, which connects on that click (the captain's "why do i
+  // have to manually open settings and add a mcp server?").
+  it("integration-add for an MCP server opens the MCP form filled in and connects on the captain's click", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "mcp", name: "MCP server" }] };
     const value = { kind: "mcp", name: "Linear", runs: "https://mcp.linear.app/mcp" };
@@ -189,7 +191,7 @@ describe("action permissions and channel parity", () => {
     const offer = add.offer?.(value, view, { platform: "darwin" });
     expect(offer).toMatchObject({
       title: "Add Linear",
-      label: "Open Integrations",
+      label: "Connect and sign in",
       arrival: {
         section: "integrations",
         item: "mcp?name=Linear&runs=https%3A%2F%2Fmcp.linear.app%2Fmcp",

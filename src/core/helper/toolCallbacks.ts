@@ -541,11 +541,14 @@ export function integrationsCommand(
         signal,
       ),
     () => listsChange(homeChanges?.() ?? null, INTEGRATIONS_ASK_AHEAD),
+    () => listsChange(homeChanges?.() ?? null, INTEGRATIONS_ASK_SERVER),
   );
 }
 
 /** A home that keeps rows asked ahead (`integrations-ask-ahead.md`). */
 const INTEGRATIONS_ASK_AHEAD = contractChange("integrations-ask-ahead");
+/** A home that keeps a crewmate's ask for an MCP server (`integrations-ask-server.md`). */
+const INTEGRATIONS_ASK_SERVER = contractChange("integrations-ask-server");
 
 /**
  * The secrets a task's command lists here (docs/secrets.md, "Current

@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "%1$@ を追加";
 "integrationsMcpBlocked" = "組織がブロック中";
 "integrationsMcpBlockedDetail" = "組織のポリシーがこの MCP サーバーを許可していないため、起動しません。キーとサインインは保持されます。削除するか、許可するよう組織に依頼してください。";
+"integrationsMcpConnectAndSignIn" = "接続してサインイン";
 "integrationsMcpEditCannotConnect" = "新しいコマンドは MCP サーバーとして応答しませんでした。保存済みのコマンドは変更されていません。";
 "integrationsMcpEditChanged" = "保存中に接続が変更されました。もう一度開いてやり直してください。";
 "integrationsMcpEditCommand" = "コマンドを編集";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ はサインインを求めます。サインインはブラウザで行います。その後、ツールは「常に許可」を選ぶまでカードで確認します。";
 "integrationsMcpOfferButton" = "連携を開く";
 "integrationsMcpOfferNotNow" = "今はしない";
-"integrationsMcpOfferOpen" = "連携を開いてください。MCP サーバーのフォームは入力済みで、接続するとサインインページが開きます。";
+"integrationsMcpOfferOpen" = "「接続してサインイン」を押すと、入力済みの MCP サーバーのフォームが開いて接続し、ブラウザでサインインページが開きます。";
 "integrationsMcpOwnApp" = "自分のアプリを使う";
 "integrationsMcpOwnAppCopied" = "コピーしました";
 "integrationsMcpOwnAppCopy" = "コピー";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows は %1$@ を単独では起動しません。JavaScript ファイルなら node.exe、Python ファイルなら python.exe のように、それを実行するプログラムを前に書いてください。";
 "integrationsPlaceChanges" = "%1$@ 内の追加や変更すべて";
 "integrationsPlaceRemovals" = "%1$@ 内の削除すべて";
+"integrationsServerAskAddress" = "アドレス";
+"integrationsServerAskAsked" = "「%1$@」のクルーが、この MCP サーバーの追加を求めています。";
+"integrationsServerAskSignIn" = "「接続してサインイン」を押すと、ブラウザでサインインページが開きます。サインインはそこで行います。%1$@ が接続されるとタスクは続きます。ツールは「常に許可」を選ぶまで引き続きカードで確認します。";
+"integrationsServerAskTitle" = "%1$@ を追加しますか?";
 "integrationsSignInAgain" = "ページをもう一度開く";
 "integrationsSignInCancel" = "キャンセル";
 "integrationsSignInCancelled" = "サインインはキャンセルされました。";

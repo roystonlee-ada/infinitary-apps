@@ -2748,6 +2748,7 @@
     <string name="integrationsMcpAdd">Добавить %1$s</string>
     <string name="integrationsMcpBlocked">Заблокирован вашей организацией</string>
     <string name="integrationsMcpBlockedDetail">Политика вашей организации не разрешает этот MCP-сервер, поэтому он не запускается. Его ключи и вход сохранены. Удалите его или попросите организацию разрешить его.</string>
+    <string name="integrationsMcpConnectAndSignIn">Подключить и войти</string>
     <string name="integrationsMcpEditCannotConnect">Новая команда не ответила как сервер MCP. Сохранённая команда не изменилась.</string>
     <string name="integrationsMcpEditChanged">Подключение изменилось во время сохранения. Откройте его снова и повторите попытку.</string>
     <string name="integrationsMcpEditCommand">Изменить команду</string>
@@ -2770,7 +2771,7 @@
     <string name="integrationsMcpOfferBody">%1$s просит войти — это делается в браузере. Затем его инструменты будут спрашивать вас на карточке, пока вы не выберете «Разрешать всегда».</string>
     <string name="integrationsMcpOfferButton">Открыть Интеграции</string>
     <string name="integrationsMcpOfferNotNow">Не сейчас</string>
-    <string name="integrationsMcpOfferOpen">Откройте Интеграции: форма сервера MCP уже заполнена, а при подключении откроется страница входа.</string>
+    <string name="integrationsMcpOfferOpen">«Подключить и войти» открывает заполненную форму сервера MCP и подключает его, а страница входа открывается в вашем браузере.</string>
     <string name="integrationsMcpOwnApp">Использовать своё приложение</string>
     <string name="integrationsMcpOwnAppCopied">Скопировано</string>
     <string name="integrationsMcpOwnAppCopy">Копировать</string>
@@ -2797,6 +2798,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows не запускает %1$s сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.</string>
     <string name="integrationsPlaceChanges">Любое добавление или изменение в проекте %1$s</string>
     <string name="integrationsPlaceRemovals">Любое удаление в проекте %1$s</string>
+    <string name="integrationsServerAskAddress">Адрес</string>
+    <string name="integrationsServerAskAsked">Член экипажа в «%1$s» просит добавить этот сервер MCP.</string>
+    <string name="integrationsServerAskSignIn">«Подключить и войти» открывает страницу входа в вашем браузере, где вы входите. Задача продолжится, как только %1$s подключится, а его инструменты по-прежнему спрашивают вас на карточке, пока вы не выберете «Разрешать всегда».</string>
+    <string name="integrationsServerAskTitle">Добавить %1$s?</string>
     <string name="integrationsSignInAgain">Открыть страницу снова</string>
     <string name="integrationsSignInCancel">Отменить</string>
     <string name="integrationsSignInCancelled">Вход отменён.</string>

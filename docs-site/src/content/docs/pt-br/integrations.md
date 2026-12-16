@@ -13,7 +13,7 @@ source:
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "f903cfcd02a2132d"
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
@@ -220,6 +220,10 @@ Quando você termina no navegador, a nova linha abre nas ações do servidor.
 Se você cancelar, o Infinitary não guarda nenhuma linha nem chave.
 Um login que não volta em 15 minutos termina sozinho, e o formulário diz que o tempo acabou.
 Abrir o formulário para outro servidor, por exemplo a partir de um segundo cartão, encerra um login que ainda espera pelo servidor anterior.
+
+Quando seu imediato ou um tripulante precisa de um servidor que você não conectou, um cartão pede que você o adicione, com o endereço completo e o motivo.
+**Conectar e fazer login** abre o formulário preenchido e conecta na hora, então seu navegador abre com esse único clique e você faz login lá.
+**Agora não** não adiciona nada, e o tripulante que pediu fica sabendo que você recusou.
 
 **Notion**, **Linear** e **Atlassian**, ao lado de **Servidor MCP**, conectam esses três serviços com um único clique.
 

@@ -2659,6 +2659,7 @@
     <string name="integrationsMcpAdd">Añadir %1$s</string>
     <string name="integrationsMcpBlocked">Bloqueado por tu organización</string>
     <string name="integrationsMcpBlockedDetail">La política de tu organización no permite este servidor MCP, así que no se inicia. Se conservan sus claves y su inicio de sesión. Quítalo o pide a tu organización que lo permita.</string>
+    <string name="integrationsMcpConnectAndSignIn">Conectar e iniciar sesión</string>
     <string name="integrationsMcpEditCannotConnect">El nuevo comando no respondió como servidor MCP. El comando guardado no ha cambiado.</string>
     <string name="integrationsMcpEditChanged">La conexión cambió al guardar. Ábrela de nuevo e inténtalo otra vez.</string>
     <string name="integrationsMcpEditCommand">Editar comando</string>
@@ -2681,7 +2682,7 @@
     <string name="integrationsMcpOfferBody">%1$s pide iniciar sesión, lo que haces en tu navegador. Después, sus herramientas te preguntan en una tarjeta hasta que eliges «Siempre permitida».</string>
     <string name="integrationsMcpOfferButton">Abrir Integraciones</string>
     <string name="integrationsMcpOfferNotNow">Ahora no</string>
-    <string name="integrationsMcpOfferOpen">Abre Integraciones: el formulario del servidor MCP ya está completo, y al conectar se abre la página de inicio de sesión.</string>
+    <string name="integrationsMcpOfferOpen">«Conectar e iniciar sesión» abre el formulario del servidor MCP ya completo y conecta, lo que abre la página de inicio de sesión en tu navegador.</string>
     <string name="integrationsMcpOwnApp">Usar una app propia</string>
     <string name="integrationsMcpOwnAppCopied">Copiado</string>
     <string name="integrationsMcpOwnAppCopy">Copiar</string>
@@ -2708,6 +2709,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows no inicia %1$s por sí solo: pon delante el programa que lo ejecuta, como node.exe para un archivo JavaScript o python.exe para un archivo Python.</string>
     <string name="integrationsPlaceChanges">Cualquier adición o cambio en %1$s</string>
     <string name="integrationsPlaceRemovals">Cualquier eliminación en %1$s</string>
+    <string name="integrationsServerAskAddress">Dirección</string>
+    <string name="integrationsServerAskAsked">El tripulante de «%1$s» pide añadir este servidor MCP.</string>
+    <string name="integrationsServerAskSignIn">«Conectar e iniciar sesión» abre la página de inicio de sesión en tu navegador, donde inicias sesión. La tarea sigue en cuanto %1$s se conecta, y sus herramientas te siguen preguntando en una tarjeta hasta que eliges «Siempre permitida».</string>
+    <string name="integrationsServerAskTitle">¿Añadir %1$s?</string>
     <string name="integrationsSignInAgain">Abrir la página otra vez</string>
     <string name="integrationsSignInCancel">Cancelar</string>
     <string name="integrationsSignInCancelled">Se canceló el inicio de sesión.</string>

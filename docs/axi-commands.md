@@ -158,6 +158,8 @@ For an action at Asks you, a missing reason exits 2 before any card; with a reas
 The crewmate waits for the existing `write-answered` outcome instead of authoring another card or repeating the call.
 `ask-ahead '<json list>'` asks the captain once for the calls a job needs before it makes them: one to eight rows, each `{"name", "action", "input", "reason"}`, its input an example in the action's own shape (`docs/integrations.md`, "Asking ahead").
 Nothing runs; it prints each row's state (asking, allowed, same or refused) under a note saying what waits on the app's card, and a list that is not JSON, not a list or malformed exits 2.
+`add <name> <https-address> --reason 'why the task needs it'` asks the captain to add an MCP server the list lacks (`docs/integrations.md`, "Asking for a server"): a missing reason or anything but a name and an address exits 2, and a program, a name taken at another address or an unsafe data reader print the service's words with exit 1 (`REFUSED`).
+Otherwise it prints, with exit 0, the card the app raised or the ask joined, or that the captain already signs in to that server, or the name an address already connected goes by; the crewmate waits for `mcp-server-ask-ended` instead of authoring a card or asking again.
 A task on this Mac is granted it whenever the host has a command process, and a task on a computer that runs work where the home says it reaches them (`docs/integrations.md`, "On a computer that runs work").
 Its kept answers follow the shell's limit as the browser's do.
 There, a call waits on this Mac at most until 750 milliseconds before the command process would be stopped, so the command always prints an answer, and a call not yet sent then is never sent.

@@ -13,7 +13,7 @@ source:
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "f903cfcd02a2132d"
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
@@ -220,6 +220,10 @@ Sobald du in deinem Browser fertig bist, öffnet sich die neue Zeile mit den Akt
 Wenn du abbrichst, behält Infinitary keine Zeile und keinen Schlüssel.
 Eine Anmeldung, die nicht innerhalb von 15 Minuten zurückkommt, endet von selbst, und das Formular sagt, dass die Zeit abgelaufen ist.
 Wenn du das Formular für einen anderen Server öffnest, etwa über eine zweite Karte, endet eine Anmeldung, die noch für den vorigen Server wartet.
+
+Wenn dein erster Offizier oder ein Crewmitglied einen Server braucht, den du nicht verbunden hast, bittet dich eine Karte, ihn hinzuzufügen, mit seiner vollständigen Adresse und dem Grund.
+**Verbinden und anmelden** öffnet das ausgefüllte Formular und verbindet sofort, sodass sich dein Browser mit diesem einen Klick öffnet und du dich dort anmeldest.
+**Nicht jetzt** fügt nichts hinzu, und das Crewmitglied, das gefragt hat, erfährt, dass du abgelehnt hast.
 
 **Notion**, **Linear** und **Atlassian**, neben **MCP-Server**, verbinden diese drei Dienste mit einem Klick.
 

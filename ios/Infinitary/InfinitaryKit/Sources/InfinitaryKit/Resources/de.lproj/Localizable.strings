@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "%1$@ hinzufügen";
 "integrationsMcpBlocked" = "Von deiner Organisation blockiert";
 "integrationsMcpBlockedDetail" = "Die Richtlinie deiner Organisation erlaubt diesen MCP-Server nicht, deshalb startet er nicht. Seine Schlüssel und seine Anmeldung bleiben erhalten. Entferne ihn oder bitte deine Organisation, ihn zu erlauben.";
+"integrationsMcpConnectAndSignIn" = "Verbinden und anmelden";
 "integrationsMcpEditCannotConnect" = "Der neue Befehl hat nicht als MCP-Server geantwortet. Der gespeicherte Befehl bleibt unverändert.";
 "integrationsMcpEditChanged" = "Die Verbindung hat sich beim Speichern geändert. Öffne sie erneut und versuche es noch einmal.";
 "integrationsMcpEditCommand" = "Befehl bearbeiten";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ verlangt eine Anmeldung, die du in deinem Browser machst. Seine Werkzeuge fragen dich danach auf einer Karte, bis du „Immer erlaubt“ wählst.";
 "integrationsMcpOfferButton" = "Integrationen öffnen";
 "integrationsMcpOfferNotNow" = "Nicht jetzt";
-"integrationsMcpOfferOpen" = "Öffne Integrationen: Das Formular für den MCP-Server ist ausgefüllt, und das Verbinden öffnet die Anmeldeseite.";
+"integrationsMcpOfferOpen" = "„Verbinden und anmelden“ öffnet das ausgefüllte Formular für den MCP-Server und verbindet; dabei öffnet sich die Anmeldeseite in deinem Browser.";
 "integrationsMcpOwnApp" = "Eigene App verwenden";
 "integrationsMcpOwnAppCopied" = "Kopiert";
 "integrationsMcpOwnAppCopy" = "Kopieren";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows startet %1$@ nicht von selbst: Setze das Programm, das die Datei ausführt, davor, etwa node.exe für eine JavaScript-Datei oder python.exe für eine Python-Datei.";
 "integrationsPlaceChanges" = "Jedes Hinzufügen oder Ändern in %1$@";
 "integrationsPlaceRemovals" = "Jedes Entfernen in %1$@";
+"integrationsServerAskAddress" = "Adresse";
+"integrationsServerAskAsked" = "Das Crewmitglied an „%1$@“ bittet darum, diesen MCP-Server hinzuzufügen.";
+"integrationsServerAskSignIn" = "„Verbinden und anmelden“ öffnet die Anmeldeseite in deinem Browser, wo du dich anmeldest. Die Aufgabe macht weiter, sobald %1$@ verbunden ist, und seine Werkzeuge fragen dich weiter auf einer Karte, bis du „Immer erlaubt“ wählst.";
+"integrationsServerAskTitle" = "%1$@ hinzufügen?";
 "integrationsSignInAgain" = "Seite erneut öffnen";
 "integrationsSignInCancel" = "Abbrechen";
 "integrationsSignInCancelled" = "Die Anmeldung wurde abgebrochen.";

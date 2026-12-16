@@ -190,6 +190,10 @@ If you cancel, Infinitary keeps no row and no key.
 A sign-in that does not come back within 15 minutes ends by itself, and the form says it timed out.
 Opening the form for another server, such as from a second card, ends a sign-in still waiting for the earlier server.
 
+When your first mate or a crewmate needs a server you have not connected, a card asks you to add it, with its address in full and why it is needed.
+**Connect and sign in** opens the form filled in and connects at once, so your browser opens on that one press, and you sign in there.
+**Not now** adds nothing, and the crewmate that asked hears that you said no.
+
 **Notion**, **Linear** and **Atlassian**, beside **MCP server**, connect those three services with one press.
 
 Infinitary keeps the sign-in in [Secrets](/secrets/) and renews it by itself.

@@ -12,6 +12,7 @@ import type {
   IntegrationLook,
 } from "./binding";
 import type { InsideJobModels } from "./insideJob";
+import type { McpAddOutcome, ServerAskAnswer, ServerAskInput } from "./serverAsks";
 import type { IntegrationSettingsStore } from "./store";
 import type { OpenTaskAllowances } from "./yeses";
 
@@ -101,6 +102,16 @@ export type IntegrationsServiceOptions = {
   };
   /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
   openAllowances?: () => readonly OpenTaskAllowances[];
+  /**
+   * A crewmate's asks for an MCP server (docs/integrations.md, "Asking for a
+   * server"): `ask` keeps one and raises its card, and `added` hears what
+   * came of each MCP server the person's form added, so an ask waiting on it
+   * ends. Absent, a crewmate's `add` is refused.
+   */
+  servers?: {
+    ask: (taskId: string, input: ServerAskInput) => ServerAskAnswer;
+    added: (outcome: McpAddOutcome) => void;
+  };
   /** The whole view, after every change (`inf:integrations`). */
   push?: (view: IntegrationsView) => void;
   /**
@@ -133,6 +144,17 @@ export type TaskIntegrations = {
   ) => Promise<IntegrationAnswer>;
   /** Ask ahead (docs/integrations.md, "Asking ahead"); absent where the computer holding the sign-ins predates it. */
   ahead?: (rows: unknown, signal?: AbortSignal) => Promise<AheadAnswer>;
+  /**
+   * Ask the captain to add an MCP server at an https address (docs/integrations.md,
+   * "Asking for a server"); absent for an unsafe data reader, and where the
+   * computer holding the sign-ins predates it.
+   */
+  add?: (
+    name: string,
+    runs: string,
+    reason: string | undefined,
+    signal?: AbortSignal,
+  ) => Promise<IntegrationAnswer>;
 };
 
 /**

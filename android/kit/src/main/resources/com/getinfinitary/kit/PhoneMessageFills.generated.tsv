@@ -2299,6 +2299,7 @@ integrationsGoogleWithoutDriveDetail
 integrationsMcpAdd	name	
 integrationsMcpBlocked		
 integrationsMcpBlockedDetail		
+integrationsMcpConnectAndSignIn		
 integrationsMcpEditCannotConnect		
 integrationsMcpEditChanged		
 integrationsMcpEditCommand		
@@ -2348,6 +2349,10 @@ integrationsMcpSignInResult	name
 integrationsMcpWindowsOpensWithApp	file	
 integrationsPlaceChanges	project	
 integrationsPlaceRemovals	project	
+integrationsServerAskAddress		
+integrationsServerAskAsked	task	
+integrationsServerAskSignIn	name	
+integrationsServerAskTitle	name	
 integrationsSignInAgain		
 integrationsSignInCancel		
 integrationsSignInCancelled		

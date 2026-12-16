@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "Добавить %1$@";
 "integrationsMcpBlocked" = "Заблокирован вашей организацией";
 "integrationsMcpBlockedDetail" = "Политика вашей организации не разрешает этот MCP-сервер, поэтому он не запускается. Его ключи и вход сохранены. Удалите его или попросите организацию разрешить его.";
+"integrationsMcpConnectAndSignIn" = "Подключить и войти";
 "integrationsMcpEditCannotConnect" = "Новая команда не ответила как сервер MCP. Сохранённая команда не изменилась.";
 "integrationsMcpEditChanged" = "Подключение изменилось во время сохранения. Откройте его снова и повторите попытку.";
 "integrationsMcpEditCommand" = "Изменить команду";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ просит войти — это делается в браузере. Затем его инструменты будут спрашивать вас на карточке, пока вы не выберете «Разрешать всегда».";
 "integrationsMcpOfferButton" = "Открыть Интеграции";
 "integrationsMcpOfferNotNow" = "Не сейчас";
-"integrationsMcpOfferOpen" = "Откройте Интеграции: форма сервера MCP уже заполнена, а при подключении откроется страница входа.";
+"integrationsMcpOfferOpen" = "«Подключить и войти» открывает заполненную форму сервера MCP и подключает его, а страница входа открывается в вашем браузере.";
 "integrationsMcpOwnApp" = "Использовать своё приложение";
 "integrationsMcpOwnAppCopied" = "Скопировано";
 "integrationsMcpOwnAppCopy" = "Копировать";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows не запускает %1$@ сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.";
 "integrationsPlaceChanges" = "Любое добавление или изменение в проекте %1$@";
 "integrationsPlaceRemovals" = "Любое удаление в проекте %1$@";
+"integrationsServerAskAddress" = "Адрес";
+"integrationsServerAskAsked" = "Член экипажа в «%1$@» просит добавить этот сервер MCP.";
+"integrationsServerAskSignIn" = "«Подключить и войти» открывает страницу входа в вашем браузере, где вы входите. Задача продолжится, как только %1$@ подключится, а его инструменты по-прежнему спрашивают вас на карточке, пока вы не выберете «Разрешать всегда».";
+"integrationsServerAskTitle" = "Добавить %1$@?";
 "integrationsSignInAgain" = "Открыть страницу снова";
 "integrationsSignInCancel" = "Отменить";
 "integrationsSignInCancelled" = "Вход отменён.";

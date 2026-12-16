@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "Añadir %1$@";
 "integrationsMcpBlocked" = "Bloqueado por tu organización";
 "integrationsMcpBlockedDetail" = "La política de tu organización no permite este servidor MCP, así que no se inicia. Se conservan sus claves y su inicio de sesión. Quítalo o pide a tu organización que lo permita.";
+"integrationsMcpConnectAndSignIn" = "Conectar e iniciar sesión";
 "integrationsMcpEditCannotConnect" = "El nuevo comando no respondió como servidor MCP. El comando guardado no ha cambiado.";
 "integrationsMcpEditChanged" = "La conexión cambió al guardar. Ábrela de nuevo e inténtalo otra vez.";
 "integrationsMcpEditCommand" = "Editar comando";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ pide iniciar sesión, lo que haces en tu navegador. Después, sus herramientas te preguntan en una tarjeta hasta que eliges «Siempre permitida».";
 "integrationsMcpOfferButton" = "Abrir Integraciones";
 "integrationsMcpOfferNotNow" = "Ahora no";
-"integrationsMcpOfferOpen" = "Abre Integraciones: el formulario del servidor MCP ya está completo, y al conectar se abre la página de inicio de sesión.";
+"integrationsMcpOfferOpen" = "«Conectar e iniciar sesión» abre el formulario del servidor MCP ya completo y conecta, lo que abre la página de inicio de sesión en tu navegador.";
 "integrationsMcpOwnApp" = "Usar una app propia";
 "integrationsMcpOwnAppCopied" = "Copiado";
 "integrationsMcpOwnAppCopy" = "Copiar";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows no inicia %1$@ por sí solo: pon delante el programa que lo ejecuta, como node.exe para un archivo JavaScript o python.exe para un archivo Python.";
 "integrationsPlaceChanges" = "Cualquier adición o cambio en %1$@";
 "integrationsPlaceRemovals" = "Cualquier eliminación en %1$@";
+"integrationsServerAskAddress" = "Dirección";
+"integrationsServerAskAsked" = "El tripulante de «%1$@» pide añadir este servidor MCP.";
+"integrationsServerAskSignIn" = "«Conectar e iniciar sesión» abre la página de inicio de sesión en tu navegador, donde inicias sesión. La tarea sigue en cuanto %1$@ se conecta, y sus herramientas te siguen preguntando en una tarjeta hasta que eliges «Siempre permitida».";
+"integrationsServerAskTitle" = "¿Añadir %1$@?";
 "integrationsSignInAgain" = "Abrir la página otra vez";
 "integrationsSignInCancel" = "Cancelar";
 "integrationsSignInCancelled" = "Se canceló el inicio de sesión.";

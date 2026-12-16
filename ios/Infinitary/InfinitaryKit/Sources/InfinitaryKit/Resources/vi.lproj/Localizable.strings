@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "Thêm %1$@";
 "integrationsMcpBlocked" = "Bị tổ chức của bạn chặn";
 "integrationsMcpBlockedDetail" = "Chính sách của tổ chức bạn không cho phép máy chủ MCP này, nên nó không khởi động. Khóa và phiên đăng nhập của nó vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép nó.";
+"integrationsMcpConnectAndSignIn" = "Kết nối và đăng nhập";
 "integrationsMcpEditCannotConnect" = "Lệnh mới không phản hồi như một máy chủ MCP. Lệnh đã lưu không thay đổi.";
 "integrationsMcpEditChanged" = "Kết nối đã thay đổi trong lúc lưu. Hãy mở lại và thử lại.";
 "integrationsMcpEditCommand" = "Sửa lệnh";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ yêu cầu đăng nhập, và bạn sẽ thực hiện trong trình duyệt. Các công cụ của kết nối sau đó sẽ hỏi bạn trên thẻ cho đến khi bạn chọn Luôn cho phép.";
 "integrationsMcpOfferButton" = "Mở Tích hợp";
 "integrationsMcpOfferNotNow" = "Để sau";
-"integrationsMcpOfferOpen" = "Mở Tích hợp: biểu mẫu máy chủ MCP đã được điền sẵn, và việc kết nối sẽ mở trang đăng nhập.";
+"integrationsMcpOfferOpen" = "“Kết nối và đăng nhập” mở biểu mẫu máy chủ MCP đã điền sẵn và kết nối, việc này mở trang đăng nhập trong trình duyệt của bạn.";
 "integrationsMcpOwnApp" = "Dùng ứng dụng của riêng bạn";
 "integrationsMcpOwnAppCopied" = "Đã sao chép";
 "integrationsMcpOwnAppCopy" = "Sao chép";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows không tự khởi động %1$@: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.";
 "integrationsPlaceChanges" = "Mọi thao tác thêm hoặc thay đổi trong %1$@";
 "integrationsPlaceRemovals" = "Mọi thao tác xóa trong %1$@";
+"integrationsServerAskAddress" = "Địa chỉ";
+"integrationsServerAskAsked" = "Thủy thủ của “%1$@” xin thêm máy chủ MCP này.";
+"integrationsServerAskSignIn" = "“Kết nối và đăng nhập” mở trang đăng nhập trong trình duyệt của bạn, nơi bạn đăng nhập. Tác vụ tiếp tục ngay khi %1$@ kết nối, và các công cụ của nó vẫn hỏi bạn trên thẻ cho đến khi bạn chọn “Luôn cho phép”.";
+"integrationsServerAskTitle" = "Thêm %1$@?";
 "integrationsSignInAgain" = "Mở lại trang";
 "integrationsSignInCancel" = "Hủy";
 "integrationsSignInCancelled" = "Đã hủy đăng nhập.";

@@ -2659,6 +2659,7 @@
     <string name="integrationsMcpAdd">Ajouter %1$s</string>
     <string name="integrationsMcpBlocked">Bloqué par votre organisation</string>
     <string name="integrationsMcpBlockedDetail">La politique de votre organisation n’autorise pas ce serveur MCP, il ne démarre donc pas. Ses clés et sa connexion sont conservées. Supprimez-le, ou demandez à votre organisation de l’autoriser.</string>
+    <string name="integrationsMcpConnectAndSignIn">Connecter et se connecter</string>
     <string name="integrationsMcpEditCannotConnect">La nouvelle commande n’a pas répondu comme un serveur MCP. La commande enregistrée n’a pas changé.</string>
     <string name="integrationsMcpEditChanged">La connexion a changé pendant l’enregistrement. Rouvrez-la et réessayez.</string>
     <string name="integrationsMcpEditCommand">Modifier la commande</string>
@@ -2681,7 +2682,7 @@
     <string name="integrationsMcpOfferBody">%1$s demande une connexion, que vous faites dans votre navigateur. Ses outils vous demandent ensuite sur une carte, jusqu’à ce que vous choisissiez « Toujours autorisée ».</string>
     <string name="integrationsMcpOfferButton">Ouvrir Intégrations</string>
     <string name="integrationsMcpOfferNotNow">Pas maintenant</string>
-    <string name="integrationsMcpOfferOpen">Ouvrez Intégrations : le formulaire du serveur MCP est rempli, et se connecter ouvre la page de connexion.</string>
+    <string name="integrationsMcpOfferOpen">« Connecter et se connecter » ouvre le formulaire du serveur MCP rempli et se connecte, ce qui ouvre la page de connexion dans votre navigateur.</string>
     <string name="integrationsMcpOwnApp">Utiliser votre propre app</string>
     <string name="integrationsMcpOwnAppCopied">Copié</string>
     <string name="integrationsMcpOwnAppCopy">Copier</string>
@@ -2708,6 +2709,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows ne lance pas %1$s tout seul : placez devant le programme qui l’exécute, par exemple node.exe pour un fichier JavaScript ou python.exe pour un fichier Python.</string>
     <string name="integrationsPlaceChanges">Tout ajout ou toute modification dans %1$s</string>
     <string name="integrationsPlaceRemovals">Toute suppression dans %1$s</string>
+    <string name="integrationsServerAskAddress">Adresse</string>
+    <string name="integrationsServerAskAsked">Le membre d’équipage de « %1$s » demande à ajouter ce serveur MCP.</string>
+    <string name="integrationsServerAskSignIn">« Connecter et se connecter » ouvre la page de connexion dans votre navigateur, où vous vous connectez. La tâche continue dès que %1$s est connecté, et ses outils vous demandent toujours sur une carte jusqu’à ce que vous choisissiez « Toujours autorisée ».</string>
+    <string name="integrationsServerAskTitle">Ajouter %1$s ?</string>
     <string name="integrationsSignInAgain">Rouvrir la page</string>
     <string name="integrationsSignInCancel">Annuler</string>
     <string name="integrationsSignInCancelled">La connexion a été annulée.</string>

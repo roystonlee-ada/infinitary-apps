@@ -13,7 +13,7 @@ source:
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "f903cfcd02a2132d"
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
@@ -220,6 +220,10 @@ Cuando terminas en tu navegador, la nueva fila se abre en las acciones del servi
 Si cancelas, Infinitary no guarda ninguna fila ni ninguna clave.
 Un inicio de sesión que no vuelve en 15 minutos termina por sí solo, y el formulario dice que se agotó el tiempo.
 Abrir el formulario para otro servidor, por ejemplo desde una segunda tarjeta, termina un inicio de sesión que aún espera por el servidor anterior.
+
+Cuando tu primer oficial o un tripulante necesita un servidor que no has conectado, una tarjeta te pide añadirlo, con su dirección completa y el motivo.
+**Conectar e iniciar sesión** abre el formulario rellenado y conecta al instante, así que tu navegador se abre con ese único clic y allí inicias sesión.
+**Ahora no** no añade nada, y el tripulante que lo pidió sabe que dijiste que no.
 
 **Notion**, **Linear** y **Atlassian**, junto a **Servidor MCP**, conectan esos tres servicios con solo presionarlos.
 

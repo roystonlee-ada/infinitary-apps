@@ -2570,6 +2570,7 @@
     <string name="integrationsMcpAdd">%1$s hinzufügen</string>
     <string name="integrationsMcpBlocked">Von deiner Organisation blockiert</string>
     <string name="integrationsMcpBlockedDetail">Die Richtlinie deiner Organisation erlaubt diesen MCP-Server nicht, deshalb startet er nicht. Seine Schlüssel und seine Anmeldung bleiben erhalten. Entferne ihn oder bitte deine Organisation, ihn zu erlauben.</string>
+    <string name="integrationsMcpConnectAndSignIn">Verbinden und anmelden</string>
     <string name="integrationsMcpEditCannotConnect">Der neue Befehl hat nicht als MCP-Server geantwortet. Der gespeicherte Befehl bleibt unverändert.</string>
     <string name="integrationsMcpEditChanged">Die Verbindung hat sich beim Speichern geändert. Öffne sie erneut und versuche es noch einmal.</string>
     <string name="integrationsMcpEditCommand">Befehl bearbeiten</string>
@@ -2592,7 +2593,7 @@
     <string name="integrationsMcpOfferBody">%1$s verlangt eine Anmeldung, die du in deinem Browser machst. Seine Werkzeuge fragen dich danach auf einer Karte, bis du „Immer erlaubt“ wählst.</string>
     <string name="integrationsMcpOfferButton">Integrationen öffnen</string>
     <string name="integrationsMcpOfferNotNow">Nicht jetzt</string>
-    <string name="integrationsMcpOfferOpen">Öffne Integrationen: Das Formular für den MCP-Server ist ausgefüllt, und das Verbinden öffnet die Anmeldeseite.</string>
+    <string name="integrationsMcpOfferOpen">„Verbinden und anmelden“ öffnet das ausgefüllte Formular für den MCP-Server und verbindet; dabei öffnet sich die Anmeldeseite in deinem Browser.</string>
     <string name="integrationsMcpOwnApp">Eigene App verwenden</string>
     <string name="integrationsMcpOwnAppCopied">Kopiert</string>
     <string name="integrationsMcpOwnAppCopy">Kopieren</string>
@@ -2619,6 +2620,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows startet %1$s nicht von selbst: Setze das Programm, das die Datei ausführt, davor, etwa node.exe für eine JavaScript-Datei oder python.exe für eine Python-Datei.</string>
     <string name="integrationsPlaceChanges">Jedes Hinzufügen oder Ändern in %1$s</string>
     <string name="integrationsPlaceRemovals">Jedes Entfernen in %1$s</string>
+    <string name="integrationsServerAskAddress">Adresse</string>
+    <string name="integrationsServerAskAsked">Das Crewmitglied an „%1$s“ bittet darum, diesen MCP-Server hinzuzufügen.</string>
+    <string name="integrationsServerAskSignIn">„Verbinden und anmelden“ öffnet die Anmeldeseite in deinem Browser, wo du dich anmeldest. Die Aufgabe macht weiter, sobald %1$s verbunden ist, und seine Werkzeuge fragen dich weiter auf einer Karte, bis du „Immer erlaubt“ wählst.</string>
+    <string name="integrationsServerAskTitle">%1$s hinzufügen?</string>
     <string name="integrationsSignInAgain">Seite erneut öffnen</string>
     <string name="integrationsSignInCancel">Abbrechen</string>
     <string name="integrationsSignInCancelled">Die Anmeldung wurde abgebrochen.</string>

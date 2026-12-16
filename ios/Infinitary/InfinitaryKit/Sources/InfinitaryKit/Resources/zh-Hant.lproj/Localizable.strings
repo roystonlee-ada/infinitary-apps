@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "新增 %1$@";
 "integrationsMcpBlocked" = "已被你的組織封鎖";
 "integrationsMcpBlockedDetail" = "你的組織的政策不允許這個 MCP 伺服器，所以它不會啟動。它的金鑰和登入都會保留。移除它，或請你的組織允許它。";
+"integrationsMcpConnectAndSignIn" = "連線並登入";
 "integrationsMcpEditCannotConnect" = "新命令未以 MCP 伺服器的身分回應。已儲存的命令未變更。";
 "integrationsMcpEditChanged" = "儲存時連線已變更。請重新開啟後再試。";
 "integrationsMcpEditCommand" = "編輯命令";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ 需要登入，你在瀏覽器中完成。之後它的工具會在卡片上詢問你，直到你選擇「一律允許」。";
 "integrationsMcpOfferButton" = "開啟整合";
 "integrationsMcpOfferNotNow" = "暫時不要";
-"integrationsMcpOfferOpen" = "開啟「整合」：MCP 伺服器表單已填好，連線後會開啟登入頁面。";
+"integrationsMcpOfferOpen" = "「連線並登入」會開啟已填好的 MCP 伺服器表單並連線，隨即在你的瀏覽器中開啟登入頁面。";
 "integrationsMcpOwnApp" = "使用你自己的 App";
 "integrationsMcpOwnAppCopied" = "已複製";
 "integrationsMcpOwnAppCopy" = "拷貝";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows 不會直接啟動 %1$@：請在它前面寫上執行它的程式，例如 JavaScript 檔案用 node.exe，Python 檔案用 python.exe。";
 "integrationsPlaceChanges" = "%1$@ 中的任何新增或變更";
 "integrationsPlaceRemovals" = "%1$@ 中的任何刪除";
+"integrationsServerAskAddress" = "位址";
+"integrationsServerAskAsked" = "「%1$@」的船員請求新增這個 MCP 伺服器。";
+"integrationsServerAskSignIn" = "「連線並登入」會在你的瀏覽器中開啟登入頁面，你在那裡登入。%1$@ 連線後任務就會繼續；在你選擇「一律允許」之前，它的工具仍會在卡片上詢問你。";
+"integrationsServerAskTitle" = "新增 %1$@？";
 "integrationsSignInAgain" = "重新開啟頁面";
 "integrationsSignInCancel" = "取消";
 "integrationsSignInCancelled" = "登入已取消。";

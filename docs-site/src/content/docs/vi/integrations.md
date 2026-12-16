@@ -13,7 +13,7 @@ source:
   "#on-a-computer-your-organization-manages":
     "ce24689b954296dc"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "f903cfcd02a2132d"
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
@@ -220,6 +220,10 @@ Khi bạn hoàn tất trong trình duyệt, hàng mới sẽ mở tại các tha
 Nếu bạn hủy, Infinitary không giữ hàng nào và không giữ khóa nào.
 Một lần đăng nhập không quay về trong vòng 15 phút sẽ tự kết thúc, và biểu mẫu cho biết đã hết thời gian.
 Mở biểu mẫu cho một máy chủ khác, chẳng hạn từ một thẻ thứ hai, sẽ kết thúc lần đăng nhập vẫn đang chờ cho máy chủ trước.
+
+Khi thuyền phó hoặc một thủy thủ cần một máy chủ bạn chưa kết nối, một thẻ sẽ đề nghị bạn thêm nó, kèm địa chỉ đầy đủ và lý do.
+**Kết nối và đăng nhập** mở biểu mẫu đã điền sẵn và kết nối ngay, nên trình duyệt mở ra chỉ với một lần nhấn đó, và bạn đăng nhập ở đó.
+**Để sau** không thêm gì, và thủy thủ đã hỏi sẽ biết bạn từ chối.
 
 **Notion**, **Linear** và **Atlassian**, bên cạnh **Máy chủ MCP**, kết nối ba dịch vụ đó chỉ với một lần nhấn.
 

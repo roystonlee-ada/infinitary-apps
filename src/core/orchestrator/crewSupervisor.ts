@@ -79,6 +79,7 @@ import { ReviewReads } from "./reviewReads";
 import { Reviews } from "./reviews";
 import { ownMergeThread, reworkHold } from "./reworkHold";
 import { RuleNotes, type RuleNotesRules } from "./ruleNotes";
+import { ServerAsks } from "./serverAskCards";
 import { type MergeBehind, SettleFacts } from "./settleCardFacts";
 import { createSettleOwners, type SettleOwners } from "./settleOwners";
 import { CrewStarts } from "./starts";
@@ -156,6 +157,8 @@ export class CrewSupervisor {
   readonly crewmateCards: CrewmateCards;
   /** Integration calls held for the captain: their approval cards and what came of them. */
   readonly integrationAsks: IntegrationAsks;
+  /** A crewmate's asks for an MCP server: the app's card per address and the wake each hears. */
+  readonly serverAsks: ServerAsks;
   /** An unsafe data reader's Build rows: kept on its approval card, filed on the captain's click. */
   readonly buildRows: BuildRows;
   /** What a crewmate reports: its follow-ups, progress, report, responses and validation records. */
@@ -294,6 +297,9 @@ export class CrewSupervisor {
       },
       get integrationAsks() {
         return supervisor.integrationAsks;
+      },
+      get serverAsks() {
+        return supervisor.serverAsks;
       },
       get buildRows() {
         return supervisor.buildRows;
@@ -714,6 +720,10 @@ export class CrewSupervisor {
       steer: (taskId, wake) => this.steer.steerInternal(taskId, wake, SUPERVISOR_STEER),
       standingRule: (taskId) => this.ruleNotes?.standingRule(taskId),
     });
+    this.serverAsks = new ServerAsks(options, {
+      cards: this.cards,
+      ended: (taskId, ended) => this.steer.serverAskEnded(taskId, ended),
+    });
     this.buildRows = new BuildRows(options, {
       present: (taskId, ask) => {
         this.integrationAsks.askForge(taskId, ask);
@@ -913,6 +923,7 @@ export class CrewSupervisor {
       // up leaves that card down: it comes up now, and a card up is redrawn.
       for (const record of this.options.tasks.listLive())
         this.integrationAsks.showWaiting(record.id, true);
+      this.serverAsks.start();
       this.settling.settle.resumePendingSettles();
       this.settling.kept.resumeMergeAuthorizations();
       // A direction revised or retired while the app was closed ends the
@@ -1660,6 +1671,7 @@ export class CrewSupervisor {
   disposeAll(): Promise<void> {
     this.disposed = true;
     this.cards.dispose();
+    this.serverAsks.dispose();
     this.stopAllowedLinks();
     this.stopDirectionWatch();
     // Each program runs again from its record at the next start.

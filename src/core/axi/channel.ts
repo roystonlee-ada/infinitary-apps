@@ -999,6 +999,22 @@ export class AxiChannel {
             };
           return await integrations.ahead(rows, signal);
         }
+        case "integrations.add": {
+          const { name, runs, reason } = (message.input ??
+            {}) as IntegrationOpInput["integrations.add"];
+          if (!integrations.add)
+            return {
+              // i18n-exempt: words served to the crew, which stay English
+              text: "Refused: asking for an MCP server is not open to this task. Say in your report which server the work needs and why.",
+              refused: "refused",
+            };
+          return await integrations.add(
+            String(name ?? ""),
+            String(runs ?? ""),
+            typeof reason === "string" ? reason : undefined,
+            signal,
+          );
+        }
         default:
           return { text: "That is not an integrations operation.", refused: "invalid" };
       }

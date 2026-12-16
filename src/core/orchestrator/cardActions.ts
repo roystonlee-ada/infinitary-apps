@@ -79,6 +79,7 @@ import type { ProjectFilter } from "./projectFilter";
 import { reviewedTaskOf } from "./reviewCard";
 import { reviewHistory } from "./reviewHistory";
 import { decliningAction, parseRunCardArg, rowOwnAnswers } from "./runCards";
+import { SERVER_ASK_CARD } from "./serverAskCards";
 import { holdsMerge, type MergeBehind } from "./settleCardFacts";
 import { askedUnderCardLine } from "./threadWords";
 import type { TypedWake } from "./wakes";
@@ -1107,6 +1108,10 @@ export class CardActions {
       );
       return {};
     }
+    // A crewmate's ask for an MCP server: Connect and sign in leaves its asks
+    // waiting on the sign-in the Settings arrival starts, and Not now ends them.
+    if (card.author === "host" && source === "chrome" && card.id.startsWith(SERVER_ASK_CARD))
+      this.core.serverAsks.chose(card.id, chosen.declines === true);
     if (effect) tellFirstmate();
     switch (effect?.kind) {
       case "settle": {

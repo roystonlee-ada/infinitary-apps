@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "Adicionar %1$@";
 "integrationsMcpBlocked" = "Bloqueado pela sua organização";
 "integrationsMcpBlockedDetail" = "A política da sua organização não permite este servidor MCP, então ele não inicia. As chaves e o login dele são mantidos. Remova-o ou peça à sua organização que o permita.";
+"integrationsMcpConnectAndSignIn" = "Conectar e fazer login";
 "integrationsMcpEditCannotConnect" = "O novo comando não respondeu como servidor MCP. O comando salvo não mudou.";
 "integrationsMcpEditChanged" = "A conexão mudou ao salvar. Abra-a novamente e tente de novo.";
 "integrationsMcpEditCommand" = "Editar comando";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@ pede um login, que você faz no seu navegador. Depois, as ferramentas dele perguntam a você em um cartão até você escolher “Sempre permitida”.";
 "integrationsMcpOfferButton" = "Abrir Integrações";
 "integrationsMcpOfferNotNow" = "Agora não";
-"integrationsMcpOfferOpen" = "Abra Integrações: o formulário do servidor MCP já está preenchido, e conectar abre a página de login.";
+"integrationsMcpOfferOpen" = "“Conectar e fazer login” abre o formulário do servidor MCP já preenchido e conecta, o que abre a página de login no seu navegador.";
 "integrationsMcpOwnApp" = "Usar um app seu";
 "integrationsMcpOwnAppCopied" = "Copiado";
 "integrationsMcpOwnAppCopy" = "Copiar";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "O Windows não inicia %1$@ sozinho: coloque antes dele o programa que o executa, como node.exe para um arquivo JavaScript ou python.exe para um arquivo Python.";
 "integrationsPlaceChanges" = "Qualquer adição ou alteração em %1$@";
 "integrationsPlaceRemovals" = "Qualquer remoção em %1$@";
+"integrationsServerAskAddress" = "Endereço";
+"integrationsServerAskAsked" = "O tripulante de “%1$@” pede para adicionar este servidor MCP.";
+"integrationsServerAskSignIn" = "“Conectar e fazer login” abre a página de login no seu navegador, onde você faz login. A tarefa continua assim que %1$@ se conecta, e as ferramentas dele continuam perguntando a você em um cartão até você escolher “Sempre permitida”.";
+"integrationsServerAskTitle" = "Adicionar %1$@?";
 "integrationsSignInAgain" = "Abrir a página de novo";
 "integrationsSignInCancel" = "Cancelar";
 "integrationsSignInCancelled" = "O login foi cancelado.";

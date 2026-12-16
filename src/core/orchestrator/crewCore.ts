@@ -31,6 +31,7 @@ import type { ReviewRead } from "./reviewHandoff";
 import type { ReviewServed } from "./reviewReads";
 import type { Reviews } from "./reviews";
 import type { RuleNotes } from "./ruleNotes";
+import type { ServerAsks } from "./serverAskCards";
 import type { SettleOwners } from "./settleOwners";
 import type { CrewStarts } from "./starts";
 import type { TaskMoves } from "./taskMoves";
@@ -80,6 +81,7 @@ export type CrewCore = {
   readonly inPlaceWork: InPlaceWork;
   readonly intake: TaskIntake;
   readonly integrationAsks: IntegrationAsks;
+  readonly serverAsks: ServerAsks;
   readonly ladder: IdleLadder;
   readonly moves: TaskMoves;
   readonly overrides: CaptainOverrides;

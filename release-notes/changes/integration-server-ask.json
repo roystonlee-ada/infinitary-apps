@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "integration-server-ask",
+      "kind": "feature",
+      "area": "cards",
+      "title": "A crewmate can ask you to add an MCP server, and one click signs in",
+      "body": "When a crewmate's work needs an MCP server you have not connected, it can now ask for it instead of stopping. A card shows the task, the server's full address and why it is needed. Connect and sign in opens the form filled in and starts the sign-in in your browser at once; your first mate's card for a server does the same, so you no longer press Connect again. The crewmate carries on once the server connects, and hears it if you choose Not now, cancel, or the sign-in fails or times out. Later asks for the same server join the same card.",
+      "picture": {
+        "dark": "integration-server-ask-dark.webp",
+        "light": "integration-server-ask-light.webp",
+        "alt": "The card Add Harbour notes? shows the server's address, the task that asked and the crewmate's reason, above Not now and Connect and sign in"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

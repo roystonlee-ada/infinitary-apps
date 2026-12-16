@@ -50,13 +50,15 @@ export type ChannelAnswer = Omit<BrowserAnswer, "image">;
 /**
  * The integrations' operations a command may ask for (docs/integrations.md,
  * "How a crewmate reaches them"): the roster, one integration's actions,
- * one call, and one ask ahead - `IntegrationsService`'s, for this task, nothing more.
+ * one call, one ask ahead and one ask for an MCP server - `IntegrationsService`'s,
+ * for this task, nothing more.
  */
 export type IntegrationOp =
   | "integrations.list"
   | "integrations.show"
   | "integrations.call"
-  | "integrations.ahead";
+  | "integrations.ahead"
+  | "integrations.add";
 
 export type IntegrationOpInput = {
   "integrations.list": Record<string, never>;
@@ -64,6 +66,8 @@ export type IntegrationOpInput = {
   "integrations.call": { name: string; action: string; input: unknown; reason?: string };
   /** Ask ahead (docs/integrations.md, "Asking ahead"): the rows as the crewmate gave them. */
   "integrations.ahead": { rows: unknown };
+  /** Ask for an MCP server (docs/integrations.md, "Asking for a server"). */
+  "integrations.add": { name: string; runs: string; reason?: string };
 };
 
 /**

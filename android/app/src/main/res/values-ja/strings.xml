@@ -2481,6 +2481,7 @@
     <string name="integrationsMcpAdd">%1$s を追加</string>
     <string name="integrationsMcpBlocked">組織がブロック中</string>
     <string name="integrationsMcpBlockedDetail">組織のポリシーがこの MCP サーバーを許可していないため、起動しません。キーとサインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
+    <string name="integrationsMcpConnectAndSignIn">接続してサインイン</string>
     <string name="integrationsMcpEditCannotConnect">新しいコマンドは MCP サーバーとして応答しませんでした。保存済みのコマンドは変更されていません。</string>
     <string name="integrationsMcpEditChanged">保存中に接続が変更されました。もう一度開いてやり直してください。</string>
     <string name="integrationsMcpEditCommand">コマンドを編集</string>
@@ -2503,7 +2504,7 @@
     <string name="integrationsMcpOfferBody">%1$s はサインインを求めます。サインインはブラウザで行います。その後、ツールは「常に許可」を選ぶまでカードで確認します。</string>
     <string name="integrationsMcpOfferButton">連携を開く</string>
     <string name="integrationsMcpOfferNotNow">今はしない</string>
-    <string name="integrationsMcpOfferOpen">連携を開いてください。MCP サーバーのフォームは入力済みで、接続するとサインインページが開きます。</string>
+    <string name="integrationsMcpOfferOpen">「接続してサインイン」を押すと、入力済みの MCP サーバーのフォームが開いて接続し、ブラウザでサインインページが開きます。</string>
     <string name="integrationsMcpOwnApp">自分のアプリを使う</string>
     <string name="integrationsMcpOwnAppCopied">コピーしました</string>
     <string name="integrationsMcpOwnAppCopy">コピー</string>
@@ -2530,6 +2531,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows は %1$s を単独では起動しません。JavaScript ファイルなら node.exe、Python ファイルなら python.exe のように、それを実行するプログラムを前に書いてください。</string>
     <string name="integrationsPlaceChanges">%1$s 内の追加や変更すべて</string>
     <string name="integrationsPlaceRemovals">%1$s 内の削除すべて</string>
+    <string name="integrationsServerAskAddress">アドレス</string>
+    <string name="integrationsServerAskAsked">「%1$s」のクルーが、この MCP サーバーの追加を求めています。</string>
+    <string name="integrationsServerAskSignIn">「接続してサインイン」を押すと、ブラウザでサインインページが開きます。サインインはそこで行います。%1$s が接続されるとタスクは続きます。ツールは「常に許可」を選ぶまで引き続きカードで確認します。</string>
+    <string name="integrationsServerAskTitle">%1$s を追加しますか?</string>
     <string name="integrationsSignInAgain">ページをもう一度開く</string>
     <string name="integrationsSignInCancel">キャンセル</string>
     <string name="integrationsSignInCancelled">サインインはキャンセルされました。</string>

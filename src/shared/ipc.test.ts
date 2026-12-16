@@ -882,6 +882,7 @@ describe("ipc contract", () => {
     expect([...WORK_INVOKE_CHANNELS].sort()).toEqual([
       "inf:work:action-gate",
       "inf:work:ask-integrations-ahead",
+      "inf:work:ask-mcp-server",
       "inf:work:browser",
       "inf:work:browser-event",
       "inf:work:browser-frame",

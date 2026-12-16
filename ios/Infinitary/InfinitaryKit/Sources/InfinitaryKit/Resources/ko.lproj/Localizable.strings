@@ -2211,6 +2211,7 @@
 "integrationsMcpAdd" = "%1$@ 추가";
 "integrationsMcpBlocked" = "조직이 차단함";
 "integrationsMcpBlockedDetail" = "조직의 정책이 이 MCP 서버를 허용하지 않아서 시작되지 않아요. 키와 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.";
+"integrationsMcpConnectAndSignIn" = "연결하고 로그인";
 "integrationsMcpEditCannotConnect" = "새 명령이 MCP 서버로 응답하지 않았습니다. 저장된 명령은 변경되지 않았습니다.";
 "integrationsMcpEditChanged" = "저장 중에 연결이 변경되었습니다. 다시 열고 시도하세요.";
 "integrationsMcpEditCommand" = "명령 편집";
@@ -2233,7 +2234,7 @@
 "integrationsMcpOfferBody" = "%1$@은(는) 로그인을 요청해요. 로그인은 브라우저에서 해요. 그 뒤 도구는 “항상 허용”을 고를 때까지 카드로 물어봐요.";
 "integrationsMcpOfferButton" = "연동 열기";
 "integrationsMcpOfferNotNow" = "나중에";
-"integrationsMcpOfferOpen" = "연동을 여세요. MCP 서버 양식이 채워져 있고, 연결하면 로그인 페이지가 열려요.";
+"integrationsMcpOfferOpen" = "“연결하고 로그인”을 누르면 채워진 MCP 서버 양식이 열리고 연결되며, 브라우저에서 로그인 페이지가 열려요.";
 "integrationsMcpOwnApp" = "내 앱 사용";
 "integrationsMcpOwnAppCopied" = "복사됨";
 "integrationsMcpOwnAppCopy" = "복사";
@@ -2260,6 +2261,10 @@
 "integrationsMcpWindowsOpensWithApp" = "Windows는 %1$@을(를) 단독으로 시작하지 않아요. JavaScript 파일이면 node.exe, Python 파일이면 python.exe처럼 이 파일을 실행하는 프로그램을 앞에 적으세요.";
 "integrationsPlaceChanges" = "%1$@의 모든 추가 또는 변경";
 "integrationsPlaceRemovals" = "%1$@의 모든 삭제";
+"integrationsServerAskAddress" = "주소";
+"integrationsServerAskAsked" = "“%1$@”의 크루원이 이 MCP 서버를 추가해 달라고 요청해요.";
+"integrationsServerAskSignIn" = "“연결하고 로그인”을 누르면 브라우저에서 로그인 페이지가 열리고, 거기서 로그인해요. %1$@이(가) 연결되면 작업이 이어지고, 도구는 “항상 허용”을 고를 때까지 계속 카드로 물어봐요.";
+"integrationsServerAskTitle" = "%1$@을(를) 추가할까요?";
 "integrationsSignInAgain" = "페이지 다시 열기";
 "integrationsSignInCancel" = "취소";
 "integrationsSignInCancelled" = "로그인이 취소됐어요.";

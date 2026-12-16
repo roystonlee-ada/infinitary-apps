@@ -7,7 +7,11 @@ type IntegrationWireAnswer = ReturnType<typeof integrationAnswerSchema.parse>;
 
 /** What a computer that runs work asks its home for the integrations command, by work request. */
 export type AskHomeForIntegrations = (
-  channel: "inf:work:integrations" | "inf:work:use-integration" | "inf:work:ask-integrations-ahead",
+  channel:
+    | "inf:work:integrations"
+    | "inf:work:use-integration"
+    | "inf:work:ask-integrations-ahead"
+    | "inf:work:ask-mcp-server",
   input: object,
   signal?: AbortSignal,
 ) => Promise<unknown>;
@@ -25,12 +29,14 @@ export type AskHomeForIntegrations = (
 export function integrationsAskedOfHome(
   ask: AskHomeForIntegrations,
   homeAsksAhead: () => boolean = () => false,
+  homeAsksServers: () => boolean = () => false,
 ): TaskIntegrations {
   const asked = async (
     channel:
       | "inf:work:integrations"
       | "inf:work:use-integration"
-      | "inf:work:ask-integrations-ahead",
+      | "inf:work:ask-integrations-ahead"
+      | "inf:work:ask-mcp-server",
     input: object,
     signal?: AbortSignal,
   ): Promise<IntegrationWireAnswer> =>
@@ -67,6 +73,22 @@ export function integrationsAskedOfHome(
         };
       const answer = await asked("inf:work:ask-integrations-ahead", { rows }, signal);
       return { ...words(answer), ...(answer.data ? { data: answer.data } : {}) };
+    },
+    // Asked only of a home that keeps asks for a server (`integrations-ask-server.md`).
+    add: async (name, runs, reason, signal) => {
+      if (!homeAsksServers())
+        return {
+          // i18n-exempt: words served to the crew, which stay English
+          text: `Refused: ${HOME.the} runs an older Infinitary that cannot ask for an MCP server. Say in your report which server the work needs and why; nothing was asked.`,
+          refused: "refused",
+        };
+      return words(
+        await asked(
+          "inf:work:ask-mcp-server",
+          { name, runs, ...(reason !== undefined ? { reason } : {}) },
+          signal,
+        ),
+      );
     },
   };
 }

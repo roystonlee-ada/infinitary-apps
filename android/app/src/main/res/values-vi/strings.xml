@@ -2481,6 +2481,7 @@
     <string name="integrationsMcpAdd">Thêm %1$s</string>
     <string name="integrationsMcpBlocked">Bị tổ chức của bạn chặn</string>
     <string name="integrationsMcpBlockedDetail">Chính sách của tổ chức bạn không cho phép máy chủ MCP này, nên nó không khởi động. Khóa và phiên đăng nhập của nó vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép nó.</string>
+    <string name="integrationsMcpConnectAndSignIn">Kết nối và đăng nhập</string>
     <string name="integrationsMcpEditCannotConnect">Lệnh mới không phản hồi như một máy chủ MCP. Lệnh đã lưu không thay đổi.</string>
     <string name="integrationsMcpEditChanged">Kết nối đã thay đổi trong lúc lưu. Hãy mở lại và thử lại.</string>
     <string name="integrationsMcpEditCommand">Sửa lệnh</string>
@@ -2503,7 +2504,7 @@
     <string name="integrationsMcpOfferBody">%1$s yêu cầu đăng nhập, và bạn sẽ thực hiện trong trình duyệt. Các công cụ của kết nối sau đó sẽ hỏi bạn trên thẻ cho đến khi bạn chọn Luôn cho phép.</string>
     <string name="integrationsMcpOfferButton">Mở Tích hợp</string>
     <string name="integrationsMcpOfferNotNow">Để sau</string>
-    <string name="integrationsMcpOfferOpen">Mở Tích hợp: biểu mẫu máy chủ MCP đã được điền sẵn, và việc kết nối sẽ mở trang đăng nhập.</string>
+    <string name="integrationsMcpOfferOpen">“Kết nối và đăng nhập” mở biểu mẫu máy chủ MCP đã điền sẵn và kết nối, việc này mở trang đăng nhập trong trình duyệt của bạn.</string>
     <string name="integrationsMcpOwnApp">Dùng ứng dụng của riêng bạn</string>
     <string name="integrationsMcpOwnAppCopied">Đã sao chép</string>
     <string name="integrationsMcpOwnAppCopy">Sao chép</string>
@@ -2530,6 +2531,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows không tự khởi động %1$s: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.</string>
     <string name="integrationsPlaceChanges">Mọi thao tác thêm hoặc thay đổi trong %1$s</string>
     <string name="integrationsPlaceRemovals">Mọi thao tác xóa trong %1$s</string>
+    <string name="integrationsServerAskAddress">Địa chỉ</string>
+    <string name="integrationsServerAskAsked">Thủy thủ của “%1$s” xin thêm máy chủ MCP này.</string>
+    <string name="integrationsServerAskSignIn">“Kết nối và đăng nhập” mở trang đăng nhập trong trình duyệt của bạn, nơi bạn đăng nhập. Tác vụ tiếp tục ngay khi %1$s kết nối, và các công cụ của nó vẫn hỏi bạn trên thẻ cho đến khi bạn chọn “Luôn cho phép”.</string>
+    <string name="integrationsServerAskTitle">Thêm %1$s?</string>
     <string name="integrationsSignInAgain">Mở lại trang</string>
     <string name="integrationsSignInCancel">Hủy</string>
     <string name="integrationsSignInCancelled">Đã hủy đăng nhập.</string>

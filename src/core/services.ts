@@ -719,6 +719,7 @@ export async function createServices(
     integrations,
     inbox: integrationInbox,
     panelAsks,
+    serverAsks,
     outsideReads,
     moveKeys: moveIntegrationKeys,
   } = startHomeIntegrations({
@@ -949,6 +950,7 @@ export async function createServices(
     integrations,
     githubGateway,
     panelAsks,
+    serverAsks,
     workflowEvidence,
     batches,
     forgeFor,

@@ -379,6 +379,8 @@ export type SetupExtras = {
   commitName?: CrewSupervisorOptions["commitName"];
   /** A panel's held call was answered: the panel hears the choice (`HomeIntegrations`). */
   panelAskAnswered?: CrewSupervisorOptions["panelAskAnswered"];
+  /** A crewmate's kept asks for an MCP server (docs/integrations.md, "Asking for a server"). */
+  serverAsks?: CrewSupervisorOptions["serverAsks"];
   checkCi?: CrewSupervisorOptions["checkCi"];
   /** The reader check on a crewmate's own card (docs/card-authoring.md, "The reader check"). */
   readerCheck?: CrewSupervisorOptions["readerCheck"];
@@ -755,6 +757,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     ...(extras.githubRead ? { githubRead: extras.githubRead } : {}),
     ...(extras.webRead ? { webRead: extras.webRead } : {}),
     ...(extras.githubWrite ? { githubWrite: extras.githubWrite } : {}),
+    ...(extras.serverAsks ? { serverAsks: extras.serverAsks } : {}),
     ...(extras.sendTakenIntegrationAsk
       ? { sendTakenIntegrationAsk: extras.sendTakenIntegrationAsk }
       : {}),

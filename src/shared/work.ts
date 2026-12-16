@@ -649,6 +649,23 @@ export const workRequests = {
     response: integrationAnswerSchema,
   },
   /**
+   * The integrations command's ask for an MCP server there
+   * (`integrations-ask-server.md`; docs/integrations.md, "Asking for a
+   * server"): the home keeps the ask and raises its own card, and its
+   * captain's sign-in happens where the home is. Nothing connects here.
+   */
+  "inf:work:ask-mcp-server": {
+    effect: "change",
+    request: asked({
+      input: z.object({
+        name: z.string().max(200),
+        runs: z.string().max(4096),
+        reason: z.string().max(4096).optional(),
+      }),
+    }),
+    response: integrationAnswerSchema,
+  },
+  /**
    * The files command's computers and one folder's listing on another of
    * them (docs/files.md): the home answers as for a crewmate of its own.
    */

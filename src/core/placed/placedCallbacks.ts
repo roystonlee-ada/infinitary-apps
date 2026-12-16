@@ -227,6 +227,17 @@ async function answerInWords(
             refused: "refused" as const,
           };
     }
+    case "inf:work:ask-mcp-server": {
+      const { input } = request as InvokeRequest<"inf:work:ask-mcp-server">[0];
+      const add = (callbacks?.integrations ?? missing()).add;
+      return add
+        ? await add(input.name, input.runs, input.reason)
+        : // i18n-exempt: words served to the crew, which stay English
+          {
+            text: "Refused: asking for an MCP server is not open to this task. Say in your report which server the work needs and why.",
+            refused: "refused" as const,
+          };
+    }
     // The Secrets command there lists this Mac's catalog: each field picked, so only metadata leaves.
     case "inf:work:secrets": {
       const catalog = callbacks?.secretsCatalog ?? missing();

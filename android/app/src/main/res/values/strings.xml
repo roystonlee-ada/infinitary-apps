@@ -2570,6 +2570,7 @@
     <string name="integrationsMcpAdd">Add %1$s</string>
     <string name="integrationsMcpBlocked">Blocked by your organization</string>
     <string name="integrationsMcpBlockedDetail">Your organization\'s policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.</string>
+    <string name="integrationsMcpConnectAndSignIn">Connect and sign in</string>
     <string name="integrationsMcpEditCannotConnect">The new command did not answer as an MCP server. The saved command has not changed.</string>
     <string name="integrationsMcpEditChanged">The connection changed while saving. Open it again and retry.</string>
     <string name="integrationsMcpEditCommand">Edit command</string>
@@ -2592,7 +2593,7 @@
     <string name="integrationsMcpOfferBody">%1$s asks for a sign-in, which you make in your browser. Its tools then ask you on a card until you choose Always allow.</string>
     <string name="integrationsMcpOfferButton">Open Integrations</string>
     <string name="integrationsMcpOfferNotNow">Not now</string>
-    <string name="integrationsMcpOfferOpen">Open Integrations: the MCP server form is filled in, and connecting opens the sign-in page.</string>
+    <string name="integrationsMcpOfferOpen">Connect and sign in opens the MCP server form filled in and connects, which opens the sign-in page in your browser.</string>
     <string name="integrationsMcpOwnApp">Use an app of your own</string>
     <string name="integrationsMcpOwnAppCopied">Copied</string>
     <string name="integrationsMcpOwnAppCopy">Copy</string>
@@ -2619,6 +2620,10 @@
     <string name="integrationsMcpWindowsOpensWithApp">Windows does not start %1$s by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.</string>
     <string name="integrationsPlaceChanges">Any add or change in %1$s</string>
     <string name="integrationsPlaceRemovals">Any removal in %1$s</string>
+    <string name="integrationsServerAskAddress">Address</string>
+    <string name="integrationsServerAskAsked">The crewmate on “%1$s” asks to add this MCP server.</string>
+    <string name="integrationsServerAskSignIn">Connect and sign in opens the sign-in page in your browser, where you sign in. The task carries on once %1$s connects, and its tools still ask you on a card until you choose Always allow.</string>
+    <string name="integrationsServerAskTitle">Add %1$s?</string>
     <string name="integrationsSignInAgain">Open the page again</string>
     <string name="integrationsSignInCancel">Cancel</string>
     <string name="integrationsSignInCancelled">The sign-in was cancelled.</string>

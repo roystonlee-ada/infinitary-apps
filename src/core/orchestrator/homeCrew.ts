@@ -137,6 +137,7 @@ export function startHomeCrew({
   integrations,
   githubGateway,
   panelAsks,
+  serverAsks,
   workflowEvidence,
   batches,
   forgeFor,
@@ -216,6 +217,7 @@ export function startHomeCrew({
   integrations: IntegrationsService;
   githubGateway: GithubGatewayService;
   panelAsks: HomeIntegrations["panelAsks"];
+  serverAsks: HomeIntegrations["serverAsks"];
   workflowEvidence: WorkflowEvidenceService;
   batches: Pick<import("../batches/batches").Batches, "record" | "stackDisposition" | "standing">;
   forgeFor: HomeForges["forgeFor"];
@@ -490,6 +492,7 @@ export function startHomeCrew({
           ? githubGateway.sendTaken(rowId, taken, choice)
           : integrations.sendTaken(rowId, taken, choice, picked),
     panelAskAnswered: (askId, declined) => panelAsks.answered(askId, declined),
+    serverAsks,
     reviewGate: (taskId, reviewId) => changeDelivery.reviews.reviewGate(taskId, reviewId),
     readPull: (taskId, prNumber, mergeTask, place) =>
       changeDelivery.merges.pullState(taskId, prNumber, mergeTask, place),

@@ -317,6 +317,14 @@ Files written before read the same: an ask without it draws no "How to get it" p
 An older build reads a file holding `how` as unreadable, because its schema is strict, so no ask waits there and no card comes back after the restart, and its next ask rewrites the file without them; such an asker hears nothing more of that ask.
 The format revision therefore stays at 1.
 
+## A crewmate's asks for an MCP server
+
+`<userData>/integrations/server-asks.json` holds a crewmate's waiting asks for an MCP server (`ServerAskStore`, `docs/integrations.md`, "Asking for a server"), written whole by the store alone, 0600 in its 0700 folder.
+A missing file, or one that does not read, holds no asks: no card comes back, and a task that asked hears nothing more of it.
+An ask whose card's click started a sign-in reads as waiting on its card again at the next start, since no sign-in outlasts a restart.
+An older build never reads the file and leaves it in place; neither its cards nor its wakes come back there, and a newer build reading it later draws the asks of tasks still open again.
+The format revision therefore stays at 1.
+
 ## Card pictures with a demo recording
 
 A card picture may carry an optional `demo` (docs/card-authoring.md, "Demo recordings"): the recording its poster stands for - its id, kind, size, length, byte size and SHA-256.

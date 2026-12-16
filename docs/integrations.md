@@ -324,7 +324,8 @@ A sign-in whose page never comes back, such as a place that shows an error and s
 The wait belongs to the form that connected: a card or a pick that opens the form again for another server while it waits ends that form's attempt only (`inf:integrations:sign-in-cancel` with its attempt), so the new form offers Connect and never the earlier server's page, a sign-in another window started since goes on, even for the same server, and the replaced form's late answer never closes the new form.
 A window controlling a home too old to know attempts (`thisMac.signInAttempts` absent, the `integration-sign-in-attempts` change) names none and sends no cancel on a refill: the new form still offers Connect and the earlier sign-in goes on until Cancel or its limit.
 The other way round, a home leaves the attempt out of `signingIn` for a view that does not list that change (`unreadLook`'s `signInAttempt`), since such a view reads the wait strictly.
-The first mate's `integration-add-mcp` never opens a browser: such a server is refused saying so, and `integration-add` with kind `mcp`, a name and the address puts up the captain's card, whose click opens the MCP form filled in (`settingsItem` `mcp?name=…&runs=…`).
+The first mate's `integration-add-mcp` never opens a browser: such a server is refused saying so, and `integration-add` with kind `mcp`, a name and the address puts up the captain's card, Connect and sign in, whose click opens the MCP form filled in (`settingsItem` `mcp?name=…&runs=…`, `mcpServerArrival`) and connects at once, so the sign-in page opens on that one click and never from the first mate's turn.
+A crewmate's ask for a server lands the same way ("Asking for a server"); Settings opened any other way, and an address too long for the 128 characters an arrival holds, opens the form waiting for Connect.
 Each server's card has its own id, from a 64-bit digest of its name and address, so two servers offered in one turn keep two cards and asking again for one revises its own.
 Like every hands line's card, it goes up on an action that names a source carrying the captain's authority (`docs/task-capture.md`, "Mechanics"): a message of theirs the turn holds, read or accepted as a steer, a scheduled run they asked for, or a crewmate's report passing on the captain's words the host read where the crewmate said they were typed (`captain_words_from`).
 
@@ -669,10 +670,28 @@ An allowance kept this way also runs the task's ordinary asks already waiting in
 The crewmate then makes the calls, and each one inside a kept row runs at once; one outside every kept row asks as usual.
 An ask kept ahead carries its action's signature under `ahead` and none at the top, so a build that predates asking ahead refuses its click as a changed action and never runs the example.
 
+## Asking for a server
+
+A crewmate whose work needs an MCP server the list lacks asks the captain for it: `infinitary-integrations-axi add <name> <https-address> --reason` (`IntegrationsService.forTask`'s `add`).
+Only a web address is asked for, at https or, as a server's sign-in is held, plain http on this computer (`askableMcpAddress`, which the first mate's `integration-add` with kind `mcp` holds to as well): a program runs code on this computer, so the crewmate reports its command and the first mate adds it through `integration-add-mcp`.
+An address an MCP row already connects to answers at once with that row's name, a name another connection holds is refused, a missing reason is refused, and an unsafe data reader has no such verb, since what it read could name a server.
+Any crewmate may ask; nothing connects until the captain's click, and the sign-in itself stays theirs.
+
+Every other ask is kept in `userData/integrations/server-asks.json` (`ServerAskStore`, `src/core/integrations/serverAsks.ts`; 0600 in a 0700 folder, written whole by the store alone), naming the task, the server, its address and the reason.
+The app raises its own card (`ServerAsks`, `src/core/orchestrator/serverAskCards.ts`), titled Add <name>?, on the asking task: the address in full, in mono, the crewmate's reason in its own words, a line saying the click opens the sign-in page in the browser, and the buttons Connect and sign in, the default, and Not now.
+Two asks name one server when their addresses spell the same URL (`serverAddressKey`): a later ask from another task joins the card up with its own task and reason, and a task's second ask for the same server replaces its reason.
+Connect and sign in opens the MCP form filled in and connects, as the first mate's card does ("MCP servers that sign in"), or Slack's setup for Slack's address ("Slack"); its asks then wait on that sign-in.
+
+Each waiting task hears once how its ask ended, as the `mcp-server-ask-ended` wake (`CrewSteer.serverAskEnded`): `IntegrationsService.add` tells the asks what came of every MCP server the form adds (`servers.added`).
+A server connected at an asked address ends every ask for it, whoever connected it, and names the row's name and actions; the card comes down.
+Not now ends each ask on the card; Cancel, a declined or failed sign-in and the 15-minute limit end only the asks whose card's click started that sign-in, each wake saying which.
+A closing task's asks go with it, and the card is drawn again for the tasks still asking or comes down.
+A sign-in does not outlast a restart, so an ask that waited on one waits on its card again at the next start.
+
 ## On a computer that runs work
 
 A crewmate on a computer that runs work (`docs/helper.md`) runs the same command in its shell there, and reaches this Mac's integrations: the integrations and their sign-ins stay here, and nothing of a sign-in goes to that computer.
-That computer's task channel carries the command (`ComputerBrowsers`, `src/core/helper/browsers.ts`), and each list, show and call is asked of this Mac (`inf:work:integrations` for list and show, `inf:work:use-integration` for a call, `inf:work:ask-integrations-ahead` for an ask ahead, sent only to a home that lists `integrations-ask-ahead`; `integrationsAskedOfHome`, `src/core/helper/integrationsThere.ts`, which `SessionHost` gives each task).
+That computer's task channel carries the command (`ComputerBrowsers`, `src/core/helper/browsers.ts`), and each list, show and call is asked of this Mac (`inf:work:integrations` for list and show, `inf:work:use-integration` for a call, `inf:work:ask-integrations-ahead` for an ask ahead, sent only to a home that lists `integrations-ask-ahead`, and `inf:work:ask-mcp-server` for an ask for a server, sent only to a home that lists `integrations-ask-server`, whose card and sign-in stay on this Mac; `integrationsAskedOfHome`, `src/core/helper/integrationsThere.ts`, which `SessionHost` gives each task).
 This Mac answers it through `IntegrationsService.forTask` under the same rules as for a task here, so each call follows this Mac's saved approval rule, and an action at Asks you is kept and presented here.
 A call is a change in the conversation's ledger (`docs/helper.md`, "Holding a conversation"): one asked again after a drop is answered from what this Mac kept, and one this Mac began without a kept answer is never run again.
 A command waiting on this Mac answers before its command process is stopped, and a call not yet sent when it stops is never sent later.

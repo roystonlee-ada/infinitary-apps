@@ -32,6 +32,7 @@ import { INBOX_ID, Inbox, launcherDataDir } from "./providers/inbox";
 import { mcpIntegration } from "./providers/mcp/mcpIntegration";
 import { standInIntegration } from "./providers/standIn";
 import type { IntegrationKeys } from "./secrets";
+import { ServerAskStore } from "./serverAsks";
 import { IntegrationsService } from "./service";
 import type { IntegrationCallAudit } from "./serviceTypes";
 import { IntegrationSettingsStore } from "./store";
@@ -51,6 +52,8 @@ export type HomeIntegrations = {
   inbox: Inbox;
   /** One ask per panel and action at a time (docs/integrations.md, "Panels"). */
   panelAsks: PanelAsks;
+  /** A crewmate's kept asks for an MCP server, whose cards the crew draws. */
+  serverAsks: ServerAskStore;
   /** Move a key an earlier version kept outside Secrets - a sign-in's file, an MCP server's line - into Secrets, once Secrets exists. */
   moveKeys: () => Promise<void>;
   /** Which conversations received fenced words, and when, so they go when due. */
@@ -58,7 +61,7 @@ export type HomeIntegrations = {
 };
 
 /** What an integration's ask and a saved attachment reach of the crew. */
-export type IntegrationsCrew = Pick<CrewSupervisor, "integrationAsks" | "sessions">;
+export type IntegrationsCrew = Pick<CrewSupervisor, "integrationAsks" | "serverAsks" | "sessions">;
 
 export function startHomeIntegrations(options: {
   host: Pick<HostCapabilities, "app" | "openExternal" | "openSignInPage">;
@@ -174,6 +177,7 @@ export function startHomeIntegrations(options: {
   // The inbox's switch is its connection's pause (INF-1567): off, its door refuses.
   integrationInbox.pausedThrough(() => integrationSettings.read()[INBOX_ID]?.paused === true);
   const panelAsks = new PanelAsks(paths.integrationsDir);
+  const serverAsks = new ServerAskStore(paths.integrationsDir);
   const integrations = new IntegrationsService({
     bindings: [
       githubIntegration({
@@ -284,12 +288,17 @@ export function startHomeIntegrations(options: {
     now,
     push: (view) => options.emit("inf:integrations", view),
     ruleChanged: () => options.crew().integrationAsks.redrawQuestions(),
+    servers: {
+      ask: (taskId, ask) => options.crew().serverAsks.ask(taskId, ask),
+      added: (outcome) => options.crew().serverAsks.added(outcome),
+    },
   });
   integrationsChanged = () => integrations.changed();
   return {
     integrations,
     inbox: integrationInbox,
     panelAsks,
+    serverAsks,
     outsideReads,
     moveKeys: async () => {
       await Promise.all([googleBinding?.moveKeys(), mcpBinding.moveKeys()]);
