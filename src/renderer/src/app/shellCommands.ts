@@ -604,6 +604,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "secrets.move": () => {
     startSecretsMove();
   },
+  "secrets.import-env": () =>
+    openSettingsAt("secrets", "[data-secrets-import]", (button) => button.click()),
   "projects.move-from-firstmate": () => {
     void startFirstmateMove({ goHome: true });
   },

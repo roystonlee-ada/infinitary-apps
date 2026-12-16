@@ -1370,6 +1370,21 @@ export const KEYBOARD_COMMANDS = {
     },
     section: "secrets",
   },
+  // Opens Settings → Secrets and presses Import from a .env file; no default key.
+  "secrets.import-env": {
+    get label() {
+      return m.commandSecretsImport();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandSecretsImportWords());
+    },
+    section: "secrets",
+  },
   // INF-9424's plan, part 3: picks a kunchenguid/firstmate folder (or drafts
   // the words alone in a view) and goes home with the migration ask drafted in
   // the message box without sending; no default key.

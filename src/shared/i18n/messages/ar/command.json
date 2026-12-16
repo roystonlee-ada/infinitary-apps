@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "جزء, لوحة, أعلى",
   "commandRunbooksOpenFolder": "فتح مجلد أدلة التشغيل",
   "commandRunbooksOpenFolderWords": "مجلد, إرشادات, تخصيص",
+  "commandSecretsImport": "استيراد الأسرار من ملف .env",
+  "commandSecretsImportWords": "env, dotenv, استيراد, ملف, مفاتيح, نسخ",
   "commandSecretsMove": "نقل الأسرار من أداة أخرى",
   "commandSecretsMoveWords": "استيراد, نقل, ترحيل, Automic Vault, .env, Keychain",
   "commandSettingsAutomation": "فتح الأتمتة",

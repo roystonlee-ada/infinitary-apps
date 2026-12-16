@@ -204,6 +204,25 @@ Cuando eliges **Traer a Secretos**, esa computadora ejecuta el comando y envía 
 **Leerlo** envía una vez cada valor que contiene el archivo, para que la tarjeta pueda enumerar sus nombres, y Secretos sigue guardando solo lo que marcas.
 Cuando ese comando necesita una clave que guarda Secretos, lo confirmas de la misma manera, e Infinitary envía la clave a esa computadora solo para esa ejecución.
 
+## Importar secretos de un archivo .env {#import-secrets-from-a-env-file}
+
+Para copiar muchos secretos de un archivo .env de una vez, sin tripulante:
+
+1. Elige **Importar de un archivo .env** en Configuración → Secretos, o **Importar secretos de un archivo .env** en la búsqueda de comandos.
+2. Elige el archivo en el diálogo Abrir de tu computadora.
+3. Revisa el lugar, marca cada secreto que quieras guardar y elige **Importar**.
+
+Infinitary lee el archivo por sí mismo y solo guarda lo que marcas.
+Ningún tripulante ni modelo ve un valor, y el archivo nunca cambia.
+El lugar empieza como el proyecto cuya carpeta contiene el archivo, o **En todas partes** para un archivo fuera de todo proyecto; es una etiqueta que distingue dos secretos con el mismo nombre y no limita qué tareas pueden usarlos.
+Un nombre que ya guardas en ese lugar llega sin marcar y dice qué versión reemplazaría.
+Un nombre con un valor vacío, demasiado grande, que no es texto o cifrado con dotenvx no se puede marcar.
+Cada secreto recibe una referencia hecha con su nombre, como `OPENAI_API_KEY` como `openai-api-key`.
+El historial de uso enumera una entrada que nombra el archivo y las referencias.
+
+En una ventana de otra de tus computadoras, el diálogo y el archivo son de esa computadora, y los valores marcados viajan una vez por la conexión entre tus computadoras.
+**Importar de un archivo .env** está desactivado donde **Agregar secreto** lo está.
+
 ## Claves de tus integraciones {#keys-for-your-integrations}
 
 Cuando inicias sesión en Google o en un servidor MCP, o agregas un servidor MCP con claves, en Configuración → **Integraciones**, Infinitary guarda esas claves en Secretos.

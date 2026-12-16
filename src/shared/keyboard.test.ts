@@ -125,6 +125,7 @@ describe("the command catalog", () => {
       "settings.integrations",
       "settings.secrets",
       "secrets.move", // INF-4718 piece 2: starts the ask to move secrets in, chosen by name.
+      "secrets.import-env", // Opens Secrets and presses Import from a .env file, chosen by name.
       "projects.move-from-firstmate", // INF-9424 part 3: migrates a kunchenguid/firstmate setup, chosen by name.
       "automation.pause-all",
       "ambient.style", // INF-5610's plan: Choose ambient music is chosen by name.
@@ -261,6 +262,7 @@ describe("the command catalog", () => {
       "settings.integrations",
       "settings.secrets",
       "secrets.move",
+      "secrets.import-env",
       "projects.move-from-firstmate",
       "automation.pause-all",
       "ambient.toggle",

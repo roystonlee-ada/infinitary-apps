@@ -1850,6 +1850,8 @@
     <string name="commandRegionsUpWords">جزء, لوحة, أعلى</string>
     <string name="commandRunbooksOpenFolder">فتح مجلد أدلة التشغيل</string>
     <string name="commandRunbooksOpenFolderWords">مجلد, إرشادات, تخصيص</string>
+    <string name="commandSecretsImport">استيراد الأسرار من ملف .env</string>
+    <string name="commandSecretsImportWords">env, dotenv, استيراد, ملف, مفاتيح, نسخ</string>
     <string name="commandSecretsMove">نقل الأسرار من أداة أخرى</string>
     <string name="commandSecretsMoveWords">استيراد, نقل, ترحيل, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">فتح الأتمتة</string>
@@ -5791,6 +5793,15 @@
     <string name="secretsEnrollConfirmReason">السماح لـ %1$s بالموافقة على استخدامات الأسرار على %2$s</string>
     <string name="secretsEnrollHomeReason">السماح لـ %1$s بالموافقة على استخدام الأسرار.</string>
     <string name="secretsHistoryExportTitle">تصدير سجل الأسرار</string>
+    <string name="secretsImportCannotEncrypted">مشفّرة بواسطة dotenvx، فلن تفيد بعد حفظها.</string>
+    <string name="secretsImportDialogButton">استيراد</string>
+    <string name="secretsImportDialogTitle">اختر ملف .env لاستيراده</string>
+    <string name="secretsImportGone">انتهى هذا الاستيراد، فلم يُحفظ شيء. اختر الملف مرة أخرى.</string>
+    <string name="secretsImportReason">استُوردت من ملف .env اخترته</string>
+    <string name="secretsImportRefusedNoNames">لا يحتوي هذا الملف على أسطر NAME=value لاستيرادها.</string>
+    <string name="secretsImportRefusedTooLarge">حجم هذا الملف أكبر من 8 ميغابايت، لذا لم يقرأه Infinitary.</string>
+    <string name="secretsImportRefusedUnreadable">تعذّر على Infinitary قراءة هذا الملف.</string>
+    <string name="secretsImportTool">ملف .env</string>
     <string name="secretsKeyOpenTitle">اختيار مفتاح الاسترداد المنفصل الخاص به</string>
     <string name="secretsKeySaveMessage">احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.</string>
     <string name="secretsKeySaveTitle">حفظ مفتاح الاسترداد المنفصل</string>
@@ -5876,6 +5887,7 @@
     <string name="secretsWindowEnded">أنهى %1$s الوصول إلى %2$s.</string>
     <string name="secretsWindowForgot">نسي %1$s ‏%2$s في الأسرار.</string>
     <string name="secretsWindowHistory">حذف %1$s سجل استخدام الأسرار.</string>
+    <string name="secretsWindowImported">استورد %1$s أسرارًا من ملف .env.</string>
     <string name="secretsWindowReplaced">استبدل %1$s ‏%2$s في الأسرار.</string>
     <string name="sentFilePasted">نص ملصق</string>
     <string name="sentPictureGone">لم تعد نسختها المحفوظة موجودة</string>
@@ -7975,6 +7987,18 @@
     <string name="settingsSecretsForgetRemovesThere">يزيله Infinitary من %1$s، ولا يمكن لأي مهمة استخدامه بعد ذلك.</string>
     <string name="settingsSecretsForgottenThere">نُسي السر على %1$s.</string>
     <string name="settingsSecretsHistoryExported">صُدِّر السجل.</string>
+    <string name="settingsSecretsImport">استيراد من ملف .env</string>
+    <string name="settingsSecretsImportChanged">لم تُستبدل لأنها تغيّرت بعد فتح هذه الورقة: %1$s</string>
+    <string name="settingsSecretsImportDone">الأسرار المستوردة: %1$s. الاستخدامات الجديدة تطلب الموافقة.</string>
+    <string name="settingsSecretsImportEverywhere">في كل مكان</string>
+    <string name="settingsSecretsImportFile">الملف</string>
+    <string name="settingsSecretsImportKeep">استيراد</string>
+    <string name="settingsSecretsImportNote">قرأ Infinitary هذا الملف على هذا الحاسوب ويحتفظ فقط بما تحدده. لا تُعرض أي قيمة هنا ولا يتغيّر الملف.</string>
+    <string name="settingsSecretsImportPicks">حدّد كل سرّ تريد حفظه</string>
+    <string name="settingsSecretsImportPlace">المكان</string>
+    <string name="settingsSecretsImportPlaceNote">المكان تسمية تميّز بين سرّين يحملان الاسم نفسه. وهو لا يحدّ من المهام التي يمكنها استخدامهما.</string>
+    <string name="settingsSecretsImportUpdateThere">حدّث Infinitary على %1$s لاستيراد ملف .env من هنا.</string>
+    <string name="settingsSecretsImporting">جارٍ الاستيراد…</string>
     <string name="settingsSecretsKeptDecisionModels">يحتفظ Infinitary بهذا المفتاح لنموذج قرارات شغّلته ويرسله دون أن يسألك: تشغيل النموذج بمفتاحه كان موافقتك. استبدله أو أزله في الإعدادات ← الذكاء.</string>
     <string name="settingsSecretsKeptForProgram">يحتفظ Infinitary بهذا لخادم أضفته في التكاملات ويعطيه للخادم في كل مرة يبدأ فيها دون أن يسألك: إضافته مع الخادم كانت موافقتك. أزل الخادم هناك لنسيانه.</string>
     <string name="settingsSecretsKeptLeftOver">لم يعد أي اتصال تقارير يستخدم هذه الترويسة، فلن تفقد شيئًا إن نسيتها.</string>

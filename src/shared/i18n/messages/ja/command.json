@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "ペイン, パネル, 上",
   "commandRunbooksOpenFolder": "ランブックのフォルダを開く",
   "commandRunbooksOpenFolderWords": "ディレクトリ, 手引き, カスタマイズ",
+  "commandSecretsImport": ".env ファイルからシークレットをインポート",
+  "commandSecretsImportWords": "env, dotenv, インポート, ファイル, キー, コピー",
   "commandSecretsMove": "別のツールからシークレットを移す",
   "commandSecretsMoveWords": "インポート, 移行, 取り込み, Automic Vault, .env, キーチェーン",
   "commandSettingsAutomation": "自動化を開く",

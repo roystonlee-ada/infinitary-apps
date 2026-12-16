@@ -171,6 +171,25 @@ When you choose **Bring into Secrets**, that computer runs the command and sends
 **Read it** sends every value the file holds once, so the card can list their names, and Secrets still keeps only what you tick.
 When that command needs a key Secrets keeps, you confirm it the same way, and Infinitary sends the key to that computer for that one run only.
 
+## Import secrets from a .env file
+
+To copy many secrets from a .env file in one go, with no crewmate:
+
+1. Choose **Import from a .env file** in Settings → Secrets, or **Import secrets from a .env file** in command search.
+2. Choose the file in your computer's Open dialog.
+3. Check the place, tick each secret to keep and choose **Import**.
+
+Infinitary reads the file itself and keeps only what you tick.
+No crewmate or model sees a value, and the file is never changed.
+The place starts as the project whose folder holds the file, or **Everywhere** for a file outside every project; it is a label that tells two secrets with one name apart, and does not limit which tasks can use them.
+A name you already keep in that place arrives unticked and says which version it would replace.
+A name with an empty, oversized, non-text or dotenvx-encrypted value cannot be ticked.
+Each secret gets a reference made from its name, such as `OPENAI_API_KEY` as `openai-api-key`; you cannot rename it here, but you can later.
+What happened lists one entry naming the file and the references.
+
+In a window on another of your computers, the dialog and the file are that computer's, and the ticked values travel once over the connection between your computers.
+**Import from a .env file** is off where **Add secret** is off.
+
 ## Keys for your integrations
 
 When you sign in to Google or to an MCP server, or add an MCP server with keys, in Settings → **Integrations**, Infinitary keeps those keys in Secrets.

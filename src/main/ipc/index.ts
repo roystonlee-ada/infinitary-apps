@@ -26,6 +26,7 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
+import { SECRETS_WORDS } from "@shared/secrets";
 import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
@@ -39,6 +40,7 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
+import { EnvImports } from "../host/secretEnvImport";
 import {
   focusedFrameName,
   offerWindowKey,
@@ -537,6 +539,49 @@ export function registerIpc(options: IpcOptions): void {
     await writePrivateFile(picked.filePath, history);
     return { saved: true };
   });
+
+  // Import from a .env file (docs/secrets.md, "Importing from a .env file"): the
+  // system's Open dialog, the read and the hold of the values are this process's,
+  // on the computer whose window pressed Import; the page never names a path and
+  // never receives a value. The ticked values leave inside one core request.
+  const envImports = new EnvImports();
+  app.on("will-quit", () => envImports.dropAll());
+  const watched = new WeakSet<WebContents>();
+  handleInvoke("inf:secrets:import-pick", rendererSource, async (event) => {
+    const options: OpenDialogOptions = {
+      title: m.secretsImportDialogTitle(),
+      buttonLabel: m.secretsImportDialogButton(),
+      properties: ["openFile", "showHiddenFiles"],
+    };
+    const owner = BrowserWindow.fromWebContents(event.sender);
+    const picked = owner
+      ? await dialog.showOpenDialog(owner, options)
+      : await dialog.showOpenDialog(options);
+    const path = picked.filePaths[0];
+    if (picked.canceled || !path) return { kind: "cancelled" as const };
+    if (!watched.has(event.sender)) {
+      watched.add(event.sender);
+      const id = event.sender.id;
+      event.sender.once("destroyed", () => envImports.closeWindow(id));
+      event.sender.on("did-navigate", () => envImports.closeWindow(id));
+    }
+    return envImports.pick(event.sender.id, path);
+  });
+  handleInvoke("inf:secrets:import-keep", rendererSource, (event, input) =>
+    envImports
+      .keep(event.sender.id, input, (request) =>
+        shell.dispatch("inf:secrets:import", [request], viewerOf(event.sender)),
+      )
+      .catch(() => ({
+        imported: false,
+        kept: 0,
+        changed: [],
+        words: SECRETS_WORDS.unavailable,
+      })),
+  );
+  handleInvoke("inf:secrets:import-cancel", rendererSource, (event, id) => ({
+    cancelled: envImports.cancel(event.sender.id, id),
+  }));
 
   // Wrapped's Save picture: the save sheet on the asking window, opened in
   // Downloads with the suggested name; the window's PNG is checked before it

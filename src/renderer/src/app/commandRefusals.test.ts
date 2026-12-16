@@ -289,6 +289,13 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  it("refuses Import from a .env file where this computer cannot confirm the person", () => {
+    expect(commandRefusal("secrets.import-env", { ...HOME, secretsCrewOff: true }, CLEAR)).toBe(
+      "Off until this computer can confirm it is you",
+    );
+    expect(commandRefusal("secrets.import-env", HOME, CLEAR)).toBeNull();
+  });
+
   it("refuses Try again where Devices is not offered", () => {
     expect(commandRefusal("devices.try-again", HOME, CLEAR)).toBeNull();
     expect(commandRefusal("devices.try-again", { ...HOME, devicesShown: false }, CLEAR)).toBe(

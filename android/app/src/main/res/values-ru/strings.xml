@@ -1716,6 +1716,8 @@
     <string name="commandRegionsUpWords">область, панель, вверх</string>
     <string name="commandRunbooksOpenFolder">Открыть папку руководств</string>
     <string name="commandRunbooksOpenFolderWords">каталог, рекомендации, настроить</string>
+    <string name="commandSecretsImport">Импортировать секреты из файла .env</string>
+    <string name="commandSecretsImportWords">env, dotenv, импорт, файл, ключи, копировать</string>
     <string name="commandSecretsMove">Перенести секреты из другой программы</string>
     <string name="commandSecretsMoveWords">импорт, перенести, миграция, Automic Vault, .env, Связка ключей</string>
     <string name="commandSettingsAutomation">Открыть раздел «Автоматизация»</string>
@@ -5417,6 +5419,15 @@
     <string name="secretsEnrollConfirmReason">разрешить %1$s одобрять использование Секретов на компьютере %2$s</string>
     <string name="secretsEnrollHomeReason">Разрешить %1$s одобрять использование Секретов.</string>
     <string name="secretsHistoryExportTitle">Экспортировать историю Секретов</string>
+    <string name="secretsImportCannotEncrypted">Зашифровано dotenvx, поэтому после сохранения оно было бы бесполезно.</string>
+    <string name="secretsImportDialogButton">Импортировать</string>
+    <string name="secretsImportDialogTitle">Выберите файл .env для импорта</string>
+    <string name="secretsImportGone">Этот импорт завершён, поэтому ничего не сохранено. Выберите файл ещё раз.</string>
+    <string name="secretsImportReason">Импортировано из выбранного вами файла .env</string>
+    <string name="secretsImportRefusedNoNames">В этом файле нет строк вида ИМЯ=значение для импорта.</string>
+    <string name="secretsImportRefusedTooLarge">Этот файл больше 8 МБ, поэтому Infinitary не стал его читать.</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary не удалось прочитать этот файл.</string>
+    <string name="secretsImportTool">файл .env</string>
     <string name="secretsKeyOpenTitle">Выберите отдельный ключ восстановления</string>
     <string name="secretsKeySaveMessage">Храните этот ключ отдельно от архива. Любой, у кого есть и то и другое, может прочитать сохранённые секреты. Сбросить ключ нельзя.</string>
     <string name="secretsKeySaveTitle">Сохранить отдельный ключ восстановления</string>
@@ -5490,6 +5501,7 @@
     <string name="secretsWindowEnded">Компьютер %1$s закрыл доступ к %2$s.</string>
     <string name="secretsWindowForgot">Компьютер %1$s удалил %2$s из Секретов.</string>
     <string name="secretsWindowHistory">Компьютер %1$s удалил историю использования Секретов.</string>
+    <string name="secretsWindowImported">Компьютер %1$s импортировал секреты из файла .env.</string>
     <string name="secretsWindowReplaced">Компьютер %1$s заменил %2$s в Секретах.</string>
     <string name="sentFilePasted">Вставленный текст</string>
     <string name="sentPictureGone">Сохранённой копии больше нет</string>
@@ -7507,6 +7519,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary удалит его с компьютера %1$s, и после этого ни одна задача не сможет его использовать.</string>
     <string name="settingsSecretsForgottenThere">Компьютер %1$s забыл секрет.</string>
     <string name="settingsSecretsHistoryExported">История экспортирована.</string>
+    <string name="settingsSecretsImport">Импорт из файла .env</string>
+    <string name="settingsSecretsImportChanged">Не заменены, потому что изменились после открытия этого окна: %1$s</string>
+    <string name="settingsSecretsImportDone">Импортировано секретов: %1$s. Новые использования запрашивают одобрение.</string>
+    <string name="settingsSecretsImportEverywhere">Везде</string>
+    <string name="settingsSecretsImportFile">Файл</string>
+    <string name="settingsSecretsImportKeep">Импортировать</string>
+    <string name="settingsSecretsImportNote">Infinitary прочитал этот файл на этом компьютере и сохранит только отмеченное. Значения здесь не показываются, а файл не меняется.</string>
+    <string name="settingsSecretsImportPicks">Отметьте каждый секрет, который нужно сохранить</string>
+    <string name="settingsSecretsImportPlace">Место</string>
+    <string name="settingsSecretsImportPlaceNote">Место — это метка, которая отличает два секрета с одним именем. Она не ограничивает, какие задачи могут их использовать.</string>
+    <string name="settingsSecretsImportUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы импортировать файл .env отсюда.</string>
+    <string name="settingsSecretsImporting">Импорт…</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary хранит этот ключ для включённой вами модели решений и отправляет его, не спрашивая: включив модель с её ключом, вы дали согласие. Заменить или удалить его можно в разделе Настройки → Интеллект.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary хранит этот секрет для сервера, который вы добавили в Интеграциях, и передаёт его этому серверу при каждом запуске, не спрашивая: добавив его вместе с сервером, вы дали согласие. Чтобы забыть секрет, удалите там сервер.</string>
     <string name="settingsSecretsKeptLeftOver">Этот заголовок больше не использует ни одно подключение для отчётов, поэтому, если его забыть, ничего не потеряется.</string>

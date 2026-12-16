@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "창, 패널, 위",
   "commandRunbooksOpenFolder": "런북 폴더 열기",
   "commandRunbooksOpenFolderWords": "디렉터리, 안내, 사용자화",
+  "commandSecretsImport": ".env 파일에서 비밀 정보 가져오기",
+  "commandSecretsImportWords": "env, dotenv, 가져오기, 파일, 키, 복사",
   "commandSecretsMove": "다른 도구에서 비밀 정보 옮기기",
   "commandSecretsMoveWords": "가져오기, 이전, 옮기기, Automic Vault, .env, 키체인",
   "commandSettingsAutomation": "자동화 열기",

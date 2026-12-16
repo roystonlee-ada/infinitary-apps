@@ -1582,6 +1582,8 @@
     <string name="commandRegionsUpWords">Bereich, Panel, oben, hoch</string>
     <string name="commandRunbooksOpenFolder">Deinen Leitfäden-Ordner öffnen</string>
     <string name="commandRunbooksOpenFolderWords">Ordner, Verzeichnis, Anleitungen, anpassen</string>
+    <string name="commandSecretsImport">Geheimnisse aus einer .env-Datei importieren</string>
+    <string name="commandSecretsImportWords">env, dotenv, importieren, Datei, Schlüssel, kopieren</string>
     <string name="commandSecretsMove">Geheimnisse aus einem anderen Werkzeug übernehmen</string>
     <string name="commandSecretsMoveWords">importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund</string>
     <string name="commandSettingsAutomation">Automatisierung öffnen</string>
@@ -5043,6 +5045,15 @@
     <string name="secretsEnrollConfirmReason">%1$s Nutzungen von Geheimnisse auf %2$s freigeben lassen</string>
     <string name="secretsEnrollHomeReason">%1$s Geheimnisse freigeben lassen.</string>
     <string name="secretsHistoryExportTitle">Verlauf der Geheimnisse exportieren</string>
+    <string name="secretsImportCannotEncrypted">Mit dotenvx verschlüsselt, daher nach dem Speichern unbrauchbar.</string>
+    <string name="secretsImportDialogButton">Importieren</string>
+    <string name="secretsImportDialogTitle">Eine .env-Datei zum Importieren wählen</string>
+    <string name="secretsImportGone">Dieser Import ist beendet, daher wurde nichts gespeichert. Wähle die Datei erneut.</string>
+    <string name="secretsImportReason">Aus einer von dir gewählten .env-Datei importiert</string>
+    <string name="secretsImportRefusedNoNames">Diese Datei enthält keine NAME=Wert-Zeilen zum Importieren.</string>
+    <string name="secretsImportRefusedTooLarge">Diese Datei ist größer als 8 MB, daher hat Infinitary sie nicht gelesen.</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary konnte diese Datei nicht lesen.</string>
+    <string name="secretsImportTool">.env-Datei</string>
     <string name="secretsKeyOpenTitle">Den zugehörigen Wiederherstellungsschlüssel wählen</string>
     <string name="secretsKeySaveMessage">Bewahre diesen Schlüssel getrennt vom Archiv auf. Wer beides hat, kann die gespeicherten Geheimnisse lesen. Der Schlüssel lässt sich nicht zurücksetzen.</string>
     <string name="secretsKeySaveTitle">Separaten Wiederherstellungsschlüssel sichern</string>
@@ -5104,6 +5115,7 @@
     <string name="secretsWindowEnded">%1$s hat den Zugriff auf %2$s beendet.</string>
     <string name="secretsWindowForgot">%1$s hat %2$s in Geheimnisse vergessen.</string>
     <string name="secretsWindowHistory">%1$s hat den Nutzungsverlauf von Geheimnisse gelöscht.</string>
+    <string name="secretsWindowImported">%1$s hat Geheimnisse aus einer .env-Datei importiert.</string>
     <string name="secretsWindowReplaced">%1$s hat %2$s in Geheimnisse ersetzt.</string>
     <string name="sentFilePasted">Eingefügter Text</string>
     <string name="sentPictureGone">Die gespeicherte Kopie ist nicht mehr da</string>
@@ -7039,6 +7051,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary entfernt es von %1$s, und danach kann keine Aufgabe es mehr nutzen.</string>
     <string name="settingsSecretsForgottenThere">Secret auf %1$s vergessen.</string>
     <string name="settingsSecretsHistoryExported">Verlauf exportiert.</string>
+    <string name="settingsSecretsImport">Aus einer .env-Datei importieren</string>
+    <string name="settingsSecretsImportChanged">Nicht ersetzt, weil sie sich geändert haben, nachdem du dieses Blatt geöffnet hast: %1$s</string>
+    <string name="settingsSecretsImportDone">Importierte Geheimnisse: %1$s. Neue Nutzungen fragen nach einer Freigabe.</string>
+    <string name="settingsSecretsImportEverywhere">Überall</string>
+    <string name="settingsSecretsImportFile">Datei</string>
+    <string name="settingsSecretsImportKeep">Importieren</string>
+    <string name="settingsSecretsImportNote">Infinitary hat diese Datei auf diesem Computer gelesen und speichert nur, was du ankreuzt. Hier wird kein Wert angezeigt, und die Datei bleibt unverändert.</string>
+    <string name="settingsSecretsImportPicks">Hake jedes Geheimnis an, das gespeichert werden soll</string>
+    <string name="settingsSecretsImportPlace">Ort</string>
+    <string name="settingsSecretsImportPlaceNote">Ein Ort ist eine Bezeichnung, die zwei Geheimnisse mit demselben Namen unterscheidet. Er schränkt nicht ein, welche Aufgaben sie nutzen dürfen.</string>
+    <string name="settingsSecretsImportUpdateThere">Aktualisiere Infinitary auf %1$s, um von hier aus eine .env-Datei zu importieren.</string>
+    <string name="settingsSecretsImporting">Wird importiert …</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary bewahrt diesen Schlüssel für ein Entscheidungsmodell auf, das du eingeschaltet hast, und sendet ihn ohne Rückfrage: Das Einschalten des Modells mit seinem Schlüssel war deine Zustimmung. Ersetze oder entferne ihn in Einstellungen → Intelligenz.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary bewahrt dies für einen Server auf, den du in Integrationen hinzugefügt hast, und gibt es dem Server bei jedem Start ohne Rückfrage: Es mit dem Server hinzuzufügen war deine Zustimmung. Entferne den Server dort, um es zu vergessen.</string>
     <string name="settingsSecretsKeptLeftOver">Keine Berichtsverbindung nutzt diesen Header mehr, also geht nichts verloren, wenn du ihn vergisst.</string>

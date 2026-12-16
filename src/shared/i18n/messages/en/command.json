@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "pane, panel, up",
   "commandRunbooksOpenFolder": "Open your runbooks folder",
   "commandRunbooksOpenFolderWords": "directory, guidance, customize",
+  "commandSecretsImport": "Import secrets from a .env file",
+  "commandSecretsImportWords": "env, dotenv, import, file, keys, copy",
   "commandSecretsMove": "Move secrets from another tool",
   "commandSecretsMoveWords": "import, bring, migrate, Automic Vault, .env, Keychain",
   "commandSettingsAutomation": "Open Automation",

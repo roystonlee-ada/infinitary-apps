@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "Bereich, Panel, oben, hoch",
   "commandRunbooksOpenFolder": "Deinen Leitfäden-Ordner öffnen",
   "commandRunbooksOpenFolderWords": "Ordner, Verzeichnis, Anleitungen, anpassen",
+  "commandSecretsImport": "Geheimnisse aus einer .env-Datei importieren",
+  "commandSecretsImportWords": "env, dotenv, importieren, Datei, Schlüssel, kopieren",
   "commandSecretsMove": "Geheimnisse aus einem anderen Werkzeug übernehmen",
   "commandSecretsMoveWords": "importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund",
   "commandSettingsAutomation": "Automatisierung öffnen",

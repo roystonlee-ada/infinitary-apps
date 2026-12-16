@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "khung, bảng, lên",
   "commandRunbooksOpenFolder": "Mở thư mục quy trình của bạn",
   "commandRunbooksOpenFolderWords": "thư mục, hướng dẫn, tùy chỉnh",
+  "commandSecretsImport": "Nhập bí mật từ tệp .env",
+  "commandSecretsImportWords": "env, dotenv, nhập, tệp, khóa, sao chép",
   "commandSecretsMove": "Chuyển bí mật từ công cụ khác",
   "commandSecretsMoveWords": "nhập, mang sang, chuyển, Automic Vault, .env, Keychain",
   "commandSettingsAutomation": "Mở Tự động hóa",

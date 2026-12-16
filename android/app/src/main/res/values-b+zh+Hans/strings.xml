@@ -1515,6 +1515,8 @@
     <string name="commandRegionsUpWords">窗格, 面板, 上</string>
     <string name="commandRunbooksOpenFolder">打开你的操作手册文件夹</string>
     <string name="commandRunbooksOpenFolderWords">目录, 指南, 自定义</string>
+    <string name="commandSecretsImport">从 .env 文件导入机密</string>
+    <string name="commandSecretsImportWords">env, dotenv, 导入, 文件, 密钥, 复制</string>
     <string name="commandSecretsMove">从其他工具迁入机密</string>
     <string name="commandSecretsMoveWords">导入, 迁移, 迁入, Automic Vault, .env, 钥匙串</string>
     <string name="commandSettingsAutomation">打开自动化</string>
@@ -4856,6 +4858,15 @@
     <string name="secretsEnrollConfirmReason">允许 %1$s 批准 %2$s 上机密的使用</string>
     <string name="secretsEnrollHomeReason">允许 %1$s 批准机密使用。</string>
     <string name="secretsHistoryExportTitle">导出机密历史记录</string>
+    <string name="secretsImportCannotEncrypted">已被 dotenvx 加密，保存后也无法使用。</string>
+    <string name="secretsImportDialogButton">导入</string>
+    <string name="secretsImportDialogTitle">选择要导入的 .env 文件</string>
+    <string name="secretsImportGone">此次导入已结束，没有保存任何内容。请重新选择文件。</string>
+    <string name="secretsImportReason">从你选择的 .env 文件导入</string>
+    <string name="secretsImportRefusedNoNames">该文件中没有可导入的 NAME=value 行。</string>
+    <string name="secretsImportRefusedTooLarge">该文件超过 8 MB，因此 Infinitary 没有读取。</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary 无法读取该文件。</string>
+    <string name="secretsImportTool">.env 文件</string>
     <string name="secretsKeyOpenTitle">选择它单独的恢复密钥</string>
     <string name="secretsKeySaveMessage">请将此密钥与存档分开保管。同时拥有两者的人都能读取已保存的机密。密钥无法重置。</string>
     <string name="secretsKeySaveTitle">保存单独的恢复密钥</string>
@@ -4911,6 +4922,7 @@
     <string name="secretsWindowEnded">%1$s 结束了对 %2$s 的访问。</string>
     <string name="secretsWindowForgot">%1$s 在机密中忘记了 %2$s。</string>
     <string name="secretsWindowHistory">%1$s 删除了机密的使用历史记录。</string>
+    <string name="secretsWindowImported">%1$s 从 .env 文件导入了机密。</string>
     <string name="secretsWindowReplaced">%1$s 在机密中替换了 %2$s。</string>
     <string name="sentFilePasted">粘贴的文本</string>
     <string name="sentPictureGone">已保存的副本不见了</string>
@@ -6805,6 +6817,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary 会将它从 %1$s 移除，此后任何任务都无法使用它。</string>
     <string name="settingsSecretsForgottenThere">已在 %1$s 上忘记该密钥。</string>
     <string name="settingsSecretsHistoryExported">历史记录已导出。</string>
+    <string name="settingsSecretsImport">从 .env 文件导入</string>
+    <string name="settingsSecretsImportChanged">未替换，因为它们在你打开此面板后发生了变化：%1$s</string>
+    <string name="settingsSecretsImportDone">已导入机密：%1$s 个。新的使用需要批准。</string>
+    <string name="settingsSecretsImportEverywhere">所有位置</string>
+    <string name="settingsSecretsImportFile">文件</string>
+    <string name="settingsSecretsImportKeep">导入</string>
+    <string name="settingsSecretsImportNote">Infinitary 已在这台电脑上读取此文件，只会保存你勾选的内容。这里不显示任何值，文件也不会被修改。</string>
+    <string name="settingsSecretsImportPicks">勾选要保存的每个机密</string>
+    <string name="settingsSecretsImportPlace">位置</string>
+    <string name="settingsSecretsImportPlaceNote">位置是用来区分两个同名机密的标签，并不限制哪些任务可以使用它们。</string>
+    <string name="settingsSecretsImportUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里导入 .env 文件。</string>
+    <string name="settingsSecretsImporting">正在导入…</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary 为你开启的决定模型保存此密钥，并在发送时不再询问：用密钥开启该模型即表示你已同意。在设置 → 智能中替换或移除。</string>
     <string name="settingsSecretsKeptForProgram">Infinitary 为你在集成中添加的服务器保存此项，并在服务器每次启动时直接交给它，不再询问：随服务器一起添加即表示你已同意。在那里移除该服务器即可忘记它。</string>
     <string name="settingsSecretsKeptLeftOver">已没有报告连接使用此请求头，忘记它不会丢失任何东西。</string>

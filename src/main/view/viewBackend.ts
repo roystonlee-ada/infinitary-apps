@@ -120,6 +120,9 @@ const PANEL_SETTINGS = contractChange("panel-settings-from-a-view");
 const FILE_REFERENCES = contractChange("message-file-references");
 /** A project's name and tags changed from here (`paired-project-edits.md`). */
 const PAIRED_PROJECT_EDITS = contractChange("paired-project-edits");
+
+/** Import from a .env file from a window on another computer (`secrets-import.md`). */
+const SECRETS_IMPORT = contractChange("secrets-import");
 /** A home that keeps a custom connection's allowance reader (`custom-allowance-reader.md`). */
 const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 /** A home that carries a work computer's sign-in with another account there (`computer-sign-in-another.md`). */
@@ -956,6 +959,11 @@ export class ViewBackend {
       if (channel === "inf:secrets:shown") return { shown: true } as InvokeResponse<C>;
       throw new Error(m.viewSecretsUpdateThere({ mac: this.homeName() }));
     }
+    if (
+      channel === "inf:secrets:import" &&
+      !listsChange(this.link.state().homeChanges, SECRETS_IMPORT)
+    )
+      throw new Error(m.settingsSecretsImportUpdateThere({ mac: this.homeName() }));
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
     // An Allow on a Secrets use is this Mac's own signed answer, never a press there.

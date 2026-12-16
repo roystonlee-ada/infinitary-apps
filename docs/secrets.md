@@ -445,6 +445,24 @@ The first mate's `ask_secret` description says, in one sentence, that secrets al
 That skill is the built-in runbook Moving secrets in (`resources/runbooks/bring-secrets/`), which holds the skill and nothing else, so no session is served any of its guidance: every crewmate's skill list carries its name and one-sentence description, and a crewmate opens it only when its task is a move.
 The skill holds the rules - never run a command that prints a value, never open a secrets file, names only, one bring per source, the source left untouched - and each tool's recipe is its own file beside it, read only for the tool being moved: Automic Vault (`av list --json` for names, then one `av inject +NAME ... -- /usr/bin/env -0` read as `env0` for the value used everywhere and one per project folder with the project's name as the place), a `.env` file (read as `lines`, its names listed on the card first) and the macOS Keychain (`security find-generic-password ... -w` read as a `value`).
 
+### Importing from a .env file
+
+Settings → Secrets' Import from a .env file, beside Add secret, and the command `secrets.import-env` keep many secrets from one .env file with no crewmate and no card: the press is the captain's yes, as Add secret's Save is.
+It is refused as Add secret is: where protected storage cannot take a value, and where no use of a new secret could be allowed (`secretsCrewOff`); the button and the command say the same note.
+
+The main process of the window's computer does the work, in `src/main/host/secretEnvImport.ts`:
+1. `inf:secrets:import-pick` opens the system's Open dialog (one file, hidden files shown) from the window's own process. The window never sends a path.
+2. `readEnvFile` reads a regular file of at most 8 MiB and parses it with `readLines` (`src/core/secrets/bringReaders.ts`), the reader a bring of a `.env` file uses, and holds the values under a one-time import id (`EnvImports`).
+3. The window gets only the path, the names and one fact each (`secretImportPickSchema`): usable, empty, too large, not text, or encrypted (a dotenvx `encrypted:` value, useless once kept).
+4. The sheet (`SecretImportSheet.tsx`) shows the path, a place select and `SecretBringPicks`-style tick rows. A name already kept in the chosen place arrives unticked and says which version it replaces; an unusable name cannot be ticked. The place starts as the project whose folder holds the file, or Everywhere.
+5. `inf:secrets:import-keep` names the id, the place and the ticked names. The hold leaves the map before anything is sent, so a second press does nothing, and every buffer is zero-filled once the request ends, on Cancel, when the window closes or navigates, on quit, and when the hold expires after `SECRET_REQUEST_LIFETIME_MS`. Nothing survives a restart, and the file is never written.
+
+The ticked values cross inside one core request, `inf:secrets:import` (`secrets-import.md`), which only that window's program sends (`PROGRAM_ONLY_CHANNELS`): to the home's own `SecretsSettings.importEnv` on the home's computer, and from a window on another computer over the connection, as Add secret from there sends its value ("From a window on another computer"); a home without the change refuses it and the window says to update it there.
+`keepEnvImport` (`src/core/secrets/envImport.ts`) keeps each value as Add secret does, with the exact version and record check a replacement carries; a name whose record changed since the sheet showed it is left as it was and named in the answer. A new name's reference comes from `newReference`, such as `OPENAI_API_KEY` as `openai-api-key`; nothing renames it.
+One history entry reads "Brought from .env file", names the file and the references, and holds no value. Another computer's windows hear one feed line (`imported`).
+A place is only the label `environment`, which tells two secrets with one name apart; it limits no task's use, so the sheet words it as a label.
+The phone has no button for it, since a phone has no file to choose.
+
 ### Saved decisions
 
 The approval card's answers are Only this time, Allow for this task (for a task's ask), Always allow (Allow for 10 minutes for an eligible read instead) and Not now, drawn as Not now, the lasting allow, Allow for this task, then Only this time, so the refusal stands apart from the allows.

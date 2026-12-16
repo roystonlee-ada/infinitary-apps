@@ -181,6 +181,11 @@ import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
 import type {
+  SecretImportAnswer,
+  SecretImportKeepInput,
+  SecretImportPick,
+} from "./secretImport";
+import type {
   SecretAction,
   SecretEntryInput,
   SecretKeep,
@@ -250,6 +255,14 @@ export type FirstmateApi = {
     keep: (input: SecretKeepInput) => Promise<SecretKeep>;
     /** Bring into Secrets on a bring card: its pass and the ticked rows, never a value. */
     bring: (input: SecretBringInput) => Promise<SecretBringAnswer>;
+    /**
+     * Import from a .env file: the main process of this computer opens the system's Open
+     * dialog and answers the path, names and facts. No path or value passes through the page.
+     */
+    importPick: () => Promise<SecretImportPick>;
+    /** Import on the sheet: the one-time import id, the place and the ticked names. */
+    importKeep: (input: SecretImportKeepInput) => Promise<SecretImportAnswer>;
+    importCancel: (id: string) => Promise<{ cancelled: boolean }>;
     exportHistory: () => Promise<{ saved: boolean }>;
     onChange: (listener: () => void) => () => void;
   };

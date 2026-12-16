@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "volet, panneau, haut",
   "commandRunbooksOpenFolder": "Ouvrir votre dossier de procédures",
   "commandRunbooksOpenFolderWords": "répertoire, consignes, personnaliser",
+  "commandSecretsImport": "Importer des secrets depuis un fichier .env",
+  "commandSecretsImportWords": "env, dotenv, importer, fichier, clés, copier",
   "commandSecretsMove": "Importer des secrets d’un autre outil",
   "commandSecretsMoveWords": "importer, apporter, migrer, Automic Vault, .env, Trousseau",
   "commandSettingsAutomation": "Ouvrir Automatisation",

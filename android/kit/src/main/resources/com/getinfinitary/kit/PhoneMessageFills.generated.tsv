@@ -1377,6 +1377,8 @@ commandRegionsUp
 commandRegionsUpWords		
 commandRunbooksOpenFolder		
 commandRunbooksOpenFolderWords		
+commandSecretsImport		
+commandSecretsImportWords		
 commandSecretsMove		
 commandSecretsMoveWords		
 commandSettingsAutomation		
@@ -4478,6 +4480,15 @@ secretsEnrollConfirmOn	computer,home
 secretsEnrollConfirmReason	device,home	
 secretsEnrollHomeReason	device	
 secretsHistoryExportTitle		
+secretsImportCannotEncrypted		
+secretsImportDialogButton		
+secretsImportDialogTitle		
+secretsImportGone		
+secretsImportReason		
+secretsImportRefusedNoNames		
+secretsImportRefusedTooLarge		
+secretsImportRefusedUnreadable		
+secretsImportTool		
 secretsKeyOpenTitle		
 secretsKeySaveMessage		
 secretsKeySaveTitle		
@@ -4521,6 +4532,7 @@ secretsWindowCancelled	computer,secret
 secretsWindowEnded	computer,secret	
 secretsWindowForgot	computer,secret	
 secretsWindowHistory	computer	
+secretsWindowImported	computer	
 secretsWindowReplaced	computer,secret	
 sentFilePasted		
 sentPictureGone		
@@ -6333,6 +6345,18 @@ settingsSecretsFinishFormOrChange
 settingsSecretsForgetRemovesThere	mac	
 settingsSecretsForgottenThere	mac	
 settingsSecretsHistoryExported		
+settingsSecretsImport		
+settingsSecretsImportChanged	names	
+settingsSecretsImportDone	count	
+settingsSecretsImportEverywhere		
+settingsSecretsImportFile		
+settingsSecretsImportKeep		
+settingsSecretsImportNote		
+settingsSecretsImportPicks		
+settingsSecretsImportPlace		
+settingsSecretsImportPlaceNote		
+settingsSecretsImportUpdateThere	mac	
+settingsSecretsImporting		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
 settingsSecretsKeptLeftOver		

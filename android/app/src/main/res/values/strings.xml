@@ -1582,6 +1582,8 @@
     <string name="commandRegionsUpWords">pane, panel, up</string>
     <string name="commandRunbooksOpenFolder">Open your runbooks folder</string>
     <string name="commandRunbooksOpenFolderWords">directory, guidance, customize</string>
+    <string name="commandSecretsImport">Import secrets from a .env file</string>
+    <string name="commandSecretsImportWords">env, dotenv, import, file, keys, copy</string>
     <string name="commandSecretsMove">Move secrets from another tool</string>
     <string name="commandSecretsMoveWords">import, bring, migrate, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">Open Automation</string>
@@ -5043,6 +5045,15 @@
     <string name="secretsEnrollConfirmReason">let %1$s approve Secrets uses on %2$s</string>
     <string name="secretsEnrollHomeReason">Let %1$s approve Secrets uses.</string>
     <string name="secretsHistoryExportTitle">Export Secrets history</string>
+    <string name="secretsImportCannotEncrypted">Encrypted by dotenvx, so it would be useless once kept.</string>
+    <string name="secretsImportDialogButton">Import</string>
+    <string name="secretsImportDialogTitle">Choose a .env file to import</string>
+    <string name="secretsImportGone">This import ended, so nothing was kept. Choose the file again.</string>
+    <string name="secretsImportReason">Imported from a .env file you chose</string>
+    <string name="secretsImportRefusedNoNames">That file has no NAME=value lines to import.</string>
+    <string name="secretsImportRefusedTooLarge">That file is larger than 8 MB, so Infinitary did not read it.</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary could not read that file.</string>
+    <string name="secretsImportTool">.env file</string>
     <string name="secretsKeyOpenTitle">Choose its separate recovery key</string>
     <string name="secretsKeySaveMessage">Keep this key separately from the archive. Anyone with both can read the saved secrets. There is no key reset.</string>
     <string name="secretsKeySaveTitle">Save the separate recovery key</string>
@@ -5104,6 +5115,7 @@
     <string name="secretsWindowEnded">%1$s ended access to %2$s.</string>
     <string name="secretsWindowForgot">%1$s forgot %2$s in Secrets.</string>
     <string name="secretsWindowHistory">%1$s deleted the Secrets use history.</string>
+    <string name="secretsWindowImported">%1$s imported secrets from a .env file.</string>
     <string name="secretsWindowReplaced">%1$s replaced %2$s in Secrets.</string>
     <string name="sentFilePasted">Pasted text</string>
     <string name="sentPictureGone">Its saved copy is gone</string>
@@ -7039,6 +7051,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary removes it from %1$s, and no task can use it after this.</string>
     <string name="settingsSecretsForgottenThere">Secret forgotten on %1$s.</string>
     <string name="settingsSecretsHistoryExported">History exported.</string>
+    <string name="settingsSecretsImport">Import from a .env file</string>
+    <string name="settingsSecretsImportChanged">Not replaced, because they changed after you opened this sheet: %1$s</string>
+    <string name="settingsSecretsImportDone">Secrets imported: %1$s. New uses ask for approval.</string>
+    <string name="settingsSecretsImportEverywhere">Everywhere</string>
+    <string name="settingsSecretsImportFile">File</string>
+    <string name="settingsSecretsImportKeep">Import</string>
+    <string name="settingsSecretsImportNote">Infinitary read this file on this computer and keeps only what you tick. No value is shown here, and the file is not changed.</string>
+    <string name="settingsSecretsImportPicks">Tick each secret to keep</string>
+    <string name="settingsSecretsImportPlace">Place</string>
+    <string name="settingsSecretsImportPlaceNote">A place is a label that tells two secrets with one name apart. It does not limit which tasks can use them.</string>
+    <string name="settingsSecretsImportUpdateThere">Update Infinitary on %1$s to import from a .env file here.</string>
+    <string name="settingsSecretsImporting">Importing…</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.</string>
     <string name="settingsSecretsKeptLeftOver">No reporting connection uses this header any more, so nothing is lost if you forget it.</string>

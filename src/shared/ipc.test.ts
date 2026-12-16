@@ -39,6 +39,7 @@ const pairedSecretsChannels = [
   "inf:secrets:enroll-confirm",
   "inf:secrets:entry",
   "inf:secrets:history",
+  "inf:secrets:import",
   "inf:secrets:keep",
   "inf:secrets:paired-copy",
   "inf:secrets:shown",

@@ -6,6 +6,7 @@ import {
   formatTime,
 } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { SECRET_IMPORT_WORDS, type SecretImportPick } from "@shared/secretImport";
 import { needsReference, secretName } from "@shared/secretNames";
 import {
   decisionWords,
@@ -47,6 +48,7 @@ import { Badge, Button, Input, SecretField } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
 import { KeyringPasswordForm } from "./KeyringPasswordForm";
+import { SecretImportSheet } from "./SecretImportSheet";
 import { SecretQuestion } from "./SecretQuestion";
 import { startSecretsMove } from "./secretsMove";
 import { LABEL_GAP, ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
@@ -146,6 +148,11 @@ function SecretsPage() {
   const [opened, setOpened] = useState<ReadonlySet<Area>>(new Set());
   const [editing, setEditing] = useState<Entry | "new" | null>(null);
   const [busy, setBusy] = useState(false);
+  const [importing, setImporting] = useState<{
+    picked: Extract<SecretImportPick, { kind: "picked" }>;
+    projects: { name: string; path: string }[];
+  } | null>(null);
+  const [importNote, setImportNote] = useState<string | null>(null);
   const searchId = useId();
   const entryTrigger = useRef<HTMLButtonElement | null>(null);
   const returnEntryFocus = useRef(false);
@@ -279,6 +286,47 @@ function SecretsPage() {
     setPairedCopyMessage(null);
     entryTrigger.current = trigger;
     setEditing(entry);
+  };
+  const importId = useRef<string | null>(null);
+  importId.current = importing?.picked.id ?? null;
+  // Leaving Settings drops an open import: its held values are zero-filled.
+  useEffect(
+    () => () => {
+      if (importId.current)
+        void window.infinitary.secrets.importCancel(importId.current).catch(() => {});
+    },
+    [],
+  );
+  const startImport = async () => {
+    setImportNote(null);
+    try {
+      const picked = await window.infinitary.secrets.importPick();
+      if (picked.kind === "cancelled") return;
+      if (picked.kind === "refused") {
+        setImportNote(
+          SECRET_IMPORT_WORDS.refused[picked.why === "no-names" ? "no-names" : picked.why](),
+        );
+        return;
+      }
+      const repos = await window.infinitary.repos.list().catch(() => []);
+      setImporting({
+        picked,
+        projects: repos
+          .filter((repo) => repo.kind === "project")
+          .map((repo) => ({ name: repo.name, path: repo.path })),
+      });
+    } catch {
+      setImportNote(SECRETS_WORDS.unavailable);
+    }
+  };
+  const endImport = (kept: number, changed: readonly string[], words: string | undefined) => {
+    setImporting(null);
+    const lines = [
+      words ?? (kept > 0 ? m.settingsSecretsImportDone({ count: String(kept) }) : null),
+      changed.length ? m.settingsSecretsImportChanged({ names: changed.join(", ") }) : null,
+    ].filter((line): line is string => line !== null);
+    setImportNote(lines.length ? lines.join(" ") : null);
+    void refresh();
   };
   const finishEntry = () => {
     returnEntryFocus.current = true;
@@ -591,7 +639,29 @@ function SecretsPage() {
               >
                 {m.settingsSecretsMove()}
               </Button>
+              <Button
+                variant="secondary"
+                data-secrets-import=""
+                off={!canWrite || crewOff || importing !== null}
+                note={!canWrite ? entryNote : crewOff ? SECRETS_CREW_OFF_WORDS.note : undefined}
+                onClick={() => void startImport()}
+              >
+                {m.settingsSecretsImport()}
+              </Button>
             </div>
+            {importNote && <p role="status">{importNote}</p>}
+            {importing && (
+              <SecretImportSheet
+                picked={importing.picked}
+                entries={view.entries}
+                projects={importing.projects}
+                onDone={endImport}
+                onCancel={() => {
+                  void window.infinitary.secrets.importCancel(importing.picked.id).catch(() => {});
+                  setImporting(null);
+                }}
+              />
+            )}
             {editing && (
               <SecureEntry
                 key={editing === "new" ? "new" : editing.ref}

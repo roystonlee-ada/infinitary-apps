@@ -69,6 +69,7 @@ export const ONLY_IN_ITS_OWN_WINDOW: ReadonlySet<SecretAction["kind"]> = new Set
  */
 export type SecretChangeElsewhere = { window: string } & (
   | { kind: "added" | "replaced" | "forgot" | "ended" | "cancelled"; secret: string }
+  | { kind: "imported"; count: number }
   | { kind: "history" }
   | { kind: "approver"; device: string }
 );
@@ -86,6 +87,8 @@ export function secretChangeLine(change: SecretChangeElsewhere, computer: string
       return said("secretsWindowEnded", { computer, secret: change.secret });
     case "cancelled":
       return said("secretsWindowCancelled", { computer, secret: change.secret });
+    case "imported":
+      return said("secretsWindowImported", { computer });
     case "history":
       return said("secretsWindowHistory", { computer });
     case "approver":

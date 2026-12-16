@@ -18,6 +18,7 @@ export function secretsHandlers(
         : { shown: false },
     "inf:secrets:view": () => services.secrets.view(),
     "inf:secrets:entry": (input) => services.secrets.put(input),
+    "inf:secrets:import": (input) => services.secrets.importEnv(input),
     "inf:secrets:paired-copy": (input) => services.secrets.pairedCopy(input),
     "inf:secrets:action": (input) => services.secrets.action(input),
     "inf:secrets:rehearse": (input) => services.secrets.rehearse(input),

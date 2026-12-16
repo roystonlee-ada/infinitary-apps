@@ -1515,6 +1515,8 @@
     <string name="commandRegionsUpWords">창, 패널, 위</string>
     <string name="commandRunbooksOpenFolder">런북 폴더 열기</string>
     <string name="commandRunbooksOpenFolderWords">디렉터리, 안내, 사용자화</string>
+    <string name="commandSecretsImport">.env 파일에서 비밀 정보 가져오기</string>
+    <string name="commandSecretsImportWords">env, dotenv, 가져오기, 파일, 키, 복사</string>
     <string name="commandSecretsMove">다른 도구에서 비밀 정보 옮기기</string>
     <string name="commandSecretsMoveWords">가져오기, 이전, 옮기기, Automic Vault, .env, 키체인</string>
     <string name="commandSettingsAutomation">자동화 열기</string>
@@ -4856,6 +4858,15 @@
     <string name="secretsEnrollConfirmReason">%1$s이(가) %2$s의 비밀 정보 사용을 승인하도록 허용</string>
     <string name="secretsEnrollHomeReason">%1$s에서 비밀 정보 사용을 승인하도록 허용해요.</string>
     <string name="secretsHistoryExportTitle">비밀 정보 기록 내보내기</string>
+    <string name="secretsImportCannotEncrypted">dotenvx로 암호화되어 있어 저장해도 쓸 수 없습니다.</string>
+    <string name="secretsImportDialogButton">가져오기</string>
+    <string name="secretsImportDialogTitle">가져올 .env 파일 선택</string>
+    <string name="secretsImportGone">이 가져오기는 끝났으므로 아무것도 저장되지 않았습니다. 파일을 다시 선택하세요.</string>
+    <string name="secretsImportReason">직접 선택한 .env 파일에서 가져옴</string>
+    <string name="secretsImportRefusedNoNames">이 파일에는 가져올 NAME=value 줄이 없습니다.</string>
+    <string name="secretsImportRefusedTooLarge">이 파일은 8MB보다 커서 Infinitary가 읽지 않았습니다.</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary가 이 파일을 읽지 못했습니다.</string>
+    <string name="secretsImportTool">.env 파일</string>
     <string name="secretsKeyOpenTitle">해당 복구 키 선택</string>
     <string name="secretsKeySaveMessage">이 키는 보관 파일과 따로 보관하세요. 둘 다 가진 사람은 저장된 비밀 정보를 읽을 수 있어요. 키를 재설정하는 방법은 없어요.</string>
     <string name="secretsKeySaveTitle">별도의 복구 키 저장</string>
@@ -4911,6 +4922,7 @@
     <string name="secretsWindowEnded">%1$s에서 %2$s에 대한 접근을 끝냈습니다.</string>
     <string name="secretsWindowForgot">%1$s에서 비밀 정보의 %2$s을(를) 지웠습니다.</string>
     <string name="secretsWindowHistory">%1$s에서 비밀 정보 사용 기록을 삭제했습니다.</string>
+    <string name="secretsWindowImported">%1$s에서 .env 파일의 비밀 정보를 가져왔습니다.</string>
     <string name="secretsWindowReplaced">%1$s에서 비밀 정보의 %2$s을(를) 교체했습니다.</string>
     <string name="sentFilePasted">붙여 넣은 텍스트</string>
     <string name="sentPictureGone">저장된 사본이 없습니다</string>
@@ -6805,6 +6817,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary가 %1$s에서 이를 제거하며, 이후 어떤 작업도 사용할 수 없습니다.</string>
     <string name="settingsSecretsForgottenThere">%1$s에서 시크릿을 삭제했습니다.</string>
     <string name="settingsSecretsHistoryExported">기록을 내보냈어요.</string>
+    <string name="settingsSecretsImport">.env 파일에서 가져오기</string>
+    <string name="settingsSecretsImportChanged">이 시트를 연 뒤에 바뀌어서 교체하지 않았습니다: %1$s</string>
+    <string name="settingsSecretsImportDone">가져온 비밀 정보: %1$s개. 새로 사용하려면 승인이 필요합니다.</string>
+    <string name="settingsSecretsImportEverywhere">모든 곳</string>
+    <string name="settingsSecretsImportFile">파일</string>
+    <string name="settingsSecretsImportKeep">가져오기</string>
+    <string name="settingsSecretsImportNote">Infinitary가 이 컴퓨터에서 이 파일을 읽었고 선택한 항목만 저장합니다. 값은 여기에 표시되지 않으며 파일은 바뀌지 않습니다.</string>
+    <string name="settingsSecretsImportPicks">저장할 비밀 정보를 선택하세요</string>
+    <string name="settingsSecretsImportPlace">장소</string>
+    <string name="settingsSecretsImportPlaceNote">장소는 이름이 같은 비밀 정보 두 개를 구분하는 라벨입니다. 어떤 작업이 사용할 수 있는지를 제한하지는 않습니다.</string>
+    <string name="settingsSecretsImportUpdateThere">여기서 .env 파일을 가져오려면 %1$s의 Infinitary를 업데이트하세요.</string>
+    <string name="settingsSecretsImporting">가져오는 중…</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary는 켠 결정 모델을 위해 이 키를 보관하고 묻지 않고 보냅니다. 키와 함께 모델을 켠 것이 동의입니다. 설정 → 지능에서 바꾸거나 지우세요.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary는 연동에서 추가한 서버를 위해 이것을 보관하고, 서버가 시작할 때마다 묻지 않고 줍니다. 서버와 함께 추가한 것이 동의입니다. 잊게 하려면 연동에서 서버를 제거하세요.</string>
     <string name="settingsSecretsKeptLeftOver">이 헤더를 쓰는 보고 연결이 더 이상 없으므로 지워도 잃는 것이 없습니다.</string>

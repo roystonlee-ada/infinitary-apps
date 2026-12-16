@@ -1383,6 +1383,8 @@ public enum PhoneMessages {
     public static func `commandRegionsUpWords`() -> String { PhoneWords.format("commandRegionsUpWords", []) }
     public static func `commandRunbooksOpenFolder`() -> String { PhoneWords.format("commandRunbooksOpenFolder", []) }
     public static func `commandRunbooksOpenFolderWords`() -> String { PhoneWords.format("commandRunbooksOpenFolderWords", []) }
+    public static func `commandSecretsImport`() -> String { PhoneWords.format("commandSecretsImport", []) }
+    public static func `commandSecretsImportWords`() -> String { PhoneWords.format("commandSecretsImportWords", []) }
     public static func `commandSecretsMove`() -> String { PhoneWords.format("commandSecretsMove", []) }
     public static func `commandSecretsMoveWords`() -> String { PhoneWords.format("commandSecretsMoveWords", []) }
     public static func `commandSettingsAutomation`() -> String { PhoneWords.format("commandSettingsAutomation", []) }
@@ -4484,6 +4486,15 @@ public enum PhoneMessages {
     public static func `secretsEnrollConfirmReason`(`device`: String, `home`: String) -> String { PhoneWords.format("secretsEnrollConfirmReason", [`device`, `home`]) }
     public static func `secretsEnrollHomeReason`(`device`: String) -> String { PhoneWords.format("secretsEnrollHomeReason", [`device`]) }
     public static func `secretsHistoryExportTitle`() -> String { PhoneWords.format("secretsHistoryExportTitle", []) }
+    public static func `secretsImportCannotEncrypted`() -> String { PhoneWords.format("secretsImportCannotEncrypted", []) }
+    public static func `secretsImportDialogButton`() -> String { PhoneWords.format("secretsImportDialogButton", []) }
+    public static func `secretsImportDialogTitle`() -> String { PhoneWords.format("secretsImportDialogTitle", []) }
+    public static func `secretsImportGone`() -> String { PhoneWords.format("secretsImportGone", []) }
+    public static func `secretsImportReason`() -> String { PhoneWords.format("secretsImportReason", []) }
+    public static func `secretsImportRefusedNoNames`() -> String { PhoneWords.format("secretsImportRefusedNoNames", []) }
+    public static func `secretsImportRefusedTooLarge`() -> String { PhoneWords.format("secretsImportRefusedTooLarge", []) }
+    public static func `secretsImportRefusedUnreadable`() -> String { PhoneWords.format("secretsImportRefusedUnreadable", []) }
+    public static func `secretsImportTool`() -> String { PhoneWords.format("secretsImportTool", []) }
     public static func `secretsKeyOpenTitle`() -> String { PhoneWords.format("secretsKeyOpenTitle", []) }
     public static func `secretsKeySaveMessage`() -> String { PhoneWords.format("secretsKeySaveMessage", []) }
     public static func `secretsKeySaveTitle`() -> String { PhoneWords.format("secretsKeySaveTitle", []) }
@@ -4527,6 +4538,7 @@ public enum PhoneMessages {
     public static func `secretsWindowEnded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowEnded", [`computer`, `secret`]) }
     public static func `secretsWindowForgot`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowForgot", [`computer`, `secret`]) }
     public static func `secretsWindowHistory`(`computer`: String) -> String { PhoneWords.format("secretsWindowHistory", [`computer`]) }
+    public static func `secretsWindowImported`(`computer`: String) -> String { PhoneWords.format("secretsWindowImported", [`computer`]) }
     public static func `secretsWindowReplaced`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowReplaced", [`computer`, `secret`]) }
     public static func `sentFilePasted`() -> String { PhoneWords.format("sentFilePasted", []) }
     public static func `sentPictureGone`() -> String { PhoneWords.format("sentPictureGone", []) }
@@ -6339,6 +6351,18 @@ public enum PhoneMessages {
     public static func `settingsSecretsForgetRemovesThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgetRemovesThere", [`mac`]) }
     public static func `settingsSecretsForgottenThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgottenThere", [`mac`]) }
     public static func `settingsSecretsHistoryExported`() -> String { PhoneWords.format("settingsSecretsHistoryExported", []) }
+    public static func `settingsSecretsImport`() -> String { PhoneWords.format("settingsSecretsImport", []) }
+    public static func `settingsSecretsImportChanged`(`names`: String) -> String { PhoneWords.format("settingsSecretsImportChanged", [`names`]) }
+    public static func `settingsSecretsImportDone`(`count`: String) -> String { PhoneWords.format("settingsSecretsImportDone", [`count`]) }
+    public static func `settingsSecretsImportEverywhere`() -> String { PhoneWords.format("settingsSecretsImportEverywhere", []) }
+    public static func `settingsSecretsImportFile`() -> String { PhoneWords.format("settingsSecretsImportFile", []) }
+    public static func `settingsSecretsImportKeep`() -> String { PhoneWords.format("settingsSecretsImportKeep", []) }
+    public static func `settingsSecretsImportNote`() -> String { PhoneWords.format("settingsSecretsImportNote", []) }
+    public static func `settingsSecretsImportPicks`() -> String { PhoneWords.format("settingsSecretsImportPicks", []) }
+    public static func `settingsSecretsImportPlace`() -> String { PhoneWords.format("settingsSecretsImportPlace", []) }
+    public static func `settingsSecretsImportPlaceNote`() -> String { PhoneWords.format("settingsSecretsImportPlaceNote", []) }
+    public static func `settingsSecretsImportUpdateThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsImportUpdateThere", [`mac`]) }
+    public static func `settingsSecretsImporting`() -> String { PhoneWords.format("settingsSecretsImporting", []) }
     public static func `settingsSecretsKeptDecisionModels`() -> String { PhoneWords.format("settingsSecretsKeptDecisionModels", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
@@ -9049,6 +9073,8 @@ extension PhoneWords {
         "commandRegionsUpWords": [],
         "commandRunbooksOpenFolder": [],
         "commandRunbooksOpenFolderWords": [],
+        "commandSecretsImport": [],
+        "commandSecretsImportWords": [],
         "commandSecretsMove": [],
         "commandSecretsMoveWords": [],
         "commandSettingsAutomation": [],
@@ -12150,6 +12176,15 @@ extension PhoneWords {
         "secretsEnrollConfirmReason": ["device", "home"],
         "secretsEnrollHomeReason": ["device"],
         "secretsHistoryExportTitle": [],
+        "secretsImportCannotEncrypted": [],
+        "secretsImportDialogButton": [],
+        "secretsImportDialogTitle": [],
+        "secretsImportGone": [],
+        "secretsImportReason": [],
+        "secretsImportRefusedNoNames": [],
+        "secretsImportRefusedTooLarge": [],
+        "secretsImportRefusedUnreadable": [],
+        "secretsImportTool": [],
         "secretsKeyOpenTitle": [],
         "secretsKeySaveMessage": [],
         "secretsKeySaveTitle": [],
@@ -12193,6 +12228,7 @@ extension PhoneWords {
         "secretsWindowEnded": ["computer", "secret"],
         "secretsWindowForgot": ["computer", "secret"],
         "secretsWindowHistory": ["computer"],
+        "secretsWindowImported": ["computer"],
         "secretsWindowReplaced": ["computer", "secret"],
         "sentFilePasted": [],
         "sentPictureGone": [],
@@ -14005,6 +14041,18 @@ extension PhoneWords {
         "settingsSecretsForgetRemovesThere": ["mac"],
         "settingsSecretsForgottenThere": ["mac"],
         "settingsSecretsHistoryExported": [],
+        "settingsSecretsImport": [],
+        "settingsSecretsImportChanged": ["names"],
+        "settingsSecretsImportDone": ["count"],
+        "settingsSecretsImportEverywhere": [],
+        "settingsSecretsImportFile": [],
+        "settingsSecretsImportKeep": [],
+        "settingsSecretsImportNote": [],
+        "settingsSecretsImportPicks": [],
+        "settingsSecretsImportPlace": [],
+        "settingsSecretsImportPlaceNote": [],
+        "settingsSecretsImportUpdateThere": ["mac"],
+        "settingsSecretsImporting": [],
         "settingsSecretsKeptDecisionModels": [],
         "settingsSecretsKeptForProgram": [],
         "settingsSecretsKeptLeftOver": [],

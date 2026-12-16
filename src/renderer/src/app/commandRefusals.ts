@@ -564,6 +564,11 @@ const REFUSALS: Readonly<
     (s.secretsShown ? null : m.refuseSecretsIsNotInThisBuild()) ??
     secretsMoveRefusal(s) ??
     mainMessageRefusal(s),
+  // Only where Secrets is, and where a new secret can be kept.
+  "secrets.import-env": (s) =>
+    refusedOnAView(m.refuseSecretsTab)(s) ??
+    (s.secretsShown ? null : m.refuseSecretsIsNotInThisBuild()) ??
+    secretsMoveRefusal(s),
   // Only while the message box takes words.
   "projects.move-from-firstmate": mainMessageRefusal,
   "automation.pause-all": () => null,

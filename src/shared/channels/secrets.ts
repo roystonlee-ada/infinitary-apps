@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { secretBringInputSchema, secretBringSchema } from "../secretBring";
 import {
+  secretImportAnswerSchema,
+  secretImportInputSchema,
+  secretImportKeepInputSchema,
+  secretImportPickSchema,
+} from "../secretImport";
+import {
   pairedCopyAnswerSchema,
   pairedCopyInputSchema,
   secretActionSchema,
@@ -85,6 +91,17 @@ export const secretsChannels = {
     request: z.tuple([secretBringInputSchema]),
     response: secretBringSchema,
   },
+  // Import from a .env file (docs/secrets.md, "Importing from a .env file"): the
+  // main process of the computer whose window pressed Import sends the ticked
+  // values it read there, inside this one request, as Add secret from a window
+  // sends its value. A window never sends this itself and never holds a value.
+  "inf:secrets:import": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([secretImportInputSchema]),
+    response: secretImportAnswerSchema,
+  },
   // Whether this build keeps protected storage at all: a build without it offers no Secrets
   // tab (docs/secrets.md, "A build without protected storage"). Where it is offered, crewOff
   // (`secrets-crew-off-shown.md`) is `secretsCrewOff` of the view, read without the view: it
@@ -138,6 +155,30 @@ export const secretsChannels = {
     reach: "views",
     request: z.tuple([]),
     response: z.string().nullable(),
+  },
+  // Import from a .env file, the part in the main process of the window's computer:
+  // the system's Open dialog (one file, hidden files shown), the read, and a hold
+  // of the values under a one-time id. The window sends no path; it gets the path
+  // the dialog answered, the names and one fact each.
+  "inf:secrets:import-pick": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([]),
+    response: secretImportPickSchema,
+  },
+  // Import on the sheet: the id, the place and the ticked names, never a value.
+  "inf:secrets:import-keep": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([secretImportKeepInputSchema]),
+    response: secretImportAnswerSchema,
+  },
+  // Cancel on the sheet: the held values are filled with zeros.
+  "inf:secrets:import-cancel": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.uuid()]),
+    response: z.strictObject({ cancelled: z.boolean() }),
   },
   "inf:secrets:export": {
     effect: "change",

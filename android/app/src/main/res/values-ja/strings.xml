@@ -1515,6 +1515,8 @@
     <string name="commandRegionsUpWords">ペイン, パネル, 上</string>
     <string name="commandRunbooksOpenFolder">ランブックのフォルダを開く</string>
     <string name="commandRunbooksOpenFolderWords">ディレクトリ, 手引き, カスタマイズ</string>
+    <string name="commandSecretsImport">.env ファイルからシークレットをインポート</string>
+    <string name="commandSecretsImportWords">env, dotenv, インポート, ファイル, キー, コピー</string>
     <string name="commandSecretsMove">別のツールからシークレットを移す</string>
     <string name="commandSecretsMoveWords">インポート, 移行, 取り込み, Automic Vault, .env, キーチェーン</string>
     <string name="commandSettingsAutomation">自動化を開く</string>
@@ -4856,6 +4858,15 @@
     <string name="secretsEnrollConfirmReason">%2$s のシークレットの使用を %1$s で承認できるようにする</string>
     <string name="secretsEnrollHomeReason">%1$s がシークレットの使用を承認できるようにします。</string>
     <string name="secretsHistoryExportTitle">シークレットの履歴を書き出す</string>
+    <string name="secretsImportCannotEncrypted">dotenvx で暗号化されているため、保存しても使えません。</string>
+    <string name="secretsImportDialogButton">インポート</string>
+    <string name="secretsImportDialogTitle">インポートする .env ファイルを選択</string>
+    <string name="secretsImportGone">このインポートは終了したため、何も保存されていません。もう一度ファイルを選んでください。</string>
+    <string name="secretsImportReason">あなたが選んだ .env ファイルからインポート</string>
+    <string name="secretsImportRefusedNoNames">このファイルにはインポートできる NAME=value の行がありません。</string>
+    <string name="secretsImportRefusedTooLarge">このファイルは 8 MB を超えているため、Infinitary は読み込みませんでした。</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary はこのファイルを読み込めませんでした。</string>
+    <string name="secretsImportTool">.env ファイル</string>
     <string name="secretsKeyOpenTitle">対応する別の復元キーを選択</string>
     <string name="secretsKeySaveMessage">このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。</string>
     <string name="secretsKeySaveTitle">アーカイブとは別の復元キーを保存</string>
@@ -4911,6 +4922,7 @@
     <string name="secretsWindowEnded">%1$s が %2$s へのアクセスを終了しました。</string>
     <string name="secretsWindowForgot">%1$s がシークレットの %2$s を削除しました。</string>
     <string name="secretsWindowHistory">%1$s がシークレットの使用履歴を削除しました。</string>
+    <string name="secretsWindowImported">%1$s が .env ファイルからシークレットをインポートしました。</string>
     <string name="secretsWindowReplaced">%1$s がシークレットの %2$s を置き換えました。</string>
     <string name="sentFilePasted">貼り付けたテキスト</string>
     <string name="sentPictureGone">保存したコピーがありません</string>
@@ -6805,6 +6817,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary は %1$s からこれを削除し、以後どのタスクも使えなくなります。</string>
     <string name="settingsSecretsForgottenThere">%1$s でシークレットを削除しました。</string>
     <string name="settingsSecretsHistoryExported">履歴を書き出しました。</string>
+    <string name="settingsSecretsImport">.env ファイルからインポート</string>
+    <string name="settingsSecretsImportChanged">このシートを開いた後に変更されたため、置き換えていません：%1$s</string>
+    <string name="settingsSecretsImportDone">インポートしたシークレット：%1$s 件。新しい使用は承認を求めます。</string>
+    <string name="settingsSecretsImportEverywhere">すべての場所</string>
+    <string name="settingsSecretsImportFile">ファイル</string>
+    <string name="settingsSecretsImportKeep">インポート</string>
+    <string name="settingsSecretsImportNote">Infinitary はこのコンピューターでこのファイルを読み込み、チェックしたものだけを保存します。値はここには表示されず、ファイルも変更されません。</string>
+    <string name="settingsSecretsImportPicks">保存するシークレットにチェックを入れてください</string>
+    <string name="settingsSecretsImportPlace">場所</string>
+    <string name="settingsSecretsImportPlaceNote">場所は、同じ名前の 2 つのシークレットを区別するラベルです。使用できるタスクを制限するものではありません。</string>
+    <string name="settingsSecretsImportUpdateThere">ここから .env ファイルをインポートするには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="settingsSecretsImporting">インポート中…</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary はオンにした判断用モデルのためにこのキーを保管し、確認せずに送信します。キーを入れてモデルをオンにしたことが同意です。置き換えや削除は 設定 → インテリジェンス で行ってください。</string>
     <string name="settingsSecretsKeptForProgram">Infinitary は連携で追加したサーバーのためにこれを保管し、サーバーが起動するたびに確認せずに渡します。サーバーと一緒に追加したことが同意です。忘れるには連携でサーバーを削除してください。</string>
     <string name="settingsSecretsKeptLeftOver">このヘッダーを使うレポート接続はもうないため、削除しても失われるものはありません。</string>

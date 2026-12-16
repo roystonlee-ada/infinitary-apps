@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "область, панель, вверх",
   "commandRunbooksOpenFolder": "Открыть папку руководств",
   "commandRunbooksOpenFolderWords": "каталог, рекомендации, настроить",
+  "commandSecretsImport": "Импортировать секреты из файла .env",
+  "commandSecretsImportWords": "env, dotenv, импорт, файл, ключи, копировать",
   "commandSecretsMove": "Перенести секреты из другой программы",
   "commandSecretsMoveWords": "импорт, перенести, миграция, Automic Vault, .env, Связка ключей",
   "commandSettingsAutomation": "Открыть раздел «Автоматизация»",

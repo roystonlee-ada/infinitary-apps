@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "窗格, 面板, 上",
   "commandRunbooksOpenFolder": "打开你的操作手册文件夹",
   "commandRunbooksOpenFolderWords": "目录, 指南, 自定义",
+  "commandSecretsImport": "从 .env 文件导入机密",
+  "commandSecretsImportWords": "env, dotenv, 导入, 文件, 密钥, 复制",
   "commandSecretsMove": "从其他工具迁入机密",
   "commandSecretsMoveWords": "导入, 迁移, 迁入, Automic Vault, .env, 钥匙串",
   "commandSettingsAutomation": "打开自动化",

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
+import type { SecretImportAnswer, SecretImportInput } from "@shared/secretImport";
 import { secretName as nameOf } from "@shared/secretNames";
 import {
   type PairedCopyAnswer,
@@ -65,6 +66,7 @@ import { copyView, type SecretClipboard } from "./clipboard";
 import type { KeyringPassword } from "./custody";
 import { SecretUsesElsewhere } from "./elsewhere";
 import { SecretEnrollments } from "./enrollments";
+import { keepEnvImport } from "./envImport";
 import {
   askingWindow,
   fromAnotherWindow,
@@ -809,6 +811,45 @@ export class SecretsSettings {
     }
     const view = await this.view();
     return saved ? { ...view, saved } : view;
+  }
+
+  /**
+   * Import from a .env file (`inf:secrets:import`), sent by the main process of the
+   * computer whose window pressed Import with the ticked values it read there. It is
+   * refused as Add secret is: where storage cannot take a value, and where no use of a
+   * new secret could be allowed. Nothing records a value.
+   */
+  async importEnv(input: SecretImportInput): Promise<SecretImportAnswer> {
+    const refused = (words: string): SecretImportAnswer => ({
+      imported: false,
+      kept: 0,
+      changed: [],
+      words,
+    });
+    try {
+      const elsewhere = fromAnotherWindow();
+      const owner = await this.ready(!elsewhere);
+      if (elsewhere && owner?.protected.availability === "uninitialized")
+        return refused(this.onlyThere());
+      if (!owner) return refused(SECRETS_WORDS.disabled);
+      if ((await secretAllowsWhere(owner.protected)) === "nowhere")
+        return refused(SECRETS_CREW_OFF_WORDS.refused);
+      const answer = await keepEnvImport(owner.protected, input);
+      if (answer.kept > 0) {
+        this.message = SECRETS_WORDS.saved;
+        if (elsewhere)
+          this.options.changedElsewhere?.({
+            kind: "imported",
+            count: answer.kept,
+            window: askingWindow(),
+          });
+      }
+      return answer;
+    } catch {
+      return refused(SECRETS_WORDS.unavailable);
+    } finally {
+      this.options.changed();
+    }
   }
 
   async action(action: SecretAction): Promise<SecretsView> {

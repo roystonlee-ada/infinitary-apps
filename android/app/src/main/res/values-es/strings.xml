@@ -1649,6 +1649,8 @@
     <string name="commandRegionsUpWords">sección, panel, arriba</string>
     <string name="commandRunbooksOpenFolder">Abrir tu carpeta de manuales</string>
     <string name="commandRunbooksOpenFolderWords">directorio, guía, personalizar</string>
+    <string name="commandSecretsImport">Importar secretos de un archivo .env</string>
+    <string name="commandSecretsImportWords">env, dotenv, importar, archivo, claves, copiar</string>
     <string name="commandSecretsMove">Traer secretos de otra herramienta</string>
     <string name="commandSecretsMoveWords">importar, traer, migrar, Automic Vault, .env, Llavero</string>
     <string name="commandSettingsAutomation">Abrir Automatización</string>
@@ -5230,6 +5232,15 @@
     <string name="secretsEnrollConfirmReason">permitir que %1$s apruebe usos de Secretos en %2$s</string>
     <string name="secretsEnrollHomeReason">Permitir que %1$s apruebe usos de secretos.</string>
     <string name="secretsHistoryExportTitle">Exportar el historial de Secretos</string>
+    <string name="secretsImportCannotEncrypted">Cifrado con dotenvx, así que no serviría una vez guardado.</string>
+    <string name="secretsImportDialogButton">Importar</string>
+    <string name="secretsImportDialogTitle">Elige un archivo .env para importar</string>
+    <string name="secretsImportGone">Esta importación terminó, así que no se guardó nada. Elige el archivo otra vez.</string>
+    <string name="secretsImportReason">Importado de un archivo .env que elegiste</string>
+    <string name="secretsImportRefusedNoNames">Ese archivo no tiene líneas NOMBRE=valor que importar.</string>
+    <string name="secretsImportRefusedTooLarge">Ese archivo pesa más de 8 MB, así que Infinitary no lo leyó.</string>
+    <string name="secretsImportRefusedUnreadable">Infinitary no pudo leer ese archivo.</string>
+    <string name="secretsImportTool">archivo .env</string>
     <string name="secretsKeyOpenTitle">Elegir su clave de recuperación aparte</string>
     <string name="secretsKeySaveMessage">Guarda esta clave separada del archivo. Quien tenga ambos puede leer los secretos guardados. La clave no se puede restablecer.</string>
     <string name="secretsKeySaveTitle">Guardar la clave de recuperación aparte</string>
@@ -5297,6 +5308,7 @@
     <string name="secretsWindowEnded">%1$s terminó el acceso a %2$s.</string>
     <string name="secretsWindowForgot">%1$s olvidó %2$s en Secretos.</string>
     <string name="secretsWindowHistory">%1$s eliminó el historial de uso de Secretos.</string>
+    <string name="secretsWindowImported">%1$s importó secretos de un archivo .env.</string>
     <string name="secretsWindowReplaced">%1$s reemplazó %2$s en Secretos.</string>
     <string name="sentFilePasted">Texto pegado</string>
     <string name="sentPictureGone">Su copia guardada ya no está</string>
@@ -7273,6 +7285,18 @@
     <string name="settingsSecretsForgetRemovesThere">Infinitary lo quita de %1$s y, después, ninguna tarea podrá usarlo.</string>
     <string name="settingsSecretsForgottenThere">Secreto olvidado en %1$s.</string>
     <string name="settingsSecretsHistoryExported">Historial exportado.</string>
+    <string name="settingsSecretsImport">Importar de un archivo .env</string>
+    <string name="settingsSecretsImportChanged">No se reemplazaron porque cambiaron después de abrir esta hoja: %1$s</string>
+    <string name="settingsSecretsImportDone">Secretos importados: %1$s. Los usos nuevos piden aprobación.</string>
+    <string name="settingsSecretsImportEverywhere">En todas partes</string>
+    <string name="settingsSecretsImportFile">Archivo</string>
+    <string name="settingsSecretsImportKeep">Importar</string>
+    <string name="settingsSecretsImportNote">Infinitary leyó este archivo en este equipo y guarda solo lo que marques. Aquí no se muestra ningún valor y el archivo no cambia.</string>
+    <string name="settingsSecretsImportPicks">Marca cada secreto que quieras guardar</string>
+    <string name="settingsSecretsImportPlace">Lugar</string>
+    <string name="settingsSecretsImportPlaceNote">Un lugar es una etiqueta que distingue dos secretos con el mismo nombre. No limita qué tareas pueden usarlos.</string>
+    <string name="settingsSecretsImportUpdateThere">Actualiza Infinitary en %1$s para importar un archivo .env desde aquí.</string>
+    <string name="settingsSecretsImporting">Importando…</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary guarda esta clave para un modelo de decisiones que activaste y la envía sin preguntar: activar el modelo con su clave fue tu consentimiento. Reemplázala o quítala en Configuración → Inteligencia.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary guarda esto para un servidor que agregaste en Integraciones y se lo da al servidor cada vez que se inicia, sin preguntar: agregarlo con el servidor fue tu consentimiento. Quita el servidor allí para olvidarlo.</string>
     <string name="settingsSecretsKeptLeftOver">Ninguna conexión de informes usa ya este encabezado, así que no se pierde nada si lo olvidas.</string>

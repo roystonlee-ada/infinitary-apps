@@ -204,6 +204,8 @@
   "commandRegionsUpWords": "área, painel, acima",
   "commandRunbooksOpenFolder": "Abrir a sua pasta de manuais",
   "commandRunbooksOpenFolderWords": "diretório, pasta, orientações, personalizar",
+  "commandSecretsImport": "Importar segredos de um arquivo .env",
+  "commandSecretsImportWords": "env, dotenv, importar, arquivo, chaves, copiar",
   "commandSecretsMove": "Trazer segredos de outra ferramenta",
   "commandSecretsMoveWords": "importar, trazer, migrar, Automic Vault, .env, Chaves",
   "commandSettingsAutomation": "Abrir Automação",
