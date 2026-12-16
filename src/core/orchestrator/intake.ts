@@ -933,7 +933,7 @@ export class TaskIntake {
     this.host.recordInterrupt(
       taskId,
       "interrupt",
-      { actor, via: "tool", decision: null },
+      { actor: actor === "host" ? "firstmate" : actor, via: "tool", decision: null },
       runtime ? "aborted-turn" : "no-turn",
     );
     if (record.status !== "done" && record.status !== "dropped") {

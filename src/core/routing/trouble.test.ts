@@ -5,9 +5,9 @@ type Attempt = Parameters<typeof troubleVerdict>[0];
 
 const running: Attempt = {
   kind: "work",
-  status: "running",
+  status: "active",
   startedAt: 1,
-  outcome: undefined,
+  outcome: null,
   difficulty: "medium",
   shape: { kind: "implement", kind_source: "none" },
 };

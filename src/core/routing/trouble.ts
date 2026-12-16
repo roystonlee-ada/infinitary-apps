@@ -1,4 +1,4 @@
-import type { IntelligenceBucket } from "@shared/routingPolicy";
+import type { IntelligenceBucket } from "@shared/modelSlots";
 import type { TaskRecord } from "../storage/taskRecords";
 import { escalationFloor } from "./policy";
 
@@ -59,7 +59,7 @@ export function troubleVerdict(
   if (record.status === "done" || record.status === "dropped")
     return { kind: "skip", why: "closed" };
   if (!record.startedAt && !record.outcome) return { kind: "skip", why: "never-ran" };
-  if (record.shape?.kind === "review" || record.shape?.review_of)
+  if (record.shape?.kind === "review")
     return { kind: "skip", why: "review" };
   if (record.shape?.override_model_id) return { kind: "skip", why: "named-model" };
   if (openCaptainCard) return { kind: "skip", why: "captain-card" };
@@ -67,7 +67,7 @@ export function troubleVerdict(
     record.difficulty ?? "medium",
     (record.shape?.escalation?.attempt ?? 0) + 1,
   );
-  if ("refused" in floor || RANK[floor.floor] > RANK[ceiling]) return { kind: "ceiling" };
+  if ("refused" in floor || (RANK[floor.floor] ?? 0) > (RANK[ceiling] ?? 0)) return { kind: "ceiling" };
   return { kind: "escalate", tier: floor.floor };
 }
 

@@ -77,7 +77,7 @@ export function startHomeChangeDelivery({
   boardRows: () => readonly BatchHoldRow[];
   /** Owners built after this one, read when a callback runs. */
   later: {
-    supervisor: () => Pick<CrewSupervisor, "settling" | "reportIntake" | "mergeDirections">;
+    supervisor: () => Pick<CrewSupervisor, "settling" | "reportIntake" | "mergeDirections" | "trouble">;
     firstmate: () => FirstmateAgent | undefined;
     projectContributions: () => Pick<ProjectContributions, "prepareTask">;
   };

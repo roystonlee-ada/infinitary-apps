@@ -14,6 +14,23 @@ import {
 } from "../../../tests/helpers/wakeWords";
 
 const CASES: WordsCases<FirstmateTurnWakeKind> = {
+  "trouble-ceiling": [
+    {
+      name: "two signals on an attempt that cannot step up without the captain",
+      wake: {
+        facts: {
+          kind: "trouble-ceiling",
+          task: TASK,
+          key: "FM-1",
+          signals: "a correction the first mate relayed; a repeated tool result",
+          count: 2,
+          threshold: 2,
+        },
+      },
+      words:
+        '[fm-op] task 479823ee "Restructure the wakes file" showed 2 trouble signals (a correction the first mate relayed; a repeated tool result), and the app steps a task up on 2, but no stronger model is open to it without the captain: the lineage used its step-ups or its next level is premium, which only the captain\'s click opens. Inspect the task and decide whether to steer it, or ask the captain whether a premium model may take it.',
+    },
+  ],
   "possible-repetition": [
     {
       name: "calls that worked, with a usage reading",
