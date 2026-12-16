@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "settings",
       "title": "A connector call you already asked for no longer waits for your Allow",
-      "body": "With Screen approval requests on, a decision model now also checks a crewmate's connector call against the words you typed on that task and your standing directions. If they plainly approve exactly that call, such as changing the flags you named in a test environment, it runs once without an Allow card and the task's record quotes the words it ran on. It never reads the crewmate's reason or what a tool answered, your own limits such as a production flag rule still apply, and deletions, tools their server marks destructive, anything you chose Not now for and anything unsure still ask you. The switch's disclosure was updated, so you agree to it again before it runs.",
+      "body": "With Screen approval requests on, a decision model also checks a crewmate's connector call against the words you typed on that task and your standing directions. If they plainly approve exactly that call, it runs once without an Allow card and the task's record quotes your words. Deletions, destructive tools and anything you chose Not now for still ask. You agree to the updated switch again before it runs.",
       "noPicture": "The change is a decision the app makes behind the Allow card; the switch's row in Settings only has new disclosure words.",
       "docsSite": [
         "integrations"
