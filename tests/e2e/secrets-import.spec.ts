@@ -193,7 +193,8 @@ test("a window on another computer reads the file there and keeps the ticked sec
     await expect(
       feedLine(pro.page, m.secretsWindowImported({ computer: "MacBook Air" })),
     ).toBeVisible();
-    expect(JSON.stringify(home)).not.toContain("hunter2");
+    const seen = `${JSON.stringify(home)}${await page.content()}${await pro.page.content()}`;
+    for (const value of ["hunter2", "sk-proj-4f9a1c7e2b8d"]) expect(seen).not.toContain(value);
   } finally {
     await air?.close();
     await pro.close();
