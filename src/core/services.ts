@@ -742,6 +742,7 @@ export async function createServices(
         asks: events
           .filter((event) => event.kind === "ask")
           .map((event) => ({
+            at: event.at,
             text: event.text,
             askId:
               typeof event.data?.askId === "string" ? event.data.askId : (event.ref ?? undefined),

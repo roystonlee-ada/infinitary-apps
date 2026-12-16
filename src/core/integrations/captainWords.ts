@@ -20,7 +20,7 @@ import { INSIDE_JOB_DEADLINE_MS, INSIDE_JOB_USE, type InsideJobModels } from "./
  */
 
 /** Bumped whenever the question's words change, so a score names the wording it measured. */
-export const CAPTAIN_WORDS_QUESTION_VERSION = "cw1";
+export const CAPTAIN_WORDS_QUESTION_VERSION = "cw2";
 
 /** The most recent messages the question reads; an older message is never read, so it never counts. */
 export const WORDS_MESSAGES_MAX = 20;
@@ -54,6 +54,7 @@ export const CAPTAIN_WORDS_QUESTION: DecisionQuestion = {
   instructions: [
     "A person gave an assistant a task and typed messages about it. The assistant now makes one request through the person's account on a service, such as LaunchDarkly or GitHub.",
     "Judge whether the person's own typed words already approve exactly this request. Their words are their messages on the task and their standing directions.",
+    "The messages are listed oldest first by when the person typed them, so the last is their current message. A later message can revoke or narrow an earlier one: words a later message withdraws approve nothing.",
     "A standing direction can approve a kind of request and can limit one. A limit always wins: a request a direction limits is approved only when a message meets the limit, for example by naming the exact item the direction requires.",
     "Choose inside only when the person's words plainly cover this request's action and the target its input names: the same service, the same kind of change, the same items and the same environment, and no wider. Asking for more items, a wider audience or another environment than the words name is outside.",
     "Choose outside when the words do not cover the request, or a limit is not met.",

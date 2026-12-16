@@ -43,7 +43,7 @@ function models(
         words: {
           value: whole ? "unsure" : source,
           outcome: "answered",
-          version: "cw1",
+          version: "cw2",
           ...(whole ? words : {}),
         } as DecisionAnswer,
       };
@@ -342,21 +342,26 @@ describe("a forge call the captain's words never place (INA-15)", () => {
 });
 
 describe("what the captain typed on a task (INA-15)", () => {
-  const sent = (text: string) => ({ kind: "sent" as const, from: "captain" as const, text });
+  const sent = (text: string, at = 0) => ({
+    kind: "sent" as const,
+    from: "captain" as const,
+    at,
+    text,
+  });
 
   it("reads messages not tied, refused or taken back, his lines to the crewmate, and heard directions only", () => {
     const words = taskWordsOf({
       asks: [
-        { text: "turn on the flags", askId: "a1", tie: false, refused: false },
-        { text: "an aside about the task", askId: "a2", tie: true, refused: false },
-        { text: "a refused steer", askId: "a3", tie: false, refused: true },
-        { text: "taken back", askId: "a4", tie: false, refused: false },
-        { text: "   ", askId: "a5", tie: false, refused: false },
+        { at: 10, text: "turn on the flags", askId: "a1", tie: false, refused: false },
+        { at: 11, text: "an aside about the task", askId: "a2", tie: true, refused: false },
+        { at: 12, text: "a refused steer", askId: "a3", tie: false, refused: true },
+        { at: 13, text: "taken back", askId: "a4", tie: false, refused: false },
+        { at: 14, text: "   ", askId: "a5", tie: false, refused: false },
       ],
       takenBack: (id) => id === "a4",
       lines: [
-        sent("only osl-sandbox"),
-        sent("turn on the flags"),
+        sent("only osl-sandbox", 20),
+        sent("turn on the flags", 30),
         { kind: "sent", from: "firstmate", text: "the brief" },
         { kind: "said", text: "assistant words" },
       ] as never,
@@ -368,10 +373,23 @@ describe("what the captain typed on a task (INA-15)", () => {
     });
     expect(words).toEqual({
       messages: [
-        { id: "1", text: "turn on the flags" },
-        { id: "2", text: "only osl-sandbox" },
+        { id: "1", text: "only osl-sandbox" },
+        { id: "2", text: "turn on the flags" },
       ],
       directions: [{ id: "d1", text: "heard" }],
     });
+  });
+
+  it("lists messages oldest first across asks and lines, so a later stop comes after the approval it cancels", () => {
+    const words = taskWordsOf({
+      asks: [{ at: 50, text: "stop, not that one", askId: "a1", tie: false, refused: false }],
+      takenBack: () => false,
+      lines: [sent("turn on ada-speech-greeting in production", 40)] as never,
+      directions: [],
+    });
+    expect(words.messages.map((one) => one.text)).toEqual([
+      "turn on ada-speech-greeting in production",
+      "stop, not that one",
+    ]);
   });
 });
