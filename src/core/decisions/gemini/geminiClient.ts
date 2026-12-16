@@ -87,7 +87,7 @@ export class GeminiDecisionModel implements DecisionModel {
   }
 
   async decide(
-    _caller: DecisionCaller,
+    caller: DecisionCaller,
     state: DecisionState,
     questions: Record<string, DecisionQuestion>,
     signal: AbortSignal,
@@ -118,7 +118,7 @@ export class GeminiDecisionModel implements DecisionModel {
     const facts = Object.fromEntries(
       Object.entries(state.facts).filter(([, value]) => value !== null && value !== ""),
     );
-    const bound = AbortSignal.any([signal, AbortSignal.timeout(15_000)]);
+    const bound = AbortSignal.any([signal, AbortSignal.timeout(caller.deadlineMs ?? 15_000)]);
     let response: Awaited<ReturnType<QuotaHttp>>;
     try {
       response = await this.http(this.options.endpoint ?? row.endpoint, {

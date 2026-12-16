@@ -311,6 +311,27 @@ describe("JevDecisionModel: over the real transport", () => {
     }
   });
 
+  it("ends the request at the caller's own deadline, not the 15 s default", async () => {
+    const vendor = await stubVendor(() => {});
+    try {
+      const model = new JevDecisionModel({
+        row: ROW,
+        key: () => "ts-live-1234567890",
+        endpoint: vendor.endpoint,
+      });
+      const run = await model.decide(
+        { purpose: "kind", taskId: "task-1", deadlineMs: 50 },
+        STATE,
+        { kind: QUESTION },
+        new AbortController().signal,
+      );
+      expect(run.answers.kind).toMatchObject({ outcome: "failed", reason: "timeout" });
+      await vendor.closed;
+    } finally {
+      await vendor.close();
+    }
+  });
+
   it("refuses an answer past 64 KB unread, even a well-formed one", async () => {
     const answer = JSON.stringify({
       model: "jev-1.13.0",

@@ -254,6 +254,24 @@ describe("GeminiDecisionModel", () => {
     expect((await pending).answers.kind).toMatchObject({ reason: "timeout" });
   });
 
+  it("ends the request at the caller's own deadline, not the 15 s default", async () => {
+    const hanging = new GeminiDecisionModel({
+      row: ROW,
+      key: () => KEY,
+      http: (_url, init) =>
+        new Promise((_resolve, reject) =>
+          init.signal?.addEventListener("abort", () => reject(new QuotaTransportError("timeout"))),
+        ),
+    });
+    const run = await hanging.decide(
+      { purpose: "kind", taskId: "task-1", deadlineMs: 50 },
+      STATE,
+      { kind: QUESTION },
+      new AbortController().signal,
+    );
+    expect(run.answers.kind).toMatchObject({ outcome: "failed", reason: "timeout" });
+  });
+
   it("never lets the key reach a failure reason or a detail", async () => {
     const run = await ask(modelWith({ status: 401, json: { error: { message: KEY } } }).model);
     expect(JSON.stringify(run)).not.toContain(KEY);

@@ -85,7 +85,7 @@ export class JevDecisionModel implements DecisionModel {
    * property the adapter cannot match.
    */
   async decide(
-    _caller: DecisionCaller,
+    caller: DecisionCaller,
     state: DecisionState,
     questions: Record<string, DecisionQuestion>,
     signal: AbortSignal,
@@ -101,7 +101,7 @@ export class JevDecisionModel implements DecisionModel {
 
     if (Object.values(questions).some((question) => question.type !== "choice"))
       return fail("unsupported-question");
-    const bound = AbortSignal.any([signal, AbortSignal.timeout(15_000)]);
+    const bound = AbortSignal.any([signal, AbortSignal.timeout(caller.deadlineMs ?? 15_000)]);
     const call = await classifyTypeSafe({
       model: this.options.row.model,
       endpoint: this.endpoint(),
@@ -113,7 +113,7 @@ export class JevDecisionModel implements DecisionModel {
         questions: served,
       },
       signal: bound,
-      timeoutMs: 15_000,
+      timeoutMs: caller.deadlineMs ?? 15_000,
       http: this.http,
     });
     if (bound.aborted) return fail(endedBy(signal));
