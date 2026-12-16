@@ -2293,6 +2293,7 @@
     <string name="feedModelCreditsRanOut">dieses Modell braucht zusätzliche Nutzung, und die ist aufgebraucht - es geht weiter, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird</string>
     <string name="feedMoved">Zu einem stärkeren Modell gewechselt: geht weiter als %1$s</string>
     <string name="feedMovedOnTier">Zu einem stärkeren Modell gewechselt: %2$s; geht weiter als %1$s</string>
+    <string name="feedMovedOnTrouble">Zu einem stärkeren Modell gewechselt: %3$s, nach %2$s; geht weiter als %1$s</string>
     <string name="feedNoChecksEnded">Projekt %3$s · verlangt wieder Überprüfungen für Pull Requests: %2$s lief auf %1$s.</string>
     <string name="feedNoChecksRecorded">Projekt %1$s · führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von %2$s feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.</string>
     <string name="feedNoted">Notiert: %1$s</string>
@@ -2344,6 +2345,9 @@
         <item quantity="one">%3$s: eine Aufgabe auf Tags geprüft; %2$s bekamen keine Antwort und bleiben ungeprüft.</item>
         <item quantity="other">%3$s: %1$s Aufgaben auf Tags geprüft; %2$s bekamen keine Antwort und bleiben ungeprüft.</item>
     </plurals>
+    <string name="feedTroubleChecks">derselbe Check schlug bei zwei Pushes fehl</string>
+    <string name="feedTroubleCorrection">eine Korrektur</string>
+    <string name="feedTroubleRepetition">ein wiederholtes Werkzeugergebnis</string>
     <string name="feedUndelivered">Nachricht nicht zugestellt: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.</string>
     <string name="feedUpdated">Aktualisiert: %1$s</string>

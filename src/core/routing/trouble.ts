@@ -20,6 +20,7 @@ export const TROUBLE_CEILING: IntelligenceBucket = "high";
 const RANK: Record<IntelligenceBucket, number> = { low: 0, medium: 1, high: 2, premium: 3 };
 
 /** Served to the crewmate's brief and the first mate's wake; the catalog words the timeline. */
+// i18n-exempt: served to a model (the brief and the wake); the feed line is catalogued
 export const TROUBLE_SIGNAL_WORDS: Record<TroubleSignal, string> = {
   correction: "a correction the first mate relayed",
   repetition: "a repeated tool result",

@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "dieses Modell braucht zusätzliche Nutzung, und die ist aufgebraucht - es geht weiter, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird";
 "feedMoved" = "Zu einem stärkeren Modell gewechselt: geht weiter als %1$@";
 "feedMovedOnTier" = "Zu einem stärkeren Modell gewechselt: %2$@; geht weiter als %1$@";
+"feedMovedOnTrouble" = "Zu einem stärkeren Modell gewechselt: %3$@, nach %2$@; geht weiter als %1$@";
 "feedNoChecksEnded" = "Projekt %3$@ · verlangt wieder Überprüfungen für Pull Requests: %2$@ lief auf %1$@.";
 "feedNoChecksRecorded" = "Projekt %1$@ · führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von %2$@ feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.";
 "feedNoted" = "Notiert: %1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "Sein Crewmitglied hat die Antwort abgeschlossen, als du darunter geantwortet hast";
 "feedStarted" = "Gestartet";
 "feedStopped" = "Gestoppt";
+"feedTroubleChecks" = "derselbe Check schlug bei zwei Pushes fehl";
+"feedTroubleCorrection" = "eine Korrektur";
+"feedTroubleRepetition" = "ein wiederholtes Werkzeugergebnis";
 "feedUndelivered" = "Nachricht nicht zugestellt: %1$@";
 "feedUnsafeDataReaderReported" = "Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.";
 "feedUpdated" = "Aktualisiert: %1$@";

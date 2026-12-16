@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "這個模型需要額外用量，而它已用完 - 額外用量重新有餘裕或方案重置後會繼續";
 "feedMoved" = "已改用更強的模型：由 %1$@ 接續";
 "feedMovedOnTier" = "已改用更強的模型：%2$@；由 %1$@ 接續";
+"feedMovedOnTrouble" = "已改用更強的模型：%3$@，原因是%2$@；由 %1$@ 接續";
 "feedNoChecksEnded" = "專案 %3$@ · 重新要求 pull request 檢查：%2$@ 在 %1$@ 上執行了。";
 "feedNoChecksRecorded" = "專案 %1$@ · 不執行 pull request 檢查，這是 %2$@ 的船員發現的。它的變更不等檢查就會合併。";
 "feedNoted" = "已記下：%1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "船員在你的回覆下結束了這份回答";
 "feedStarted" = "已開始";
 "feedStopped" = "已停止";
+"feedTroubleChecks" = "同一項檢查在兩次推送中失敗";
+"feedTroubleCorrection" = "一次糾正";
+"feedTroubleRepetition" = "重複的工具結果";
 "feedUndelivered" = "訊息未送達：%1$@";
 "feedUnsafeDataReaderReported" = "不安全資料讀取者已回報；內容在它的紀錄裡。";
 "feedUpdated" = "已更新：%1$@";

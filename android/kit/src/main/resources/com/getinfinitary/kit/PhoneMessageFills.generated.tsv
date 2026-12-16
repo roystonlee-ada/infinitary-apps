@@ -2046,6 +2046,7 @@ feedMergesOnItsOwn
 feedModelCreditsRanOut		
 feedMoved	key	
 feedMovedOnTier	key,tier	
+feedMovedOnTrouble	key,signals,tier	
 feedNoChecksEnded	change,check,name	
 feedNoChecksRecorded	name,task	
 feedNoted	text	
@@ -2088,6 +2089,9 @@ feedStarted
 feedStopped		
 feedTagCheckFinished	count,project	count
 feedTagCheckFinishedMissed	count,missed,project	count
+feedTroubleChecks		
+feedTroubleCorrection		
+feedTroubleRepetition		
 feedUndelivered	why	
 feedUnsafeDataReaderReported		
 feedUpdated	text	

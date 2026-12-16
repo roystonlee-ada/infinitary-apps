@@ -353,6 +353,7 @@ export function renderEscalationBrief(
     : escalation.previousKey;
   const lines: string[] = [
     "",
+    // i18n-exempt: served to the crewmate's model
     escalation.trouble?.length
       ? `This is attempt ${escalation.attempt} at the ${escalation.tier} tier: the app moved this work up because the earlier attempt showed trouble: ${escalation.trouble.join("; ")}.`
       : `This is attempt ${escalation.attempt} at the ${escalation.tier} tier: an earlier attempt at this work was rejected by the captain${intent.userWords ? ", and the words above are what they said about it" : ""}.`,

@@ -2212,6 +2212,7 @@
     <string name="feedModelCreditsRanOut">mô hình này cần mức dùng thêm nhưng đã dùng hết – tác vụ sẽ tiếp tục khi mức dùng thêm còn chỗ hoặc gói đặt lại</string>
     <string name="feedMoved">Đã chuyển sang mô hình mạnh hơn: tiếp tục dưới tên %1$s</string>
     <string name="feedMovedOnTier">Đã chuyển sang mô hình mạnh hơn: %2$s; tiếp tục dưới tên %1$s</string>
+    <string name="feedMovedOnTrouble">Đã chuyển sang mô hình mạnh hơn: %3$s, sau %2$s; tiếp tục dưới tên %1$s</string>
     <string name="feedNoChecksEnded">Dự án %3$s · lại yêu cầu các kiểm tra cho pull request: %2$s đã chạy trên %1$s.</string>
     <string name="feedNoChecksRecorded">Dự án %1$s · không chạy các kiểm tra cho pull request, như thủy thủ của %2$s đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.</string>
     <string name="feedNoted">Đã ghi nhận: %1$s</string>
@@ -2260,6 +2261,9 @@
     <plurals name="feedTagCheckFinishedMissed">
         <item quantity="other">%3$s: đã kiểm tra nhãn cho %1$s tác vụ; %2$s tác vụ không có phản hồi và vẫn chưa được kiểm tra.</item>
     </plurals>
+    <string name="feedTroubleChecks">cùng một kiểm tra thất bại trên hai lần đẩy</string>
+    <string name="feedTroubleCorrection">một lần chỉnh sửa</string>
+    <string name="feedTroubleRepetition">một kết quả công cụ lặp lại</string>
     <string name="feedUndelivered">Không gửi được tin nhắn: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.</string>
     <string name="feedUpdated">Đã cập nhật: %1$s</string>

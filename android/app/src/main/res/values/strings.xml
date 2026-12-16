@@ -2293,6 +2293,7 @@
     <string name="feedModelCreditsRanOut">this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets</string>
     <string name="feedMoved">Moved to a stronger model: continues as %1$s</string>
     <string name="feedMovedOnTier">Moved to a stronger model: %2$s; continues as %1$s</string>
+    <string name="feedMovedOnTrouble">Moved to a stronger model: %3$s, after %2$s; continues as %1$s</string>
     <string name="feedNoChecksEnded">Project %3$s · requires pull request checks again: %2$s ran on %1$s.</string>
     <string name="feedNoChecksRecorded">Project %1$s · runs no pull request checks, as the crewmate of %2$s found. Its changes merge without waiting for checks.</string>
     <string name="feedNoted">Noted: %1$s</string>
@@ -2344,6 +2345,9 @@
         <item quantity="one">%3$s: checked one task for tags; %2$s got no answer and stay unchecked.</item>
         <item quantity="other">%3$s: checked %1$s tasks for tags; %2$s got no answer and stay unchecked.</item>
     </plurals>
+    <string name="feedTroubleChecks">the same check failing on two pushes</string>
+    <string name="feedTroubleCorrection">a correction</string>
+    <string name="feedTroubleRepetition">a repeated tool result</string>
     <string name="feedUndelivered">Message undelivered: %1$s</string>
     <string name="feedUnsafeDataReaderReported">The unsafe data reader reported; its words are on its record.</string>
     <string name="feedUpdated">Updated: %1$s</string>

@@ -2455,6 +2455,7 @@
     <string name="feedModelCreditsRanOut">этой модели нужно дополнительное использование, а оно исчерпано — работа продолжится, когда дополнительное использование снова станет доступно или лимит тарифа обновится</string>
     <string name="feedMoved">Передана более сильной модели: продолжается как %1$s</string>
     <string name="feedMovedOnTier">Передана более сильной модели: %2$s; продолжается как %1$s</string>
+    <string name="feedMovedOnTrouble">Передана более сильной модели: %3$s, после %2$s; продолжается как %1$s</string>
     <string name="feedNoChecksEnded">Проект %3$s · снова требует проверок пул-реквестов: проверка %2$s выполнена для %1$s.</string>
     <string name="feedNoChecksRecorded">Проект %1$s · не запускает проверок пул-реквестов — это выяснил член экипажа задачи %2$s. Его изменения сливаются без ожидания проверок.</string>
     <string name="feedNoted">Заметка: %1$s</string>
@@ -2512,6 +2513,9 @@
         <item quantity="many">%3$s: %1$s задач проверено на метки; не получили ответа и остались непроверенными: %2$s.</item>
         <item quantity="other">%3$s: %1$s задачи проверены на метки; не получили ответа и остались непроверенными: %2$s.</item>
     </plurals>
+    <string name="feedTroubleChecks">одна и та же проверка не прошла на двух отправках</string>
+    <string name="feedTroubleCorrection">исправление</string>
+    <string name="feedTroubleRepetition">повторяющийся результат инструмента</string>
     <string name="feedUndelivered">Сообщение не доставлено: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Читатель небезопасных данных отчитался; его слова — в его журнале.</string>
     <string name="feedUpdated">Обновлено: %1$s</string>

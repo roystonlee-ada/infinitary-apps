@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "이 모델에는 추가 사용량이 필요한데 모두 썼어요 - 추가 사용량에 여유가 다시 생기거나 요금제가 초기화되면 다시 진행돼요";
 "feedMoved" = "더 강력한 모델로 옮김: %1$@에서 이어서 진행";
 "feedMovedOnTier" = "더 강력한 모델로 옮김: %2$@. %1$@에서 이어서 진행";
+"feedMovedOnTrouble" = "더 강력한 모델로 옮김: %3$@. %2$@ 이후. %1$@에서 이어서 진행";
 "feedNoChecksEnded" = "프로젝트 %3$@ · 끌어오기 요청 검사를 다시 요구해요: %1$@에서 %2$@가 실행됐어요.";
 "feedNoChecksRecorded" = "프로젝트 %1$@ · %2$@의 선원이 확인한 대로 끌어오기 요청 검사를 실행하지 않아요. 변경은 검사를 기다리지 않고 병합돼요.";
 "feedNoted" = "기록함: %1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "선원이 선장 답장을 받고 답변을 마무리함";
 "feedStarted" = "시작함";
 "feedStopped" = "중지됨";
+"feedTroubleChecks" = "같은 검사가 두 번의 푸시에서 실패함";
+"feedTroubleCorrection" = "수정 요청";
+"feedTroubleRepetition" = "반복된 도구 결과";
 "feedUndelivered" = "메시지 전달 안 됨: %1$@";
 "feedUnsafeDataReaderReported" = "안전하지 않은 데이터 읽기 작업이 보고했습니다. 그 내용은 기록에 있습니다.";
 "feedUpdated" = "업데이트: %1$@";

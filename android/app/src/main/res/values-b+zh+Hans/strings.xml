@@ -2212,6 +2212,7 @@
     <string name="feedModelCreditsRanOut">这个模型需要额外用量，而它已用完 - 额外用量重新有余量或套餐重置后会继续</string>
     <string name="feedMoved">已换用更强的模型：由 %1$s 继续</string>
     <string name="feedMovedOnTier">已换用更强的模型：%2$s；由 %1$s 继续</string>
+    <string name="feedMovedOnTrouble">已换用更强的模型：%3$s，原因是%2$s；由 %1$s 继续</string>
     <string name="feedNoChecksEnded">项目 %3$s · 重新要求拉取请求检查：%2$s 在 %1$s 上运行了。</string>
     <string name="feedNoChecksRecorded">项目 %1$s · 不运行拉取请求检查，这是 %2$s 的船员发现的。它的改动不等检查就会合并。</string>
     <string name="feedNoted">已记下：%1$s</string>
@@ -2260,6 +2261,9 @@
     <plurals name="feedTagCheckFinishedMissed">
         <item quantity="other">%3$s：已检查 %1$s 个任务的标签；%2$s 个没有得到回答，仍未检查。</item>
     </plurals>
+    <string name="feedTroubleChecks">同一项检查在两次推送中失败</string>
+    <string name="feedTroubleCorrection">一次纠正</string>
+    <string name="feedTroubleRepetition">重复的工具结果</string>
     <string name="feedUndelivered">消息未送达：%1$s</string>
     <string name="feedUnsafeDataReaderReported">不安全数据读取者已汇报；内容在它的记录里。</string>
     <string name="feedUpdated">已更新：%1$s</string>

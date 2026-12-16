@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "このモデルには追加使用量が必要ですが、使い切っています - 追加使用量に余裕が戻るか、プランがリセットされると再開します";
 "feedMoved" = "より強力なモデルに移行：%1$@ として続行";
 "feedMovedOnTier" = "より強力なモデルに移行：%2$@。%1$@ として続行";
+"feedMovedOnTrouble" = "より強力なモデルに移行：%3$@。%2$@ の後。%1$@ として続行";
 "feedNoChecksEnded" = "プロジェクト %3$@ · プルリクエストのチェックを再び必須にしました：%1$@で%2$@が実行されました。";
 "feedNoChecksRecorded" = "プロジェクト %1$@ · %2$@の乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。";
 "feedNoted" = "メモ：%1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "あなたの返信を受けて、担当の乗組員が回答を締めくくりました";
 "feedStarted" = "開始";
 "feedStopped" = "停止";
+"feedTroubleChecks" = "同じチェックが 2 回のプッシュで失敗";
+"feedTroubleCorrection" = "修正指示";
+"feedTroubleRepetition" = "繰り返されたツールの結果";
 "feedUndelivered" = "メッセージ未送達：%1$@";
 "feedUnsafeDataReaderReported" = "安全でないデータの読み手が報告しました。その内容は記録にあります。";
 "feedUpdated" = "更新：%1$@";

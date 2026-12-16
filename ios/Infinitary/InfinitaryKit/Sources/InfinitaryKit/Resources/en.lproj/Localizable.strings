@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets";
 "feedMoved" = "Moved to a stronger model: continues as %1$@";
 "feedMovedOnTier" = "Moved to a stronger model: %2$@; continues as %1$@";
+"feedMovedOnTrouble" = "Moved to a stronger model: %3$@, after %2$@; continues as %1$@";
 "feedNoChecksEnded" = "Project %3$@ · requires pull request checks again: %2$@ ran on %1$@.";
 "feedNoChecksRecorded" = "Project %1$@ · runs no pull request checks, as the crewmate of %2$@ found. Its changes merge without waiting for checks.";
 "feedNoted" = "Noted: %1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "Its crewmate signed the answer off under your reply";
 "feedStarted" = "Started";
 "feedStopped" = "Stopped";
+"feedTroubleChecks" = "the same check failing on two pushes";
+"feedTroubleCorrection" = "a correction";
+"feedTroubleRepetition" = "a repeated tool result";
 "feedUndelivered" = "Message undelivered: %1$@";
 "feedUnsafeDataReaderReported" = "The unsafe data reader reported; its words are on its record.";
 "feedUpdated" = "Updated: %1$@";

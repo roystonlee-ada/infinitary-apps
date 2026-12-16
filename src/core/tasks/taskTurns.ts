@@ -969,6 +969,7 @@ export class TaskTurns {
         at,
         actor,
         kind: "escalated",
+        // i18n-exempt: the task record's own text, like the captain's row beside it; the feed line is catalogued
         text: trouble
           ? `moved to a stronger model (${input.tier}) after trouble signals (${troubleSignalWords(trouble)}) - continues as ${input.to.key}`
           : `moved to a stronger model (${input.tier}) after the captain's review - continues as ${input.to.key}`,
@@ -986,6 +987,7 @@ export class TaskTurns {
         at,
         actor,
         kind: "escalated",
+        // i18n-exempt: the task record's own text, like the captain's row beside it; the feed line is catalogued
         text: trouble
           ? `attempt ${input.attempt} with a stronger model (${input.tier}), after trouble signals (${troubleSignalWords(trouble)}) on ${input.from.key}`
           : `attempt ${input.attempt} with a stronger model (${input.tier}), after ${input.from.key}`,

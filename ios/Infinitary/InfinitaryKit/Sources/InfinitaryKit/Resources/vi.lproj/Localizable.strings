@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "mô hình này cần mức dùng thêm nhưng đã dùng hết – tác vụ sẽ tiếp tục khi mức dùng thêm còn chỗ hoặc gói đặt lại";
 "feedMoved" = "Đã chuyển sang mô hình mạnh hơn: tiếp tục dưới tên %1$@";
 "feedMovedOnTier" = "Đã chuyển sang mô hình mạnh hơn: %2$@; tiếp tục dưới tên %1$@";
+"feedMovedOnTrouble" = "Đã chuyển sang mô hình mạnh hơn: %3$@, sau %2$@; tiếp tục dưới tên %1$@";
 "feedNoChecksEnded" = "Dự án %3$@ · lại yêu cầu các kiểm tra cho pull request: %2$@ đã chạy trên %1$@.";
 "feedNoChecksRecorded" = "Dự án %1$@ · không chạy các kiểm tra cho pull request, như thủy thủ của %2$@ đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.";
 "feedNoted" = "Đã ghi nhận: %1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "Thủy thủ đã khép lại câu trả lời sau khi bạn trả lời bên dưới";
 "feedStarted" = "Đã khởi chạy";
 "feedStopped" = "Đã dừng";
+"feedTroubleChecks" = "cùng một kiểm tra thất bại trên hai lần đẩy";
+"feedTroubleCorrection" = "một lần chỉnh sửa";
+"feedTroubleRepetition" = "một kết quả công cụ lặp lại";
 "feedUndelivered" = "Không gửi được tin nhắn: %1$@";
 "feedUnsafeDataReaderReported" = "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.";
 "feedUpdated" = "Đã cập nhật: %1$@";

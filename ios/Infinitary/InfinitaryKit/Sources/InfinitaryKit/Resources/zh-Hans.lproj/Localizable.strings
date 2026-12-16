@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "这个模型需要额外用量，而它已用完 - 额外用量重新有余量或套餐重置后会继续";
 "feedMoved" = "已换用更强的模型：由 %1$@ 继续";
 "feedMovedOnTier" = "已换用更强的模型：%2$@；由 %1$@ 继续";
+"feedMovedOnTrouble" = "已换用更强的模型：%3$@，原因是%2$@；由 %1$@ 继续";
 "feedNoChecksEnded" = "项目 %3$@ · 重新要求拉取请求检查：%2$@ 在 %1$@ 上运行了。";
 "feedNoChecksRecorded" = "项目 %1$@ · 不运行拉取请求检查，这是 %2$@ 的船员发现的。它的改动不等检查就会合并。";
 "feedNoted" = "已记下：%1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "船员在你的回复下结束了这份回答";
 "feedStarted" = "已开始";
 "feedStopped" = "已停止";
+"feedTroubleChecks" = "同一项检查在两次推送中失败";
+"feedTroubleCorrection" = "一次纠正";
+"feedTroubleRepetition" = "重复的工具结果";
 "feedUndelivered" = "消息未送达：%1$@";
 "feedUnsafeDataReaderReported" = "不安全数据读取者已汇报；内容在它的记录里。";
 "feedUpdated" = "已更新：%1$@";

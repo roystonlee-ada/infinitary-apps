@@ -2617,6 +2617,7 @@
     <string name="feedModelCreditsRanOut">يحتاج هذا النموذج إلى استخدام إضافي، وقد نفد - يستمر العمل عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة</string>
     <string name="feedMoved">نُقلت إلى نموذج أقوى: تستمر باسم %1$s</string>
     <string name="feedMovedOnTier">نُقلت إلى نموذج أقوى: %2$s؛ تستمر باسم %1$s</string>
+    <string name="feedMovedOnTrouble">نُقلت إلى نموذج أقوى: %3$s، بعد %2$s؛ تستمر باسم %1$s</string>
     <string name="feedNoChecksEnded">المشروع %3$s · يطلب فحوصات طلبات السحب من جديد: عمل %2$s على %1$s.</string>
     <string name="feedNoChecksRecorded">المشروع %1$s · لا يشغّل فحوصات طلبات السحب، كما وجد فرد طاقم %2$s. تُدمج تغييراته دون انتظار الفحوصات.</string>
     <string name="feedNoted">ملاحظة: %1$s</string>
@@ -2680,6 +2681,9 @@
         <item quantity="many">%3$s: فُحصت %1$s مهمة بحثًا عن وسوم؛ و%2$s لم تتلقَّ إجابة وبقيت دون فحص.</item>
         <item quantity="other">%3$s: فُحصت %1$s مهمة بحثًا عن وسوم؛ و%2$s لم تتلقَّ إجابة وبقيت دون فحص.</item>
     </plurals>
+    <string name="feedTroubleChecks">فشل الفحص نفسه في دفعتين</string>
+    <string name="feedTroubleCorrection">تصحيح</string>
+    <string name="feedTroubleRepetition">نتيجة أداة مكررة</string>
     <string name="feedUndelivered">لم تُسلَّم الرسالة: %1$s</string>
     <string name="feedUnsafeDataReaderReported">أرسل قارئ البيانات غير الآمنة تقريره؛ كلامه في سجله.</string>
     <string name="feedUpdated">تحديث: %1$s</string>

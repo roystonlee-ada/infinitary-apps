@@ -2374,6 +2374,7 @@
     <string name="feedModelCreditsRanOut">este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca</string>
     <string name="feedMoved">Pasó a un modelo más potente: continúa como %1$s</string>
     <string name="feedMovedOnTier">Pasó a un modelo más potente: %2$s; continúa como %1$s</string>
+    <string name="feedMovedOnTrouble">Pasó a un modelo más potente: %3$s, tras %2$s; continúa como %1$s</string>
     <string name="feedNoChecksEnded">Proyecto %3$s · vuelve a exigir comprobaciones: %2$s se ejecutó en %1$s.</string>
     <string name="feedNoChecksRecorded">Proyecto %1$s · no ejecuta comprobaciones en las solicitudes de incorporación de cambios, según encontró el tripulante de %2$s. Sus cambios se fusionan sin esperar comprobaciones.</string>
     <string name="feedNoted">Anotado: %1$s</string>
@@ -2428,6 +2429,9 @@
         <item quantity="many">%3$s: se revisaron %1$s de tareas en busca de etiquetas; %2$s no recibieron respuesta y siguen sin revisar.</item>
         <item quantity="other">%3$s: se revisaron %1$s tareas en busca de etiquetas; %2$s no recibieron respuesta y siguen sin revisar.</item>
     </plurals>
+    <string name="feedTroubleChecks">la misma comprobación falló en dos envíos</string>
+    <string name="feedTroubleCorrection">una corrección</string>
+    <string name="feedTroubleRepetition">un resultado de herramienta repetido</string>
     <string name="feedUndelivered">Mensaje no entregado: %1$s</string>
     <string name="feedUnsafeDataReaderReported">El lector de datos no seguros informó; sus palabras están en su registro.</string>
     <string name="feedUpdated">Actualización: %1$s</string>

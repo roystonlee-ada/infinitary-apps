@@ -1966,6 +1966,7 @@
 "feedModelCreditsRanOut" = "este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca";
 "feedMoved" = "Pasó a un modelo más potente: continúa como %1$@";
 "feedMovedOnTier" = "Pasó a un modelo más potente: %2$@; continúa como %1$@";
+"feedMovedOnTrouble" = "Pasó a un modelo más potente: %3$@, tras %2$@; continúa como %1$@";
 "feedNoChecksEnded" = "Proyecto %3$@ · vuelve a exigir comprobaciones: %2$@ se ejecutó en %1$@.";
 "feedNoChecksRecorded" = "Proyecto %1$@ · no ejecuta comprobaciones en las solicitudes de incorporación de cambios, según encontró el tripulante de %2$@. Sus cambios se fusionan sin esperar comprobaciones.";
 "feedNoted" = "Anotado: %1$@";
@@ -2005,6 +2006,9 @@
 "feedSignedOff" = "Su tripulante dio por cerrada la respuesta cuando contestaste debajo";
 "feedStarted" = "Iniciada";
 "feedStopped" = "Detenida";
+"feedTroubleChecks" = "la misma comprobación falló en dos envíos";
+"feedTroubleCorrection" = "una corrección";
+"feedTroubleRepetition" = "un resultado de herramienta repetido";
 "feedUndelivered" = "Mensaje no entregado: %1$@";
 "feedUnsafeDataReaderReported" = "El lector de datos no seguros informó; sus palabras están en su registro.";
 "feedUpdated" = "Actualización: %1$@";

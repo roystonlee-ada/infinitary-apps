@@ -70947,6 +70947,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Moved to a stronger model: ${tier}; continues as ${key}`;
   }
+  function feedMovedOnTrouble(input2) {
+    const key = input2.key;
+    const signals = input2.signals;
+    const tier = input2.tier;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقلت إلى نموذج أقوى: ${tier}، بعد ${signals}؛ تستمر باسم ${key}`;
+      case "de":
+        return `Zu einem stärkeren Modell gewechselt: ${tier}, nach ${signals}; geht weiter als ${key}`;
+      case "es":
+        return `Pasó a un modelo más potente: ${tier}, tras ${signals}; continúa como ${key}`;
+      case "fr":
+        return `Passée à un modèle plus puissant : ${tier}, après ${signals} ; se poursuit en ${key}`;
+      case "ja":
+        return `より強力なモデルに移行：${tier}。${signals} の後。${key} として続行`;
+      case "ko":
+        return `더 강력한 모델로 옮김: ${tier}. ${signals} 이후. ${key}에서 이어서 진행`;
+      case "pt-BR":
+        return `Passou para um modelo mais forte: ${tier}, após ${signals}; continua como ${key}`;
+      case "ru":
+        return `Передана более сильной модели: ${tier}, после ${signals}; продолжается как ${key}`;
+      case "vi":
+        return `Đã chuyển sang mô hình mạnh hơn: ${tier}, sau ${signals}; tiếp tục dưới tên ${key}`;
+      case "zh-Hans":
+        return `已换用更强的模型：${tier}，原因是${signals}；由 ${key} 继续`;
+      case "zh-Hant":
+        return `已改用更強的模型：${tier}，原因是${signals}；由 ${key} 接續`;
+      case "en-XA":
+        return `[Ṁöṽéð ţö á šţŕöñĝéŕ ɱöðéļ: ${tier}, áƒţéŕ ${signals}; çöñţîñûéš áš ${key} ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved to a stronger model: ‬${tier}‮, after ‬${signals}‮; continues as ‬${key}`;
+    }
+    return `Moved to a stronger model: ${tier}, after ${signals}; continues as ${key}`;
+  }
   function feedNoChecksEnded(input2) {
     const change = input2.change;
     const check = input2.check;
@@ -72548,6 +72582,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `${project}: checked ${count} tasks for tags; ${missed} got no answer and stay unchecked.`;
     }
+  }
+  function feedTroubleChecks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل الفحص نفسه في دفعتين`;
+      case "de":
+        return `derselbe Check schlug bei zwei Pushes fehl`;
+      case "es":
+        return `la misma comprobación falló en dos envíos`;
+      case "fr":
+        return `la même vérification échouant sur deux envois`;
+      case "ja":
+        return `同じチェックが 2 回のプッシュで失敗`;
+      case "ko":
+        return `같은 검사가 두 번의 푸시에서 실패함`;
+      case "pt-BR":
+        return `a mesma verificação falhando em dois envios`;
+      case "ru":
+        return `одна и та же проверка не прошла на двух отправках`;
+      case "vi":
+        return `cùng một kiểm tra thất bại trên hai lần đẩy`;
+      case "zh-Hans":
+        return `同一项检查在两次推送中失败`;
+      case "zh-Hant":
+        return `同一項檢查在兩次推送中失敗`;
+      case "en-XA":
+        return `[ţĥé šáɱé çĥéçķ ƒáîļîñĝ öñ ţŵö þûšĥéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the same check failing on two pushes‬`;
+    }
+    return `the same check failing on two pushes`;
+  }
+  function feedTroubleCorrection() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصحيح`;
+      case "de":
+        return `eine Korrektur`;
+      case "es":
+        return `una corrección`;
+      case "fr":
+        return `une correction`;
+      case "ja":
+        return `修正指示`;
+      case "ko":
+        return `수정 요청`;
+      case "pt-BR":
+        return `uma correção`;
+      case "ru":
+        return `исправление`;
+      case "vi":
+        return `một lần chỉnh sửa`;
+      case "zh-Hans":
+        return `一次纠正`;
+      case "zh-Hant":
+        return `一次糾正`;
+      case "en-XA":
+        return `[á çöŕŕéçţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮a correction‬`;
+    }
+    return `a correction`;
+  }
+  function feedTroubleRepetition() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نتيجة أداة مكررة`;
+      case "de":
+        return `ein wiederholtes Werkzeugergebnis`;
+      case "es":
+        return `un resultado de herramienta repetido`;
+      case "fr":
+        return `un résultat d'outil répété`;
+      case "ja":
+        return `繰り返されたツールの結果`;
+      case "ko":
+        return `반복된 도구 결과`;
+      case "pt-BR":
+        return `um resultado de ferramenta repetido`;
+      case "ru":
+        return `повторяющийся результат инструмента`;
+      case "vi":
+        return `một kết quả công cụ lặp lại`;
+      case "zh-Hans":
+        return `重复的工具结果`;
+      case "zh-Hant":
+        return `重複的工具結果`;
+      case "en-XA":
+        return `[á ŕéþéáţéð ţööļ ŕéšûļţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮a repeated tool result‬`;
+    }
+    return `a repeated tool result`;
   }
   function feedUndelivered(input2) {
     const why = input2.why;
@@ -222482,6 +222609,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedModelCreditsRanOut,
     feedMoved,
     feedMovedOnTier,
+    feedMovedOnTrouble,
     feedNoChecksEnded,
     feedNoChecksRecorded,
     feedNoted,
@@ -222524,6 +222652,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedStopped,
     feedTagCheckFinished,
     feedTagCheckFinishedMissed,
+    feedTroubleChecks,
+    feedTroubleCorrection,
+    feedTroubleRepetition,
     feedUndelivered,
     feedUnsafeDataReaderReported,
     feedUpdated,
@@ -228826,6 +228957,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedModelCreditsRanOut": [],
     "feedMoved": ["key"],
     "feedMovedOnTier": ["key", "tier"],
+    "feedMovedOnTrouble": ["key", "signals", "tier"],
     "feedNoChecksEnded": ["change", "check", "name"],
     "feedNoChecksRecorded": ["name", "task"],
     "feedNoted": ["text"],
@@ -228868,6 +229000,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedStopped": [],
     "feedTagCheckFinished": ["count", "project"],
     "feedTagCheckFinishedMissed": ["count", "missed", "project"],
+    "feedTroubleChecks": [],
+    "feedTroubleCorrection": [],
+    "feedTroubleRepetition": [],
     "feedUndelivered": ["why"],
     "feedUnsafeDataReaderReported": [],
     "feedUpdated": ["text"],
