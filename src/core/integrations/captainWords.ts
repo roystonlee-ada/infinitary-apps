@@ -7,7 +7,7 @@ import type {
 } from "@shared/decisions";
 import type { DecisionUseId } from "@shared/decisionUses";
 import { fenced } from "@shared/outsideData";
-import { INSIDE_JOB_DEADLINE_MS, INSIDE_JOB_USE, type InsideJobModels } from "./insideJob";
+import { INSIDE_JOB_USE, type InsideJobModels } from "./insideJob";
 
 /**
  * A crewmate's connector call checked against the captain's own words on its
@@ -149,6 +149,13 @@ export function readableWords(
   return { call, messages: kept, directions };
 }
 
+/**
+ * How long one words screening may take. The one question lists every message
+ * and direction, so it needs more than the 15 s of the job screening; past it
+ * the card goes up.
+ */
+export const CAPTAIN_WORDS_DEADLINE_MS = 30_000;
+
 /** What a screened call ran on: the message or direction its approval rests on. */
 export type WordsGround =
   | { kind: "message"; id: string; text: string }
@@ -165,7 +172,7 @@ export async function screenCaptainWords(
   models: InsideJobModels,
   taskId: string,
   input: WordsInput,
-  deadlineMs: number = INSIDE_JOB_DEADLINE_MS,
+  deadlineMs: number = CAPTAIN_WORDS_DEADLINE_MS,
 ): Promise<WordsGround | undefined> {
   if (!models.allowsUse(INSIDE_JOB_USE)) return;
   const mark = models.switchMark();
@@ -183,6 +190,7 @@ export async function screenCaptainWords(
     purpose: "inside-job",
     use: INSIDE_JOB_USE,
     taskId,
+    deadlineMs,
   };
   try {
     const answer = await Promise.race([

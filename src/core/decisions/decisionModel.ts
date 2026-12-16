@@ -133,6 +133,10 @@ export function adapterOptions(question: DecisionQuestion): string[] {
   return options;
 }
 
+function timeoutOf(caller: DecisionCaller): number | undefined {
+  return caller.deadlineMs ?? (caller.use === "merge" ? MERGE_DECISION_DEADLINE_MS : undefined);
+}
+
 export function failedAnswer(
   question: DecisionQuestion,
   reason: string,
@@ -426,7 +430,7 @@ export class AdaptedDecisionModel implements DecisionModel {
     const named = parseDecisionOffering(this.options.offering?.() ?? "auto");
     const turn = await this.turns.turn({
       attribution: caller.taskId ?? caller.purpose,
-      ...(caller.use === "merge" ? { timeoutMs: MERGE_DECISION_DEADLINE_MS } : {}),
+      ...(timeoutOf(caller) === undefined ? {} : { timeoutMs: timeoutOf(caller) }),
       instruction,
       text: renderAdapterState(state),
       signal,
@@ -466,7 +470,7 @@ export class AdaptedDecisionModel implements DecisionModel {
     const named = parseDecisionOffering(this.options.offering?.() ?? "auto");
     const turn = await this.turns.turn({
       attribution: caller.taskId ?? caller.purpose,
-      ...(caller.use === "merge" ? { timeoutMs: MERGE_DECISION_DEADLINE_MS } : {}),
+      ...(timeoutOf(caller) === undefined ? {} : { timeoutMs: timeoutOf(caller) }),
       instruction,
       text: renderAdapterState(state),
       signal,

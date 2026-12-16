@@ -161,6 +161,8 @@ export type DecisionCaller = {
    * question, as every existing use does.
    */
   together?: boolean;
+  /** How long this call may take, replacing the transport's own wall clock; absent, the default applies. */
+  deadlineMs?: number;
 };
 
 /**

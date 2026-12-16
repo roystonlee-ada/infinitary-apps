@@ -79,7 +79,10 @@ export class ProviderDecisionModel implements DecisionModel {
     if (signal.aborted) return fail(stopReason());
     if (Object.values(questions).some((question) => question.type !== "choice"))
       return fail("unsupported-question");
-    const bound = AbortSignal.any([signal, AbortSignal.timeout(DECIDE_TIMEOUT_MS)]);
+    const bound = AbortSignal.any([
+      signal,
+      AbortSignal.timeout(caller.deadlineMs ?? DECIDE_TIMEOUT_MS),
+    ]);
     // Covers account runtime creation too, even when it ignores cancellation.
     let stop!: () => void;
     const stopped = new Promise<DecisionRun>((resolve) => {
@@ -104,7 +107,7 @@ export class ProviderDecisionModel implements DecisionModel {
           questions: served,
         },
         bound,
-        DECIDE_TIMEOUT_MS,
+        caller.deadlineMs ?? DECIDE_TIMEOUT_MS,
         this.options.baseUrl,
       );
       if (!call) return fail("no-model");

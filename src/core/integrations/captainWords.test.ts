@@ -22,7 +22,12 @@ import { taskWordsOf } from "./taskWords";
 
 const MESSAGE = "turn on the ada speech LD flags for osl-sandbox";
 
-type Asked = { use: DecisionUseId; state: DecisionState; question: DecisionQuestion };
+type Asked = {
+  use: DecisionUseId;
+  deadlineMs: number | undefined;
+  state: DecisionState;
+  question: DecisionQuestion;
+};
 
 /** Answers the one words question with `answer`, a message or direction option, outside or unsure. */
 function models(
@@ -35,7 +40,12 @@ function models(
     switchMark: () => stand.mark,
     allowsUse: (id) => id === "inside-job" && on(),
     decide: async (caller, state, questions) => {
-      asked.push({ use: caller.use, state, question: questions.words as DecisionQuestion });
+      asked.push({
+        use: caller.use,
+        deadlineMs: caller.deadlineMs,
+        state,
+        question: questions.words as DecisionQuestion,
+      });
       return {
         words: { outcome: "answered", version: "cw4", ...answer } as DecisionAnswer,
       };
@@ -273,6 +283,13 @@ describe("a connector call the captain's own words on the task approve (INA-15)"
     const f = fixture(stand, SAID);
     expect((await f.call("update_flag")).refused).toBe("refused");
     expect(f.ran).toEqual([]);
+  });
+
+  it("gives the model 30 seconds, replacing the transport's 15 second clock", async () => {
+    const { stand, asked } = models({ value: "m:1" }, () => true);
+    const input = { call: callOf(), messages: SAID.messages, directions: [] };
+    await screenCaptainWords(stand, "task-1", input);
+    expect(asked.map((one) => one.deadlineMs)).toEqual([30_000]);
   });
 
   it("raises the card when the model answers after the deadline", async () => {
