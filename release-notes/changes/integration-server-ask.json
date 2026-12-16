@@ -6,11 +6,7 @@
       "area": "cards",
       "title": "A crewmate can ask for an MCP server, and the app opens its sign-in for you",
       "body": "When a crewmate's work needs an MCP server you have not connected, it can now ask for it instead of stopping. The app adds the server and opens its sign-in page in your browser by itself, with no card to click; only your sign-in is left. Your first mate does the same when you give it a server address. The crewmate carries on once the server connects, and hears it if the sign-in is cancelled, fails or times out. Slack, which needs an app of your own, and any ask made while another sign-in waits still show a card.",
-      "picture": {
-        "dark": "integration-server-ask-dark.webp",
-        "light": "integration-server-ask-light.webp",
-        "alt": "The card Add Harbour notes? shows the server's address, the task that asked and the crewmate's reason, above Not now and Connect and sign in"
-      },
+      "noPicture": "The server is added and its sign-in page opens in the browser with no card of the app's own to show.",
       "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
