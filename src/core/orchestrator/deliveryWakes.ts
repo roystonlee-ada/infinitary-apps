@@ -1465,24 +1465,29 @@ function secretsAskEndedWords(ended: SecretAskEnded): string {
   return `${lead}: kept in Secrets: ${kept}. Use a secret by its reference; each use still asks the captain unless a saved decision allows it. You never receive a value.`;
 }
 
+// i18n-exempt: a wake served only to the crewmate's model stays English.
 export const SERVER_ASK_ENDED_LEAD = "Your ask for the MCP server";
 
 /** How a crewmate's ask for an MCP server ended, in its own words: the server, its actions, or why nothing was added. */
 function serverAskEndedWords(ended: ServerAskEnded): string {
+  // i18n-exempt: this wake is served only to the crewmate's model, so it stays English.
   const lead = `[fm-op] ${SERVER_ASK_ENDED_LEAD} ${ended.server} at ${ended.runs} (ask ${ended.ask})`;
+  // i18n-exempt: as the lead.
   const again =
     "Do not ask again for the same server unless the captain says to; say in your answer or report that the work still needs it.";
-  if (ended.state === "connected") {
-    const actions = ended.actions?.length ? ended.actions.join(", ") : "none listed yet";
-    return `${lead}: the captain connected it, so your integrations list has it as ${ended.server}, with actions ${actions}. Run \`${INTEGRATIONS_COMMAND} show ${ended.server}\` for their input; each action still asks the captain on the app's card until allowed.`;
-  }
-  if (ended.state === "declined")
-    return `${lead}: the captain chose Not now, and nothing was added. ${again}`;
-  if (ended.state === "cancelled")
-    return `${lead}: the captain cancelled the sign-in, and nothing was added. ${again}`;
-  if (ended.state === "timed-out")
-    return `${lead}: the sign-in page never came back within 15 minutes, and nothing was added. ${again}`;
-  return `${lead}: the sign-in failed, and nothing was added: ${ended.why ?? "no reason given"} ${again}`;
+  // i18n-exempt: as the lead.
+  const why = ended.why ?? "no reason given";
+  // i18n-exempt: as the lead.
+  const actions = ended.actions?.length ? ended.actions.join(", ") : "none listed yet";
+  // i18n-exempt: as the lead.
+  const words: Record<ServerAskEnded["state"], string> = {
+    connected: `${lead}: the captain connected it, so your integrations list has it as ${ended.server}, with actions ${actions}. Run \`${INTEGRATIONS_COMMAND} show ${ended.server}\` for their input; each action still asks the captain on the app's card until allowed.`,
+    declined: `${lead}: the captain chose Not now, and nothing was added. ${again}`,
+    cancelled: `${lead}: the captain cancelled the sign-in, and nothing was added. ${again}`,
+    "timed-out": `${lead}: the sign-in page never came back within 15 minutes, and nothing was added. ${again}`,
+    failed: `${lead}: the sign-in failed, and nothing was added: ${why} ${again}`,
+  };
+  return words[ended.state];
 }
 
 export const SECRETS_BRING_ENDED_LEAD = "Your bring of secrets from another tool";

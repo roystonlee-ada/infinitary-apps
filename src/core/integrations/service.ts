@@ -1,6 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
-import { askableMcpAddress } from "@shared/integrationActions";
 import {
   INTEGRATION_KIND_NAMES,
   INTEGRATION_NOTICES,
@@ -15,7 +14,6 @@ import {
   type IntegrationView,
   integrationIdSchema,
   integrationKindSchema,
-  integrationMcpAddSchema,
   integrationNoticeRefusal,
   integrationRenameWords,
   integrationRule,
@@ -50,7 +48,6 @@ import {
   callOutcome,
   takenApproval,
 } from "./callAudit";
-import { INTEGRATIONS_COMMAND } from "./commandWords";
 import { IntegrationConnectionNames, type IntegrationRow as Row } from "./connectionNames";
 import { checkGrant, commandRevision, reconcileRows, replaceCommand } from "./connectionRows";
 import { saveDeliveredFile } from "./deliveredFile";
@@ -70,7 +67,7 @@ import {
   type ReaderRule,
 } from "./readerReach";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
-import { serverAddressKey } from "./serverAsks";
+import { askServer, serverAddReporter } from "./serverAskAnswer";
 import {
   type IntegrationListen,
   IntegrationRefusal,
@@ -1132,75 +1129,12 @@ Do not repeat this call; read ${name} to check what happened first.`
       call: (name, action, input, _signal, reason) =>
         this.call({ kind: "task", taskId }, name, action, input, reason),
       ahead: (rows) => this.ahead(taskId, rows),
-      add: async (name, runs, reason) => this.askServer(taskId, name, runs, reason),
-    };
-  }
-
-  /**
-   * A task's crewmate asks the captain to add an MCP server (docs/integrations.md,
-   * "Asking for a server"): only an https address, never a program, which
-   * runs code on this computer and stays the first mate's to add; an address
-   * already connected answers with its name, and anything else is kept for
-   * the host's card. The sign-in itself stays the captain's.
-   */
-  private askServer(
-    taskId: string,
-    name: string,
-    runs: string,
-    reason: string | undefined,
-  ): IntegrationAnswer {
-    // i18n-exempt: words served to the crew, which stay English
-    const refused = (text: string): IntegrationAnswer => ({ text, refused: "refused" });
-    if (this.options.readers?.is(taskId)) return refused(`Refused: ${READER_WORDS.serverAsk}`);
-    const servers = this.options.servers;
-    if (!servers)
-      // i18n-exempt: words served to the crew, which stay English
-      return refused(
-        "Refused: asking for an MCP server is not open in this app; report the server you need.",
-      );
-    const parsed = integrationMcpAddSchema.safeParse({ name, runs });
-    if (!parsed.success) return { text: zodRefusal(parsed.error), refused: "invalid" };
-    const server = parsed.data;
-    if (!askableMcpAddress(server.runs))
-      return refused(
-        // i18n-exempt: words served to the crew, which stay English
-        "Refused: only an MCP server at an https address, or plain http on this computer, can be asked for here. A program server runs code on this computer, so report its command to the first mate, who adds it through integration-add-mcp.",
-      );
-    if (!reason?.trim())
-      return {
-        // i18n-exempt: words served to the crew, which stay English
-        text: "Not asked: the captain's card shows why the task needs this server. Ask again with --reason.",
-        refused: "invalid",
-      };
-    const view = this.view();
-    if (!view.addable.some((entry) => entry.kind === "mcp"))
-      // i18n-exempt: words served to the crew, which stay English
-      return refused("Refused: MCP servers cannot be added in this version of the app.");
-    const key = serverAddressKey(server.runs);
-    const connected = view.integrations.find(
-      (row) => row.kind === "mcp" && row.runs !== undefined && serverAddressKey(row.runs) === key,
-    );
-    if (connected)
-      return {
-        // i18n-exempt: words served to the crew, which stay English
-        text: `${connected.name} is already connected at that address. Run \`${INTEGRATIONS_COMMAND} show ${connected.name}\` for its actions; nothing was asked.`,
-      };
-    const named = view.integrations.find((row) => row.name === server.name);
-    if (named)
-      return refused(
-        // i18n-exempt: words served to the crew, which stay English
-        `Refused: a connection named ${named.name} is already added at another address. Ask again under another name.`,
-      );
-    const answer = servers.ask(taskId, { ...server, reason: reason.trim() });
-    if (answer.signingIn)
-      return {
-        // i18n-exempt: words served to the crew, which stay English
-        text: `Asked: the captain already started signing in to ${server.name}. Do not emit another card; you hear once, as mcp-server-ask-ended, when it connects or the sign-in ends.`,
-      };
-    return {
-      // i18n-exempt: words served to the crew, which stay English
-      text: `Asked: ${answer.joined ? "your ask joined" : "the app raised"} its card ${answer.card ?? ""} for the captain to add ${server.name} at ${server.runs} and sign in. Do not emit another card; you hear once, as mcp-server-ask-ended, when it connects or the captain declines.`,
-      ...(answer.card ? { card: answer.card } : {}),
+      add: async (name, runs, reason) =>
+        askServer(
+          { readers: this.options.readers, servers: this.options.servers, view: () => this.view() },
+          taskId,
+          { name, runs, reason },
+        ),
     };
   }
 
@@ -1282,21 +1216,17 @@ Do not repeat this call; read ${name} to check what happened first.`
       throw new IntegrationRefusal(
         `${INTEGRATION_KIND_NAMES[kind]} is connected by signing in, not added from a form.`,
       );
-    // A crewmate waiting on this server hears that it connected, however it was
-    // added, and how Settings' form ended without it (`servers.added`).
-    const added = kind === "mcp" && typeof input.runs === "string" ? input.runs : undefined;
-    const runs = signIn ? added : undefined;
+    const asks = serverAddReporter(this.options.servers, {
+      kind,
+      runs: input.runs,
+      signsIn: signIn,
+    });
     // The name and the id are held before the place is asked, so an addition
     // or a sign-in that overlaps this one cannot take either (INF-948).
     try {
       this.assertNameFree(input.name);
     } catch (error) {
-      if (runs)
-        this.options.servers?.added({
-          runs,
-          state: "failed",
-          why: error instanceof Error ? error.message : String(error),
-        });
+      asks.ended(error);
       throw error;
     }
     const by = Symbol(kind);
@@ -1318,28 +1248,15 @@ Do not repeat this call; read ${name} to check what happened first.`
       );
     } catch (error) {
       const ended = waiting?.ended();
-      const why = error instanceof Error ? error.message : String(error);
-      if (runs)
-        this.options.servers?.added(
-          ended
-            ? { runs, state: waiting?.timedOut() ? "timed-out" : "cancelled" }
-            : { runs, state: "failed", why },
-        );
+      asks.ended(error, waiting);
       if (ended) throw new IntegrationRefusal(ended);
-      throw new IntegrationRefusal(why);
+      throw new IntegrationRefusal(error instanceof Error ? error.message : String(error));
     } finally {
       this.names.release(by);
       waiting?.done();
     }
     const view = this.changed();
-    const row = view.integrations.find((entry) => entry.id === id);
-    if (added && row)
-      this.options.servers?.added({
-        runs: added,
-        state: "connected",
-        name: row.name,
-        actions: row.actions.map((action) => action.name),
-      });
+    asks.connected(view.integrations.find((entry) => entry.id === id));
     return { id, view };
   }
 

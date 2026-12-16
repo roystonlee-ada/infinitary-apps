@@ -79599,6 +79599,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your organization's policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.`;
   }
+  function integrationsMcpConnectAndSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتصال وتسجيل الدخول`;
+      case "de":
+        return `Verbinden und anmelden`;
+      case "es":
+        return `Conectar e iniciar sesión`;
+      case "fr":
+        return `Connecter et se connecter`;
+      case "ja":
+        return `接続してサインイン`;
+      case "ko":
+        return `연결하고 로그인`;
+      case "pt-BR":
+        return `Conectar e fazer login`;
+      case "ru":
+        return `Подключить и войти`;
+      case "vi":
+        return `Kết nối và đăng nhập`;
+      case "zh-Hans":
+        return `连接并登录`;
+      case "zh-Hant":
+        return `連線並登入`;
+      case "en-XA":
+        return `[Çöññéçţ áñð šîĝñ îñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect and sign in‬`;
+    }
+    return `Connect and sign in`;
+  }
   function integrationsMcpEditCannotConnect() {
     switch (currentLanguage()) {
       case "ar":
@@ -80288,33 +80319,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsMcpOfferOpen() {
     switch (currentLanguage()) {
       case "ar":
-        return `افتح التكاملات: نموذج خادم MCP معبّأ، والاتصال يفتح صفحة تسجيل الدخول.`;
+        return `يفتح «اتصال وتسجيل الدخول» نموذج خادم MCP معبّأً ويتصل، فتُفتح صفحة تسجيل الدخول في متصفحك.`;
       case "de":
-        return `Öffne Integrationen: Das Formular für den MCP-Server ist ausgefüllt, und das Verbinden öffnet die Anmeldeseite.`;
+        return `„Verbinden und anmelden“ öffnet das ausgefüllte Formular für den MCP-Server und verbindet; dabei öffnet sich die Anmeldeseite in deinem Browser.`;
       case "es":
-        return `Abre Integraciones: el formulario del servidor MCP ya está completo, y al conectar se abre la página de inicio de sesión.`;
+        return `«Conectar e iniciar sesión» abre el formulario del servidor MCP ya completo y conecta, lo que abre la página de inicio de sesión en tu navegador.`;
       case "fr":
-        return `Ouvrez Intégrations : le formulaire du serveur MCP est rempli, et se connecter ouvre la page de connexion.`;
+        return `« Connecter et se connecter » ouvre le formulaire du serveur MCP rempli et se connecte, ce qui ouvre la page de connexion dans votre navigateur.`;
       case "ja":
-        return `連携を開いてください。MCP サーバーのフォームは入力済みで、接続するとサインインページが開きます。`;
+        return `「接続してサインイン」を押すと、入力済みの MCP サーバーのフォームが開いて接続し、ブラウザでサインインページが開きます。`;
       case "ko":
-        return `연동을 여세요. MCP 서버 양식이 채워져 있고, 연결하면 로그인 페이지가 열려요.`;
+        return `“연결하고 로그인”을 누르면 채워진 MCP 서버 양식이 열리고 연결되며, 브라우저에서 로그인 페이지가 열려요.`;
       case "pt-BR":
-        return `Abra Integrações: o formulário do servidor MCP já está preenchido, e conectar abre a página de login.`;
+        return `“Conectar e fazer login” abre o formulário do servidor MCP já preenchido e conecta, o que abre a página de login no seu navegador.`;
       case "ru":
-        return `Откройте Интеграции: форма сервера MCP уже заполнена, а при подключении откроется страница входа.`;
+        return `«Подключить и войти» открывает заполненную форму сервера MCP и подключает его, а страница входа открывается в вашем браузере.`;
       case "vi":
-        return `Mở Tích hợp: biểu mẫu máy chủ MCP đã được điền sẵn, và việc kết nối sẽ mở trang đăng nhập.`;
+        return `“Kết nối và đăng nhập” mở biểu mẫu máy chủ MCP đã điền sẵn và kết nối, việc này mở trang đăng nhập trong trình duyệt của bạn.`;
       case "zh-Hans":
-        return `打开“集成”：MCP 服务器表单已填好，连接后会打开登录页面。`;
+        return `“连接并登录”会打开已填好的 MCP 服务器表单并连接，随即在你的浏览器中打开登录页面。`;
       case "zh-Hant":
-        return `開啟「整合」：MCP 伺服器表單已填好，連線後會開啟登入頁面。`;
+        return `「連線並登入」會開啟已填好的 MCP 伺服器表單並連線，隨即在你的瀏覽器中開啟登入頁面。`;
       case "en-XA":
-        return `[Öþéñ Îñţéĝŕáţîöñš: ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ îš ƒîļļéð îñ, áñð çöññéçţîñĝ öþéñš ţĥé šîĝñ-îñ þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöññéçţ áñð šîĝñ îñ öþéñš ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ ƒîļļéð îñ áñð çöññéçţš, ŵĥîçĥ öþéñš ţĥé šîĝñ-îñ þáĝé îñ ýöûŕ ƀŕöŵšéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open Integrations: the MCP server form is filled in, and connecting opens the sign-in page.‬`;
+        return `‮Connect and sign in opens the MCP server form filled in and connects, which opens the sign-in page in your browser.‬`;
     }
-    return `Open Integrations: the MCP server form is filled in, and connecting opens the sign-in page.`;
+    return `Connect and sign in opens the MCP server form filled in and connects, which opens the sign-in page in your browser.`;
   }
   function integrationsMcpOwnApp() {
     switch (currentLanguage()) {
@@ -81140,6 +81171,133 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Any removal in ‬${project}`;
     }
     return `Any removal in ${project}`;
+  }
+  function integrationsServerAskAddress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العنوان`;
+      case "de":
+        return `Adresse`;
+      case "es":
+        return `Dirección`;
+      case "fr":
+        return `Adresse`;
+      case "ja":
+        return `アドレス`;
+      case "ko":
+        return `주소`;
+      case "pt-BR":
+        return `Endereço`;
+      case "ru":
+        return `Адрес`;
+      case "vi":
+        return `Địa chỉ`;
+      case "zh-Hans":
+        return `地址`;
+      case "zh-Hant":
+        return `位址`;
+      case "en-XA":
+        return `[Åððŕéšš ~~~]`;
+      case "ar-XB":
+        return `‮Address‬`;
+    }
+    return `Address`;
+  }
+  function integrationsServerAskAsked(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يطلب عضو الطاقم في «${task}» إضافة خادم MCP هذا.`;
+      case "de":
+        return `Das Crewmitglied an „${task}“ bittet darum, diesen MCP-Server hinzuzufügen.`;
+      case "es":
+        return `El tripulante de «${task}» pide añadir este servidor MCP.`;
+      case "fr":
+        return `Le membre d’équipage de « ${task} » demande à ajouter ce serveur MCP.`;
+      case "ja":
+        return `「${task}」のクルーが、この MCP サーバーの追加を求めています。`;
+      case "ko":
+        return `“${task}”의 크루원이 이 MCP 서버를 추가해 달라고 요청해요.`;
+      case "pt-BR":
+        return `O tripulante de “${task}” pede para adicionar este servidor MCP.`;
+      case "ru":
+        return `Член экипажа в «${task}» просит добавить этот сервер MCP.`;
+      case "vi":
+        return `Thủy thủ của “${task}” xin thêm máy chủ MCP này.`;
+      case "zh-Hans":
+        return `“${task}”的船员请求添加这个 MCP 服务器。`;
+      case "zh-Hant":
+        return `「${task}」的船員請求新增這個 MCP 伺服器。`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵɱáţé öñ “${task}” ášķš ţö áðð ţĥîš ṀÇÞ šéŕṽéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crewmate on “‬${task}‮” asks to add this MCP server.‬`;
+    }
+    return `The crewmate on “${task}” asks to add this MCP server.`;
+  }
+  function integrationsServerAskSignIn(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح «اتصال وتسجيل الدخول» صفحة تسجيل الدخول في متصفحك، وتسجّل الدخول هناك. تتابع المهمة عملها حين يتصل ${name}، وتظل أدواته تسألك في بطاقة حتى تختار «مسموح دائمًا».`;
+      case "de":
+        return `„Verbinden und anmelden“ öffnet die Anmeldeseite in deinem Browser, wo du dich anmeldest. Die Aufgabe macht weiter, sobald ${name} verbunden ist, und seine Werkzeuge fragen dich weiter auf einer Karte, bis du „Immer erlaubt“ wählst.`;
+      case "es":
+        return `«Conectar e iniciar sesión» abre la página de inicio de sesión en tu navegador, donde inicias sesión. La tarea sigue en cuanto ${name} se conecta, y sus herramientas te siguen preguntando en una tarjeta hasta que eliges «Siempre permitida».`;
+      case "fr":
+        return `« Connecter et se connecter » ouvre la page de connexion dans votre navigateur, où vous vous connectez. La tâche continue dès que ${name} est connecté, et ses outils vous demandent toujours sur une carte jusqu’à ce que vous choisissiez « Toujours autorisée ».`;
+      case "ja":
+        return `「接続してサインイン」を押すと、ブラウザでサインインページが開きます。サインインはそこで行います。${name} が接続されるとタスクは続きます。ツールは「常に許可」を選ぶまで引き続きカードで確認します。`;
+      case "ko":
+        return `“연결하고 로그인”을 누르면 브라우저에서 로그인 페이지가 열리고, 거기서 로그인해요. ${name}이(가) 연결되면 작업이 이어지고, 도구는 “항상 허용”을 고를 때까지 계속 카드로 물어봐요.`;
+      case "pt-BR":
+        return `“Conectar e fazer login” abre a página de login no seu navegador, onde você faz login. A tarefa continua assim que ${name} se conecta, e as ferramentas dele continuam perguntando a você em um cartão até você escolher “Sempre permitida”.`;
+      case "ru":
+        return `«Подключить и войти» открывает страницу входа в вашем браузере, где вы входите. Задача продолжится, как только ${name} подключится, а его инструменты по-прежнему спрашивают вас на карточке, пока вы не выберете «Разрешать всегда».`;
+      case "vi":
+        return `“Kết nối và đăng nhập” mở trang đăng nhập trong trình duyệt của bạn, nơi bạn đăng nhập. Tác vụ tiếp tục ngay khi ${name} kết nối, và các công cụ của nó vẫn hỏi bạn trên thẻ cho đến khi bạn chọn “Luôn cho phép”.`;
+      case "zh-Hans":
+        return `“连接并登录”会在你的浏览器中打开登录页面，你在那里登录。${name} 连接后任务就会继续；在你选择“始终允许”之前，它的工具仍会在卡片上询问你。`;
+      case "zh-Hant":
+        return `「連線並登入」會在你的瀏覽器中開啟登入頁面，你在那裡登入。${name} 連線後任務就會繼續；在你選擇「一律允許」之前，它的工具仍會在卡片上詢問你。`;
+      case "en-XA":
+        return `[Çöññéçţ áñð šîĝñ îñ öþéñš ţĥé šîĝñ-îñ þáĝé îñ ýöûŕ ƀŕöŵšéŕ, ŵĥéŕé ýöû šîĝñ îñ. Ţĥé ţášķ çáŕŕîéš öñ öñçé ${name} çöññéçţš, áñð îţš ţööļš šţîļļ ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect and sign in opens the sign-in page in your browser, where you sign in. The task carries on once ‬${name}‮ connects, and its tools still ask you on a card until you choose Always allow.‬`;
+    }
+    return `Connect and sign in opens the sign-in page in your browser, where you sign in. The task carries on once ${name} connects, and its tools still ask you on a card until you choose Always allow.`;
+  }
+  function integrationsServerAskTitle(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ${name}؟`;
+      case "de":
+        return `${name} hinzufügen?`;
+      case "es":
+        return `¿Añadir ${name}?`;
+      case "fr":
+        return `Ajouter ${name} ?`;
+      case "ja":
+        return `${name} を追加しますか?`;
+      case "ko":
+        return `${name}을(를) 추가할까요?`;
+      case "pt-BR":
+        return `Adicionar ${name}?`;
+      case "ru":
+        return `Добавить ${name}?`;
+      case "vi":
+        return `Thêm ${name}?`;
+      case "zh-Hans":
+        return `添加 ${name}？`;
+      case "zh-Hant":
+        return `新增 ${name}？`;
+      case "en-XA":
+        return `[Åðð ${name}? ~~]`;
+      case "ar-XB":
+        return `‮Add ‬${name}‮?‬`;
+    }
+    return `Add ${name}?`;
   }
   function integrationsSignInAgain() {
     switch (currentLanguage()) {
@@ -222735,6 +222893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpAdd,
     integrationsMcpBlocked,
     integrationsMcpBlockedDetail,
+    integrationsMcpConnectAndSignIn,
     integrationsMcpEditCannotConnect,
     integrationsMcpEditChanged,
     integrationsMcpEditCommand,
@@ -222784,6 +222943,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpWindowsOpensWithApp,
     integrationsPlaceChanges,
     integrationsPlaceRemovals,
+    integrationsServerAskAddress,
+    integrationsServerAskAsked,
+    integrationsServerAskSignIn,
+    integrationsServerAskTitle,
     integrationsSignInAgain,
     integrationsSignInCancel,
     integrationsSignInCancelled,
@@ -229079,6 +229242,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpAdd": ["name"],
     "integrationsMcpBlocked": [],
     "integrationsMcpBlockedDetail": [],
+    "integrationsMcpConnectAndSignIn": [],
     "integrationsMcpEditCannotConnect": [],
     "integrationsMcpEditChanged": [],
     "integrationsMcpEditCommand": [],
@@ -229128,6 +229292,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpWindowsOpensWithApp": ["file"],
     "integrationsPlaceChanges": ["project"],
     "integrationsPlaceRemovals": ["project"],
+    "integrationsServerAskAddress": [],
+    "integrationsServerAskAsked": ["task"],
+    "integrationsServerAskSignIn": ["name"],
+    "integrationsServerAskTitle": ["name"],
     "integrationsSignInAgain": [],
     "integrationsSignInCancel": [],
     "integrationsSignInCancelled": [],

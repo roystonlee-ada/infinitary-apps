@@ -672,7 +672,7 @@ An ask kept ahead carries its action's signature under `ahead` and none at the t
 
 ## Asking for a server
 
-A crewmate whose work needs an MCP server the list lacks asks the captain for it: `infinitary-integrations-axi add <name> <https-address> --reason` (`IntegrationsService.forTask`'s `add`).
+A crewmate whose work needs an MCP server the list lacks asks the captain for it: `infinitary-integrations-axi add <name> <https-address> --reason` (`IntegrationsService.forTask`'s `add`, answered by `askServer` in `serverAskAnswer.ts`).
 Only a web address is asked for, at https or, as a server's sign-in is held, plain http on this computer (`askableMcpAddress`, which the first mate's `integration-add` with kind `mcp` holds to as well): a program runs code on this computer, so the crewmate reports its command and the first mate adds it through `integration-add-mcp`.
 An address an MCP row already connects to answers at once with that row's name, a name another connection holds is refused, a missing reason is refused, and an unsafe data reader has no such verb, since what it read could name a server.
 Any crewmate may ask; nothing connects until the captain's click, and the sign-in itself stays theirs.
@@ -682,7 +682,7 @@ The app raises its own card (`ServerAsks`, `src/core/orchestrator/serverAskCards
 Two asks name one server when their addresses spell the same URL (`serverAddressKey`): a later ask from another task joins the card up with its own task and reason, and a task's second ask for the same server replaces its reason.
 Connect and sign in opens the MCP form filled in and connects, as the first mate's card does ("MCP servers that sign in"), or Slack's setup for Slack's address ("Slack"); its asks then wait on that sign-in.
 
-Each waiting task hears once how its ask ended, as the `mcp-server-ask-ended` wake (`CrewSteer.serverAskEnded`): `IntegrationsService.add` tells the asks what came of every MCP server the form adds (`servers.added`).
+Each waiting task hears once how its ask ended, as the `mcp-server-ask-ended` wake (`CrewSteer.serverAskEnded`): `IntegrationsService.add` tells the asks what came of every MCP server the form adds (`servers.added`, through `serverAddReporter`).
 A server connected at an asked address ends every ask for it, whoever connected it, and names the row's name and actions; the card comes down.
 Not now ends each ask on the card; Cancel, a declined or failed sign-in and the 15-minute limit end only the asks whose card's click started that sign-in, each wake saying which.
 A closing task's asks go with it, and the card is drawn again for the tasks still asking or comes down.

@@ -34,6 +34,7 @@ const DESCRIPTION =
 const CALL_USAGE = "call <name> <action> ['<json input>'] --reason 'why it is needed'";
 // i18n-exempt: words served to the crew, which stay English
 const AHEAD_USAGE = `ask-ahead '[{"name","action","input","reason"}, ...]'`;
+// i18n-exempt: words served to the crew, which stay English
 const ADD_USAGE = "add <name> <https-address> --reason 'why the task needs it'";
 
 const HOME_HELP = [
@@ -199,11 +200,13 @@ const COMMANDS: Record<string, AxiCommand<IntegrationsConnection>> = {
   add: {
     usage: ADD_USAGE,
     flags: { "--reason": "value" },
+    // i18n-exempt: words served to the crew, which stay English
     description:
       "Ask the captain to add an MCP server at an https address and sign in to it. The app raises its own card; nothing connects until the captain's click, and you hear once, as mcp-server-ask-ended, whether it connected. A program server is the first mate's to add.",
     run: async (args: AxiArguments, connection) => {
       const [name, runs, extra] = args.positional;
       if (!name || !runs || extra !== undefined)
+        // i18n-exempt: words served to the crew, which stay English
         invalid("add takes a name and one https address", [
           // i18n-exempt: words served to the crew, which stay English
           `Usage: ${INTEGRATIONS_COMMAND} ${ADD_USAGE}`,
