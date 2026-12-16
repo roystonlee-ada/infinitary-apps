@@ -1,4 +1,5 @@
 import { SECRET_IMPORT_WORDS } from "@shared/secretImport";
+import { SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -123,5 +124,36 @@ describe("Import from a .env file", () => {
       { view: "paired-macbook-air" },
     );
     expect(other.elsewhere).toMatchObject([{ kind: "imported", count: 1 }]);
+  });
+
+  it("keeps nothing and says why where storage cannot take a value", async () => {
+    const input = { file: FILE, place: "", items: [{ name: "A_KEY", value: "v1" }] };
+    const closed = new SecretsSettings({
+      raise: () => {},
+      withdraw: () => {},
+      changed: () => {},
+      homeName: () => "MacBook Pro",
+    });
+    expect(await closed.importEnv(input)).toEqual({
+      imported: false,
+      kept: 0,
+      changed: [],
+      words: SECRETS_WORDS.disabled,
+    });
+    const failing = new SecretsSettings({
+      open: async () => {
+        throw new Error("storage is locked");
+      },
+      raise: () => {},
+      withdraw: () => {},
+      changed: () => {},
+      homeName: () => "MacBook Pro",
+    });
+    expect(await failing.importEnv(input)).toEqual({
+      imported: false,
+      kept: 0,
+      changed: [],
+      words: SECRETS_WORDS.unavailable,
+    });
   });
 });

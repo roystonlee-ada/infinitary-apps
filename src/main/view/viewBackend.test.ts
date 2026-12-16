@@ -253,6 +253,42 @@ it("keeps Secrets' requests from a first mate there without the change, and send
   expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:secrets:shown", []);
 });
 
+// The captain's ask to import secrets from a .env file: a window of a first mate that does not list
+// `secrets-import` says to update it there and sends the ticked values nowhere.
+it("keeps an import's values from a first mate there without the change, and sends them to one with it", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["secrets-from-a-view"];
+  const invoke = vi.fn(async () => ({ imported: true, kept: 1, changed: [] }));
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  const input = {
+    file: "/Users/sam/work/shop/.env",
+    place: "shop",
+    items: [{ name: "OPENAI_API_KEY", value: "invented-import-value" }],
+  };
+  await expect(view.dispatch("inf:secrets:import", [input])).rejects.toThrow(
+    m.settingsSecretsImportUpdateThere({ mac: "MacBook Pro" }),
+  );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["secrets-from-a-view", "secrets-import"];
+  await expect(view.dispatch("inf:secrets:import", [input])).resolves.toEqual({
+    imported: true,
+    kept: 1,
+    changed: [],
+  });
+  expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:secrets:import", [input]);
+});
+
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
 // window's crewmate transcript and Observe read them as events, as they did numbered. INF-3851's piece 3 sends the
 // computers' readings live too, and the window's computer screens and panels read them as they did numbered.
