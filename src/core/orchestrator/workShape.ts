@@ -16,6 +16,7 @@ import { withoutFirstmateHint } from "../overflow";
 import { CLASSIFY_TIMEOUT_MS } from "../routing/decisionKindClassifier";
 import { KIND_SOURCE, type KindInput, resolveKind } from "../routing/kindClassifier";
 import { escalationFloor } from "../routing/policy";
+import { TROUBLE_SIGNAL_WORDS, type TroubleSignal } from "../routing/trouble";
 import type { TaskRecord } from "../storage/taskRecords";
 import { elsewhereWords, MERGE_FROM_BESIDE_BRANCH_FROM } from "../tasks/taskRelationships";
 import { resultSchemaRefusal } from "../tasks/taskResult";
@@ -89,6 +90,8 @@ export type EscalationPlan = {
   previous: TaskRecord;
   stamp: Escalation;
   facts: EscalationBriefFacts;
+  /** The signals the host opened it on (docs/routing.md, "Trouble signals"); absent for the captain's own. */
+  trouble?: readonly TroubleSignal[];
 };
 
 /** What a source's facts read: its record, its card's saved answers and where pictures live. */
@@ -114,6 +117,7 @@ export function resolveEscalation(
   resolveTaskRef: (ref: string, param: string) => TaskRecord,
   ref: string | undefined,
   premiumAsk = false,
+  trouble?: readonly TroubleSignal[],
 ): EscalationPlan | undefined {
   const named = ref?.trim();
   if (!named) return undefined;
@@ -144,9 +148,11 @@ export function resolveEscalation(
   const servedFloor = premiumAsk ? "premium" : floor.floor;
   return {
     previous,
+    ...(trouble?.length ? { trouble } : {}),
     stamp: { from: handle, attempt: floor.attempt, floor: servedFloor },
     facts: {
       attempt: floor.attempt,
+      ...(trouble?.length ? { trouble: trouble.map((signal) => TROUBLE_SIGNAL_WORDS[signal]) } : {}),
       previousKey: handle,
       tier: servedFloor,
       ...(previous.model ? { previousModel: previous.model } : {}),

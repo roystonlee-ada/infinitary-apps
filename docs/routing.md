@@ -220,7 +220,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
    The routing numbers - tier distribution, classifier-source share, downgrade rate, escalations per lineage - have ONE home, `scoreRouting` in `scripts/interaction-metrics.ts`, fed by `ObservedDispatch` rows so the replay gate and the offline corpus export (`manifest.routing`) cannot disagree; a distribution has no good direction, so those metric rows are `direction: "either"` - written to the baseline, never graded by the gate - while the downgrade rate and the escalation depth still are.
    Migration 35's `routing_decisions.served` is what makes a downgrade a join instead of a regex over the reasons prose, and Observe's crewmate header renders rule/tier/served/kind-stamp (`docs/dev-observe.md`) - the only surface in the app that shows them as recorded.
    The crewmate summary's reason line (below) says the same decision in the captain's words.
- - **Escalation** is that ladder's one automatic rung and the CAPTAIN opens it : `spawn_crewmate` carries `escalate_from` - no new tool, the count stays 24 - and the field is refused as text at the tool boundary on any turn that is not a captain turn (`CrewDelegate.isCaptainTurn`, the wake stamp `remember` reads), so a crewmate's own "I am blocked" never climbs; that report earns one decision card with a non-default premium way when it can serve, otherwise the stronger-model fallback when a rung remains, and only the captain's click is the say-so (O2).
+ - **Escalation** is that ladder's one automatic rung; the CAPTAIN opens it, and the host opens it too on trouble signals ("Trouble signals" below): `spawn_crewmate` carries `escalate_from` - no new tool, the count stays 24 - and the field is refused as text at the tool boundary on any turn that is not a captain turn (`CrewDelegate.isCaptainTurn`, the wake stamp `remember` reads), so a crewmate's own "I am blocked" never climbs; that report earns one decision card with a non-default premium way when it can serve, otherwise the stronger-model fallback when a rung remains, and only the captain's click is the say-so (O2).
    `resolveEscalation` in `workShape.ts` refuses before anything exists - an unknown task, one that never ran ("never on first dispatch"), a lineage past `maxEscalations` (2), or nothing above premium - then `applyEscalation` links the pair `discovered-from`, writes the two `escalated` timeline rows (the rejected attempt's is the move's ONE feed line; the supersede's own close is `feed: false`) and `supersedeAttempt` interrupts the attempt and closes it `dropped`/`superseded` with `escalated_to`, its worktree and branch retired like any close but ALWAYS saved first on its kept ref, which the brief names (O1).
    Discard, rework and cancel share a best-effort close of the abandoned attempt’s open pull request; success or a failure is recorded on its timeline, and a host failure never prevents local cleanup.
    A failed turn closes its task but never its pull request, which stays open for the captain to merge, close or carry on in a fresh attempt.
@@ -443,3 +443,25 @@ The supervisor refuses premium without the program's captain-origin `premium_ask
 R11 records low, medium or high program choices in the routing ledger, with the requested and served slots as usual.
 R11 is ledger-only: the published model-reason vocabulary stays unchanged, and no kind-based explanation is shown for it.
 Model selection, pins, allowance fallback and reasoning remain the router's, not the script's.
+
+## Trouble signals
+
+The host steps an attempt up one level by itself when the attempt shows two typed trouble signals.
+This reverses the recorded rule that only the captain opens an escalation; the maintainers rule on it in the pull request that adds it.
+A signal is a fact the host holds; the host never reads text to find one (`src/core/routing/trouble.ts`).
+
+- `correction`: a `steer_crewmate` the first mate marked `corrective: true`, which the served tool text tells it to set when it relays the captain's correction of the work or makes its own.
+- `repetition`: a `possible-repetition` wake from `TaskRepetitionStore`, counted where the wake is queued (`CrewToolHooks.follow`).
+- `checks`: the same failing check on two different pushed versions in a row, read from finished check readings (`ChangeChecks.reportFailing`); a reading with no failing check ends the run, and one still running with nothing red says nothing.
+
+Not counted: a provider turn failure, a crewmate's own blocked report and a stall nudge.
+An attempt is a task, so a fresh attempt starts at zero.
+The ledger (`TroubleLedger`) lives in memory, so a restart starts every open attempt over, which can only delay a step-up.
+
+At `TROUBLE_AT` (2) signals `TroubleEscalator` (`src/core/orchestrator/troubleEscalation.ts`) calls `TaskIntake.commission` with `escalate_from` and the signals, so the same path runs as for the captain's escalation: `resolveEscalation`, `applyEscalation`, the lineage's `maxEscalations` bound (the captain's own escalations count) and `neverDowngrades`.
+No captain turn is involved, and the first mate decides nothing.
+`troubleVerdict` skips an attempt that names a model (`override_model_id`), a review, a task with an open captain card, a task that never ran or has closed.
+The host's ceiling is `TROUBLE_CEILING` (`high`): a step to premium stays the captain's click.
+An attempt at the ceiling, or whose lineage spent its step-ups, wakes the first mate once with the `trouble-ceiling` wake naming the signals.
+
+The two `escalated` timeline rows keep their shape with the host as actor and `{ cause: "trouble", signals }` in their data; the feed line (`feedMovedOnTrouble`) names the level and the signals in every catalog language, and `renderEscalationBrief` lists the signals for the new crewmate.

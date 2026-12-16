@@ -17,6 +17,7 @@ import type { MessageFile } from "../overflow";
 import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
 import { programShape } from "../program/programRunner";
 import { tierFor } from "../routing/policy";
+import type { TroubleSignal } from "../routing/trouble";
 import type { RouteResult } from "../routing/router";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskLinkType } from "../storage/taskLinkStore";
@@ -266,6 +267,8 @@ export class TaskIntake {
      * reads it (docs/automation.md, "A rule's notes").
      */
     origin?: SavedOrigin;
+    /** Set only by the host's own step-up: the trouble signals that opened the escalation. */
+    trouble?: readonly TroubleSignal[];
   }): Promise<{
     taskId: string;
     /** `starting` for a start behind the answer (INF-3060), or `queued` for a wait. */
@@ -328,6 +331,7 @@ export class TaskIntake {
       (ref, param) => this.resolveTaskRef(ref, param),
       input.shape?.escalate_from,
       input.shape?.premium_ask,
+      input.trouble,
     );
     // A retry of the same work keeps the words it was asked with when the
     // spawn carries none (INF-1939 friction 5).
@@ -889,8 +893,13 @@ export class TaskIntake {
       to: { id: fresh.id, key: fresh.key || fresh.id },
       attempt: plan.stamp.attempt,
       tier: plan.stamp.floor,
+      ...(plan.trouble ? { trouble: plan.trouble } : {}),
     });
-    await this.supersedeAttempt(plan.previous.id, fresh.key || fresh.id);
+    await this.supersedeAttempt(
+      plan.previous.id,
+      fresh.key || fresh.id,
+      plan.trouble ? "host" : "captain",
+    );
   }
 
   /**
@@ -904,7 +913,11 @@ export class TaskIntake {
    * The close's own feed line is suppressed: the `escalated` line already
    * says this row was replaced and names its successor.
    */
-  private async supersedeAttempt(taskId: string, continuesAs: string): Promise<void> {
+  private async supersedeAttempt(
+    taskId: string,
+    continuesAs: string,
+    actor: "captain" | "host",
+  ): Promise<void> {
     const record = this.options.tasks.get(taskId);
     if (!record) return;
     this.options.killJobs?.(taskId);
@@ -920,7 +933,7 @@ export class TaskIntake {
     this.host.recordInterrupt(
       taskId,
       "interrupt",
-      { actor: "captain", via: "tool", decision: null },
+      { actor, via: "tool", decision: null },
       runtime ? "aborted-turn" : "no-turn",
     );
     if (record.status !== "done" && record.status !== "dropped") {
@@ -928,7 +941,7 @@ export class TaskIntake {
         this.options.tasks.close(taskId, {
           status: "dropped",
           reason: "superseded",
-          actor: "captain",
+          actor,
           feed: false,
           data: { escalated_to: continuesAs },
         }),

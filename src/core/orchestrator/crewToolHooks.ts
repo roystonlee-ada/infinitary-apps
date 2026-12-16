@@ -567,6 +567,7 @@ export class CrewToolHooks {
               "agent",
             );
             if (queued === undefined) throw new Error("The first mate inbox is not attached yet");
+            this.core.trouble.note(task.id, "repetition");
           });
           return;
         }

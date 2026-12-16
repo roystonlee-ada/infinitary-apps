@@ -300,6 +300,8 @@ export type CrewDelegate = {
   markBatchRepair?(taskId: string): Promise<string | undefined>;
   /** Whether the named lineage has a higher rung left; unknown tasks defer to the card rule. */
   escalationEligible?(taskId: string): boolean;
+  /** A steer the first mate marked `corrective`: one typed trouble signal on the task (docs/routing.md, "Trouble signals"). */
+  noteCorrective?(taskId: string): void;
   /** Whether a premium-slot model is available and has not exhausted measured quota. */
   premiumCanServe?(): boolean;
   /**
@@ -906,6 +908,12 @@ export function createCrewTools(delegate: CrewDelegate) {
       ),
       // Its meaning rides the context block's computers rule (INF-992).
       files_from: Type.Optional(Type.String()),
+      corrective: Type.Optional(
+        Type.Boolean({
+          description:
+            "True when the message relays the captain's correction of this task's work or is your own correction of it; omit otherwise.",
+        }),
+      ),
     }),
     run: async (params) => {
       const response: import("@shared/crewResponses").AskedResponsePolicy = {
@@ -924,6 +932,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       const from = params.files_from?.trim();
       if (from && delegate.steerAfterFiles) {
         await delegate.steerAfterFiles(from, taskId, params.message, response);
+        if (params.corrective === true) delegate.noteCorrective?.(taskId);
         return {
           text: `Task ${params.task_id} has your message, recorded; its crewmate reads it as soon as the files from ${from} are handed over, verified, once the task has started if it has not yet. You hear an [fm-op] only if the files do not arrive. Do not resend.`,
         };
@@ -936,6 +945,7 @@ export function createCrewTools(delegate: CrewDelegate) {
         handed ? `${params.message}\n\n${handed}` : params.message,
         response,
       );
+      if (params.corrective === true) delegate.noteCorrective?.(taskId);
       // A queued steer is reported as queued. The crewmate this task runs on
       // cannot take guidance mid-turn, so saying "steered" would tell the
       // user their correction had landed on work that never heard it.

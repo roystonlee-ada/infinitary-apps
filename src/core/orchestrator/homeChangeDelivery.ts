@@ -150,6 +150,8 @@ export function startHomeChangeDelivery({
     batches: () => batches,
     guidanceChangedWork: (taskId) =>
       later.supervisor().settling.approvals.guidanceChangedWork(taskId),
+    checksRead: (taskId, head, failing) =>
+      later.supervisor().trouble.noteChecks(taskId, head, failing),
     onNote: (text, taskId) => broadcastEvent({ type: "firstmate_note", text, taskId }),
     steer: (taskId, wake) => {
       if (wake.once === undefined) inbox.enqueue(taskId, wake);

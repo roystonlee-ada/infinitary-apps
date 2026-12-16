@@ -119,6 +119,7 @@
   "feedModelCreditsRanOut": "this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets",
   "feedMoved": "Moved to a stronger model: continues as {key}",
   "feedMovedOnTier": "Moved to a stronger model: {tier}; continues as {key}",
+  "feedMovedOnTrouble": "Moved to a stronger model: {tier}, after {signals}; continues as {key}",
   "feedNoChecksEnded": "Project {name} · requires pull request checks again: {check} ran on {change}.",
   "feedNoChecksRecorded": "Project {name} · runs no pull request checks, as the crewmate of {task} found. Its changes merge without waiting for checks.",
   "feedNoted": "Noted: {text}",
@@ -173,6 +174,9 @@
     "one": "{project}: checked one task for tags; {missed} got no answer and stay unchecked.",
     "other": "{project}: checked {count} tasks for tags; {missed} got no answer and stay unchecked."
   },
+  "feedTroubleChecks": "the same check failing on two pushes",
+  "feedTroubleCorrection": "a correction",
+  "feedTroubleRepetition": "a repeated tool result",
   "feedUndelivered": "Message undelivered: {why}",
   "feedUnsafeDataReaderReported": "The unsafe data reader reported; its words are on its record.",
   "feedUpdated": "Updated: {text}",

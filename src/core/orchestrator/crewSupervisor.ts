@@ -59,6 +59,7 @@ import { HostOps } from "./hostOps";
 import { IdleLadder } from "./idleLadder";
 import { InPlaceWork } from "./inPlaceWork";
 import { TaskIntake } from "./intake";
+import { TroubleEscalator } from "./troubleEscalation";
 import { IntegrationAsks } from "./integrationAsks";
 import { oldestBoundJob } from "./jobWakes";
 import { mergeHold, standingAuthorization } from "./mergeAuthorization";
@@ -164,6 +165,7 @@ export class CrewSupervisor {
   readonly inPlaceWork: InPlaceWork;
   /** How the crew takes in new work: commissions, plans, reviews and the task graph's links and drops. */
   readonly intake: TaskIntake;
+  readonly trouble: TroubleEscalator;
   /** A crewmate's session and its conversation: opening, resuming, interrupting, stopping and letting go. */
   readonly sessions: CrewSessions;
   /** A crewmate's turn from its first prompt to its end, and what waits on its lane. */
@@ -291,6 +293,9 @@ export class CrewSupervisor {
       },
       get intake() {
         return supervisor.intake;
+      },
+      get trouble() {
+        return supervisor.trouble;
       },
       get integrationAsks() {
         return supervisor.integrationAsks;
@@ -774,6 +779,15 @@ export class CrewSupervisor {
       haltProgram: (programId) => this.programs.halt(programId),
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       sweepGates: (at) => this.watch.sweepGates(at),
+    });
+    this.trouble = new TroubleEscalator({
+      tasks: options.tasks,
+      hasOpenCaptainCard: (taskId) => this.cards.openCardsFor(taskId).length > 0,
+      commission: (input) => this.intake.commission(input),
+      wake: (taskId, wake) => {
+        this.routeCrewEvent(taskId, wake, "agent");
+      },
+      warn: (text) => console.warn(text),
     });
     this.crewPrograms = new CrewPrograms(options, {
       now: this.now,

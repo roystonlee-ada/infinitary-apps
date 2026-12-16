@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "trouble-step-up",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A task that keeps running into trouble moves to a stronger model by itself",
+      "body": "When a task is corrected twice, repeats the same tool result, or fails the same check on two pushes in a row, Infinitary now moves it to the next stronger model without waiting for you, and the feed says which level and which signals. It never moves a task to a premium model on its own, never moves one more than twice, and leaves tasks that name a model, reviews and tasks with a card waiting for you alone.",
+      "noPicture": "A line in the feed names the stronger model and the signals; no view changes shape.",
+      "noDocsSite": "No docs site page describes how a task's model is chosen after it starts.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

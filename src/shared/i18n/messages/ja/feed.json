@@ -116,6 +116,7 @@
   "feedModelCreditsRanOut": "このモデルには追加使用量が必要ですが、使い切っています - 追加使用量に余裕が戻るか、プランがリセットされると再開します",
   "feedMoved": "より強力なモデルに移行：{key} として続行",
   "feedMovedOnTier": "より強力なモデルに移行：{tier}。{key} として続行",
+  "feedMovedOnTrouble": "より強力なモデルに移行：{tier}。{signals} の後。{key} として続行",
   "feedNoChecksEnded": "プロジェクト {name} · プルリクエストのチェックを再び必須にしました：{change}で{check}が実行されました。",
   "feedNoChecksRecorded": "プロジェクト {name} · {task}の乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。",
   "feedNoted": "メモ：{text}",
@@ -167,6 +168,9 @@
     "plural": "count",
     "other": "{project}: {count} 件のタスクのタグを確認しました。{missed} 件は回答がなく、未確認のままです。"
   },
+  "feedTroubleChecks": "同じチェックが 2 回のプッシュで失敗",
+  "feedTroubleCorrection": "修正指示",
+  "feedTroubleRepetition": "繰り返されたツールの結果",
   "feedUndelivered": "メッセージ未送達：{why}",
   "feedUnsafeDataReaderReported": "安全でないデータの読み手が報告しました。その内容は記録にあります。",
   "feedUpdated": "更新：{text}",

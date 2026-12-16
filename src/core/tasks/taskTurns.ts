@@ -11,6 +11,7 @@ import { redactObserveText } from "../observe/redact";
 import type { ConversationLane } from "../orchestrator/repairLane";
 import { capWithOverflow, MESSAGE_EXCERPT_LIMIT } from "../overflow";
 import { formatServedLocalTime } from "../prompts/timeZone";
+import { type TroubleSignal, troubleSignalWords } from "../routing/trouble";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { AppUpdateWait, TaskActivity, TaskRecord } from "../storage/taskRecords";
@@ -953,28 +954,47 @@ export class TaskTurns {
     to: { id: string; key: string };
     attempt: number;
     tier: IntelligenceBucket;
+    /** The host opened it on these signals (docs/routing.md, "Trouble signals"); absent for the captain's own. */
+    trouble?: readonly TroubleSignal[];
   }): void {
     const at = this.writer.now();
+    const trouble = input.trouble;
+    const actor = trouble ? "host" : "captain";
+    const cause = trouble ? { cause: "trouble", signals: [...trouble] } : {};
     const run = this.writer.write(() => {
       this.writer.mustGet(input.from.id);
       this.writer.mustGet(input.to.id);
       this.writer.addEvent({
         taskId: input.from.id,
         at,
-        actor: "captain",
+        actor,
         kind: "escalated",
-        text: `moved to a stronger model (${input.tier}) after the captain's review - continues as ${input.to.key}`,
-        data: { escalated_to: input.to.key, attempt: input.attempt, tier: input.tier },
+        text: trouble
+          ? `moved to a stronger model (${input.tier}) after trouble signals (${troubleSignalWords(trouble)}) - continues as ${input.to.key}`
+          : `moved to a stronger model (${input.tier}) after the captain's review - continues as ${input.to.key}`,
+        data: {
+          escalated_to: input.to.key,
+          attempt: input.attempt,
+          tier: input.tier,
+          ...cause,
+        },
         ref: input.to.id,
         feed: true,
       });
       this.writer.addEvent({
         taskId: input.to.id,
         at,
-        actor: "captain",
+        actor,
         kind: "escalated",
-        text: `attempt ${input.attempt} with a stronger model (${input.tier}), after ${input.from.key}`,
-        data: { escalated_from: input.from.key, attempt: input.attempt, tier: input.tier },
+        text: trouble
+          ? `attempt ${input.attempt} with a stronger model (${input.tier}), after trouble signals (${troubleSignalWords(trouble)}) on ${input.from.key}`
+          : `attempt ${input.attempt} with a stronger model (${input.tier}), after ${input.from.key}`,
+        data: {
+          escalated_from: input.from.key,
+          attempt: input.attempt,
+          tier: input.tier,
+          ...cause,
+        },
         ref: input.from.id,
         feed: false,
       });

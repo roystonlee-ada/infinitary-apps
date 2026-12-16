@@ -74,6 +74,12 @@ export type ChangeDeliveryOptions = {
    * Read late, since the kept approval is built after the owners that use it.
    */
   guidanceChangedWork?: (taskId: string) => void;
+  /**
+   * A finished reading of the task's change at `head`, with the checks that
+   * failed in it: the host's trouble count reads it (docs/routing.md,
+   * "Trouble signals"). Absent in tests.
+   */
+  checksRead?: (taskId: string, head: string, failing: readonly string[]) => void;
   /** The forge for a task's repository (`createForgeResolver` in `src/core/forge/`). */
   forgeFor: (repo: ForgeRepo | undefined, fallbackDir?: string) => Forge;
   now?: () => number;

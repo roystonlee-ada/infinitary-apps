@@ -131,6 +131,7 @@
   "feedModelCreditsRanOut": "يحتاج هذا النموذج إلى استخدام إضافي، وقد نفد - يستمر العمل عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة",
   "feedMoved": "نُقلت إلى نموذج أقوى: تستمر باسم {key}",
   "feedMovedOnTier": "نُقلت إلى نموذج أقوى: {tier}؛ تستمر باسم {key}",
+  "feedMovedOnTrouble": "نُقلت إلى نموذج أقوى: {tier}، بعد {signals}؛ تستمر باسم {key}",
   "feedNoChecksEnded": "المشروع {name} · يطلب فحوصات طلبات السحب من جديد: عمل {check} على {change}.",
   "feedNoChecksRecorded": "المشروع {name} · لا يشغّل فحوصات طلبات السحب، كما وجد فرد طاقم {task}. تُدمج تغييراته دون انتظار الفحوصات.",
   "feedNoted": "ملاحظة: {text}",
@@ -197,6 +198,9 @@
     "many": "{project}: فُحصت {count} مهمة بحثًا عن وسوم؛ و{missed} لم تتلقَّ إجابة وبقيت دون فحص.",
     "other": "{project}: فُحصت {count} مهمة بحثًا عن وسوم؛ و{missed} لم تتلقَّ إجابة وبقيت دون فحص."
   },
+  "feedTroubleChecks": "فشل الفحص نفسه في دفعتين",
+  "feedTroubleCorrection": "تصحيح",
+  "feedTroubleRepetition": "نتيجة أداة مكررة",
   "feedUndelivered": "لم تُسلَّم الرسالة: {why}",
   "feedUnsafeDataReaderReported": "أرسل قارئ البيانات غير الآمنة تقريره؛ كلامه في سجله.",
   "feedUpdated": "تحديث: {text}",

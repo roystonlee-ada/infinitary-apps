@@ -316,6 +316,11 @@ export type EscalationBriefFacts = {
   /** The tier this attempt runs at - one rung above the rejected one. */
   tier: string;
   previousModel?: string;
+  /**
+   * The host's own signals that moved this work up, when no captain rejected
+   * the attempt (docs/routing.md, "Trouble signals").
+   */
+  trouble?: string[];
   /** Its last report, when it made one. */
   previousOutcome?: string;
   /** The hidden ref the rejected attempt's work was saved on when it closed. */
@@ -348,7 +353,9 @@ export function renderEscalationBrief(
     : escalation.previousKey;
   const lines: string[] = [
     "",
-    `This is attempt ${escalation.attempt} at the ${escalation.tier} tier: an earlier attempt at this work was rejected by the captain${intent.userWords ? ", and the words above are what they said about it" : ""}.`,
+    escalation.trouble?.length
+      ? `This is attempt ${escalation.attempt} at the ${escalation.tier} tier: the app moved this work up because the earlier attempt showed trouble: ${escalation.trouble.join("; ")}.`
+      : `This is attempt ${escalation.attempt} at the ${escalation.tier} tier: an earlier attempt at this work was rejected by the captain${intent.userWords ? ", and the words above are what they said about it" : ""}.`,
     escalation.previousOutcome
       ? `The previous attempt (${previous}) reported:\n${escalation.previousOutcome}`
       : `The previous attempt (${previous}) finished without a report.`,

@@ -122,6 +122,7 @@
   "feedModelCreditsRanOut": "este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca",
   "feedMoved": "Pasó a un modelo más potente: continúa como {key}",
   "feedMovedOnTier": "Pasó a un modelo más potente: {tier}; continúa como {key}",
+  "feedMovedOnTrouble": "Pasó a un modelo más potente: {tier}, tras {signals}; continúa como {key}",
   "feedNoChecksEnded": "Proyecto {name} · vuelve a exigir comprobaciones: {check} se ejecutó en {change}.",
   "feedNoChecksRecorded": "Proyecto {name} · no ejecuta comprobaciones en las solicitudes de incorporación de cambios, según encontró el tripulante de {task}. Sus cambios se fusionan sin esperar comprobaciones.",
   "feedNoted": "Anotado: {text}",
@@ -179,6 +180,9 @@
     "many": "{project}: se revisaron {count} de tareas en busca de etiquetas; {missed} no recibieron respuesta y siguen sin revisar.",
     "other": "{project}: se revisaron {count} tareas en busca de etiquetas; {missed} no recibieron respuesta y siguen sin revisar."
   },
+  "feedTroubleChecks": "la misma comprobación falló en dos envíos",
+  "feedTroubleCorrection": "una corrección",
+  "feedTroubleRepetition": "un resultado de herramienta repetido",
   "feedUndelivered": "Mensaje no entregado: {why}",
   "feedUnsafeDataReaderReported": "El lector de datos no seguros informó; sus palabras están en su registro.",
   "feedUpdated": "Actualización: {text}",

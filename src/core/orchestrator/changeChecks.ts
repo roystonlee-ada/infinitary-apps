@@ -1030,12 +1030,31 @@ export class ChangeChecks {
       : undefined;
   }
 
+  /**
+   * The reading's failing checks for the host's trouble count. A reading
+   * still running with nothing red, or an incomplete one, says nothing: a
+   * green or a half-seen reading must not end a run of failures.
+   */
+  private reportFailing(
+    taskId: string,
+    head: string,
+    checks: { items: readonly ForgeCheck[]; complete?: boolean },
+  ): void {
+    if (!this.options.checksRead || checks.complete === false) return;
+    const failing = checks.items
+      .filter((item) => isRedCheckState(item.state) && !item.allowFailure)
+      .map((item) => item.name);
+    if (failing.length === 0 && checks.items.some((item) => item.state === "pending")) return;
+    this.options.checksRead(taskId, head, failing);
+  }
+
   private observeChecks(
     taskId: string,
     head: string,
     checks: { items: readonly ForgeCheck[]; complete?: boolean; problem?: string },
     forwarded: boolean,
   ): string {
+    this.reportFailing(taskId, head, checks);
     const previous = this.options.tasks.get(taskId)?.delivery?.ciObservation;
     const signature = createHash("sha256").update(JSON.stringify({ head, checks })).digest("hex");
     let observation =

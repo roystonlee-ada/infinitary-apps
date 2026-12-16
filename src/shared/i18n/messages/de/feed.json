@@ -119,6 +119,7 @@
   "feedModelCreditsRanOut": "dieses Modell braucht zusätzliche Nutzung, und die ist aufgebraucht - es geht weiter, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird",
   "feedMoved": "Zu einem stärkeren Modell gewechselt: geht weiter als {key}",
   "feedMovedOnTier": "Zu einem stärkeren Modell gewechselt: {tier}; geht weiter als {key}",
+  "feedMovedOnTrouble": "Zu einem stärkeren Modell gewechselt: {tier}, nach {signals}; geht weiter als {key}",
   "feedNoChecksEnded": "Projekt {name} · verlangt wieder Überprüfungen für Pull Requests: {check} lief auf {change}.",
   "feedNoChecksRecorded": "Projekt {name} · führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von {task} feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.",
   "feedNoted": "Notiert: {text}",
@@ -173,6 +174,9 @@
     "one": "{project}: eine Aufgabe auf Tags geprüft; {missed} bekamen keine Antwort und bleiben ungeprüft.",
     "other": "{project}: {count} Aufgaben auf Tags geprüft; {missed} bekamen keine Antwort und bleiben ungeprüft."
   },
+  "feedTroubleChecks": "derselbe Check schlug bei zwei Pushes fehl",
+  "feedTroubleCorrection": "eine Korrektur",
+  "feedTroubleRepetition": "ein wiederholtes Werkzeugergebnis",
   "feedUndelivered": "Nachricht nicht zugestellt: {why}",
   "feedUnsafeDataReaderReported": "Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.",
   "feedUpdated": "Aktualisiert: {text}",

@@ -31,6 +31,15 @@ export type TurnFacts =
       to?: string;
     }
   | {
+      /** An attempt showed `threshold` trouble signals at the tier ceiling, so the host did not step it up. */
+      kind: "trouble-ceiling";
+      task: WakeTask;
+      key: string;
+      signals: string;
+      count: number;
+      threshold: number;
+    }
+  | {
       kind: "possible-repetition";
       task: WakeTask;
       notice: RepetitionNotice;
@@ -354,6 +363,9 @@ export const TURN_WORDS: KindWords<TurnFacts> = {
     `[fm-op] guidance for task ${facts.task.id} "${facts.task.title}" could not be delivered${afterAttempts(facts.attempts)} and was set aside: ${facts.excerpt}.${facts.stranded !== undefined ? ` It carried the captain's words under their kept merge approval, so that merge waits until the task's crewmate reads them: your next steer_crewmate message to this task puts back on its lane, ahead of your message, those its computer can take by the time it goes, so send it once the task can take messages again, and never send those words yourself.${facts.unfit === "bare" ? " Some of them, alone, are longer than one order to a computer that runs work can carry, so your message leaves them set aside while the task runs on such a computer: move_task it to this computer, whose orders have no such limit, before that message, or tell the captain their kept merge waits on words such a computer cannot take." : facts.unfit === "context" ? " Some of them were too long for one order to the computer the task runs on with what it carried beside them, such as pending answers listed beside them or the summary rule, or with the way that computer's link frames the order: your message puts back only those the order that would carry them then can take, as a steer into a turn running there carries the words alone, a prompt fits once less rides beside them, and that computer's link frames the order shorter once it speaks a shorter spelling or this app starts again and counts its orders from one, and leaves the rest set aside until a later message finds an order that fits; move_task it to this computer, whose orders have no such limit, if they must go sooner." : ""}` : ""} You can interrupt the task or spawn a follow-up.`,
   "possible-repetition": (facts) =>
     `${POSSIBLE_REPETITION_OPENING}${facts.task.id} "${facts.task.title}": ${facts.notice.toolName} returned the same result ${facts.notice.count} times for the same arguments, and ${REPETITION_OUTCOME_WORDS[facts.notice.outcome]}. First/latest call references: ${JSON.stringify({ first: facts.notice.first, latest: facts.notice.latest })}. Elapsed: ${Math.max(0, facts.notice.latest.at - facts.notice.first.at)} ms. Latest available usage reading (not a total): ${JSON.stringify(facts.usage)}. Missing fields and cost are unknown, not zero. Inspect the task. Repeated tests, rereads and polling may be useful. Judge against the original task before steering or interrupting within its scope. This observation is not a loop verdict or an automatic stop.`,
+  "trouble-ceiling": (facts) =>
+    // i18n-exempt: a wake served to the first mate, not shown to a person
+    `[fm-op] task ${facts.task.id} "${facts.task.title}" showed ${facts.count} trouble signals (${facts.signals}), and the app steps a task up on ${facts.threshold}, but no stronger model is open to it without the captain: the lineage used its step-ups or its next level is premium, which only the captain's click opens. Inspect the task and decide whether to steer it, or ask the captain whether a premium model may take it.`,
   quiet: (facts) =>
     // i18n-exempt: a wake served to the first mate, never shown to a person
     `[fm-op] ${facts.crewmate} on task ${facts.task.id} "${facts.task.title}" has produced no events for ${facts.minutes} minutes; it may be stuck.${openCallsText(facts.calls)}${facts.request !== undefined ? ` It has no tool call open: it waits on the model's reply to a request sent at ${isoOf(facts.request)}.` : ""}${facts.steers ? ` ${facts.steers.count === 1 ? "1 steer" : `${facts.steers.count} steers`} handed over since ${isoOf(facts.steers.since)} not read yet: the turn reads a steer only once its open call returns.` : ""}${facts.queued ? ` ${facts.queued.count === 1 ? "1 message" : `${facts.queued.count} messages`} sent since ${isoOf(facts.queued.since)} ${facts.queued.count === 1 ? "is" : "are"} queued for its next turn.` : ""}${facts.stopped ? ` ${facts.stopped === 1 ? "Its turn before this one" : `Its ${facts.stopped} turns before this one`} also went quiet and ${facts.stopped === 1 ? "was" : "were"} interrupted. Besides another interrupt, you can cancel it and start the work again, or tell the captain.` : ""}${facts.steerWaits ? " A steer waits for its next turn, so only an interrupt reaches this one." : " You can steer or interrupt it."}`,

@@ -218,6 +218,7 @@ export function buildFirstmateTools(
   const delegate: CrewDelegate = {
     checkInto: intoChecker({ repos: host.options.repos, tasks: host.options.tasks }),
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
+    noteCorrective: (taskId) => supervisor.trouble.note(taskId, "correction"),
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
     commission: async ({ direction, ...input }) => {

@@ -65,6 +65,16 @@ describe("task feed updates", () => {
       { tier: "high", escalated_to: "FM3K-43" },
       "Moved to a stronger model: Hard; continues as FM3K-43",
     ],
+    [
+      "escalated",
+      {
+        tier: "high",
+        escalated_to: "FM3K-43",
+        cause: "trouble",
+        signals: ["correction", "repetition"],
+      },
+      "Moved to a stronger model: Hard, after a correction and a repeated tool result; continues as FM3K-43",
+    ],
     ["escalated", null, "Updated: The update itself."],
     ["note", { ledger: "verdict" }, "First mate: The update itself."],
     [

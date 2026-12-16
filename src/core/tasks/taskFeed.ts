@@ -1,9 +1,18 @@
 import { type FeedLine, reportSummary, taskFeedKind } from "@shared/feed";
 import { formatNumber } from "@shared/i18n/format";
-import { englishOf, type Said, said, saidLine, saidPart, saidSchema } from "@shared/i18n/said";
+import {
+  englishOf,
+  type Said,
+  said,
+  saidLine,
+  saidList,
+  saidPart,
+  saidSchema,
+} from "@shared/i18n/said";
 import { slotSchema } from "@shared/modelSlots";
 import { crewProblem, retriedProblemLine, typedFailureOf } from "@shared/plainProblem";
 import { droppedSaid } from "../orchestrator/settleWords";
+import type { TroubleSignal } from "../routing/trouble";
 import type { ActivityStore } from "../storage/activityStore";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -194,9 +203,16 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       // on. The fresh attempt's own `escalated` row is feed = 0.
       const tier = text(data.tier);
       const continues = text(data.escalated_to);
+      const signals = troubleSignalsOf(data.signals);
       fact = !continues
         ? said("feedUpdated", { text: event.text })
-        : tier
+        : tier && data.cause === "trouble" && signals
+          ? said("feedMovedOnTrouble", {
+              tier: tierWord(tier),
+              signals: saidList(signals),
+              key: continues,
+            })
+          : tier
           ? said("feedMovedOnTier", { tier: tierWord(tier), key: continues })
           : said("feedMoved", { key: continues });
       break;
@@ -349,6 +365,26 @@ const TIER_MESSAGE = {
   medium: "uiSlotMedium",
   low: "uiSlotLow",
 } as const;
+
+const SIGNAL_MESSAGE = {
+  correction: "feedTroubleCorrection",
+  repetition: "feedTroubleRepetition",
+  checks: "feedTroubleChecks",
+} as const satisfies Record<TroubleSignal, string>;
+
+/** The signals a trouble step-up saved, in the catalog's words; undefined when none is a known signal. */
+function troubleSignalsOf(
+  value: unknown,
+): [(typeof SIGNAL_MESSAGE)[TroubleSignal], ...(typeof SIGNAL_MESSAGE)[TroubleSignal][]] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const names = value.flatMap((signal) =>
+    typeof signal === "string" && Object.hasOwn(SIGNAL_MESSAGE, signal)
+      ? [SIGNAL_MESSAGE[signal as TroubleSignal]]
+      : [],
+  );
+  const [first, ...rest] = names;
+  return first ? [first, ...rest] : undefined;
+}
 
 function tierWord(tier: string) {
   const slot = slotSchema.safeParse(tier);

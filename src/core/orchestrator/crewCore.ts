@@ -23,6 +23,7 @@ import type { HostOps } from "./hostOps";
 import type { IdleLadder } from "./idleLadder";
 import type { InPlaceWork } from "./inPlaceWork";
 import type { TaskIntake } from "./intake";
+import type { TroubleEscalator } from "./troubleEscalation";
 import type { IntegrationAsks } from "./integrationAsks";
 import type { ReportIntake } from "./reportIntake";
 import type { WakeOpenReview } from "./reportWakes";
@@ -79,6 +80,7 @@ export type CrewCore = {
   readonly crewPrograms: CrewPrograms;
   readonly inPlaceWork: InPlaceWork;
   readonly intake: TaskIntake;
+  readonly trouble: TroubleEscalator;
   readonly integrationAsks: IntegrationAsks;
   readonly ladder: IdleLadder;
   readonly moves: TaskMoves;
