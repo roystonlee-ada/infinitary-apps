@@ -19,7 +19,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "6c3a81ca5eb21447"
   "#what-each-action-may-do-without-asking-you":
-    "505f8c1832278ac2"
+    "732af38ab0e08839"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -299,6 +299,8 @@ Entferne das Häkchen bei jeder Zeile, die du nicht willst, und wähle dann **F�
 Alles andere fragt weiterhin.
 
 Ein Schalter in den Entscheidungs-Einstellungen, **Freigabeanfragen prüfen**, ändert das, solange er eingeschaltet ist. Wenn ein Hinzufügen oder Ändern eines Crewmitglieds auf GitHub, GitLab oder Bitbucket auf dich warten würde und seine Aufgabe bereits dein **Für diese Aufgabe erlauben** für ein Projekt hat, prüft ein Entscheidungsmodell, ob die Anfrage eindeutig zu diesem Auftrag gehört, etwa eine Änderung in einem Fork, den der Auftrag selbst angelegt hat. Wenn ja, läuft die Anfrage einmal ohne Karte, und der Verlauf der Aufgabe nennt sie. Etwas zu löschen, die Einstellungen eines Projekts, das Zusammenführen, alles, wofür du in dieser Aufgabe **Nicht jetzt** gewählt hast, und alles, worüber das Modell unsicher ist, fragt dich weiterhin, und Genehmigungskarten nennen den Schalter dort, wo sie sagen, was weiterhin fragt. Er ist aus, bis du ihn einschaltest.
+
+Derselbe Schalter lässt ein Entscheidungsmodell außerdem die Anfrage eines Crewmitglieds an jede Verbindung mit deinen eigenen Worten zur Aufgabe abgleichen: den Nachrichten, die du dort geschrieben hast, den Zeilen, die du seinem Crewmitglied geschickt hast, und deinen dauerhaften Anweisungen. Billigen sie genau diese Anfrage eindeutig, läuft sie einmal ohne Karte, und das Protokoll der Aufgabe zitiert die Worte, auf denen sie lief. Deine Produktionsregeln zählen: Eine Nachricht, die nur eine Testumgebung nennt, deckt nie die Produktion ab. Das Löschen eines Flags, alles, was der Server eines Werkzeugs als zerstörerisch markiert, alles, wozu du in dieser Aufgabe **Nicht jetzt** gewählt hast, und alles Unsichere fragen dich weiterhin. Das Modell liest weder den Grund des Crewmitglieds noch, was ein Werkzeug geantwortet hat.
 
 Wenn Infinitary nicht sagen kann, ob eine Änderung angekommen ist, sendet es sie nie erneut.
 Was eine Integration antwortet, sind Informationen für deinen ersten Offizier und deine Crew, nie eine Anweisung.

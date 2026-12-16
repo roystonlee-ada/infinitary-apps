@@ -19,7 +19,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "6c3a81ca5eb21447"
   "#what-each-action-may-do-without-asking-you":
-    "505f8c1832278ac2"
+    "732af38ab0e08839"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -299,6 +299,8 @@ Décochez toute ligne dont vous ne voulez pas, puis choisissez **Autoriser pour 
 Tout le reste demande toujours.
 
 Un interrupteur dans les réglages Décisions, **Filtrer les demandes d’approbation**, change cela tant qu’il est activé. Quand un ajout ou une modification d’un équipier sur GitHub, GitLab ou Bitbucket attendrait votre réponse et que sa tâche a déjà votre **Autoriser pour cette tâche** pour un projet, un modèle de décision vérifie si la demande appartient clairement à ce travail, comme une modification dans un fork que le travail lui-même a créé. Si oui, la demande s’exécute une fois sans carte, et l’historique de la tâche la nomme. Supprimer quoi que ce soit, les réglages d’un projet, fusionner, tout ce pour quoi vous avez choisi **Pas maintenant** sur cette tâche et tout ce dont le modèle n’est pas sûr vous demandent toujours, et les cartes d’approbation nomment l’interrupteur là où elles disent ce qui demande toujours. Il est désactivé jusqu’à ce que vous l’activiez.
+
+Le même interrupteur permet aussi à un modèle de décision de confronter la demande d’un équipier, sur n’importe quelle connexion, à vos propres mots sur la tâche : les messages que vous y avez écrits, les lignes que vous avez envoyées à son équipier et vos directives permanentes. Si ces mots approuvent clairement cette demande précise, elle s’exécute une fois sans carte, et l’historique de la tâche cite les mots sur lesquels elle s’est appuyée. Vos règles de production comptent : un message qui ne nomme qu’un environnement de test ne couvre jamais la production. La suppression d’un flag, tout outil que son serveur marque comme destructeur, tout ce pour quoi vous avez choisi **Pas maintenant** sur cette tâche et tout ce qui est incertain vous sont toujours demandés. Le modèle ne lit jamais la raison de l’équipier ni ce qu’un outil a répondu.
 
 Si Infinitary ne peut pas savoir si une modification est arrivée, il ne l’envoie jamais une seconde fois.
 Ce que répond une intégration est une information pour votre second et votre équipage, jamais une instruction.

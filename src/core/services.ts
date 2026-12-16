@@ -48,6 +48,7 @@ import { HomeImages } from "./image/homeImages";
 import type { IntegrationKeys } from "./integrations";
 import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
+import { taskWordsOf } from "./integrations/taskWords";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
@@ -733,6 +734,25 @@ export async function createServices(
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,
+    words: (taskId) => {
+      const record = tasks.get(taskId);
+      if (!record) return undefined;
+      const events = tasks.timeline(taskId);
+      return taskWordsOf({
+        asks: events
+          .filter((event) => event.kind === "ask")
+          .map((event) => ({
+            text: event.text,
+            askId:
+              typeof event.data?.askId === "string" ? event.data.askId : (event.ref ?? undefined),
+            tie: event.data?.tie === true,
+            refused: event.data?.refused === true,
+          })),
+        takenBack: (askId) => tasks.capture.getAsk(askId)?.takenBackAt !== undefined,
+        lines: crewRecords.crewTranscripts.of(record, events, false).lines,
+        directions: knowledge.directions.applying(record.repoId ?? ""),
+      });
+    },
     deleteOutside: () => savedOutsideData.deleteNow(),
     policy: { home: policy, on: devicePolicy },
     now: ticker.now,

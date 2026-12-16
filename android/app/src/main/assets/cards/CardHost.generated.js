@@ -128443,64 +128443,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionUseInsideJobChoice() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يعمل دون ردك إلا طلب جزء من ذلك العمل بوضوح، ومرة واحدة، ويذكره سجل المهمة. وتبقى عمليات الحذف وإعدادات المشروع وكل ما هو غير مؤكد تسألك. يمكنك إيقاف هذا في أي وقت.`;
+        return `لا يعمل دون ردك إلا طلب جزء من ذلك العمل بوضوح أو توافق عليه كلماتك أنت بوضوح، ومرة واحدة، ويذكره سجل المهمة ويقتبس تلك الكلمات. وتبقى عمليات الحذف وإعدادات المشروع وأي أداة يعلّمها خادمها بأنها مدمّرة وكل ما هو غير مؤكد تسألك. يمكنك إيقاف هذا في أي وقت.`;
       case "de":
-        return `Nur eine Anfrage, die eindeutig zu diesem Auftrag gehört, läuft ohne deine Antwort, einmal, und das Protokoll der Aufgabe nennt sie. Löschungen, die Einstellungen eines Projekts und alles Unsichere fragen dich weiterhin. Du kannst das jederzeit ausschalten.`;
+        return `Nur eine Anfrage, die eindeutig zu diesem Auftrag gehört oder die deine eigenen Worte eindeutig billigen, läuft ohne deine Antwort, einmal, und das Protokoll der Aufgabe nennt sie und zitiert diese Worte. Löschungen, die Einstellungen eines Projekts, ein Werkzeug, das sein Server als zerstörerisch markiert, und alles Unsichere fragen dich weiterhin. Du kannst das jederzeit ausschalten.`;
       case "es":
-        return `Solo una solicitud que claramente pertenece a ese trabajo se ejecuta sin tu respuesta, una vez, y el registro de la tarea la nombra. Las eliminaciones, los ajustes de un proyecto y todo lo dudoso te siguen preguntando. Puedes desactivarlo en cualquier momento.`;
+        return `Solo una solicitud que claramente pertenece a ese trabajo, o que tus propias palabras aprueban claramente, se ejecuta sin tu respuesta, una vez, y el registro de la tarea la nombra y cita esas palabras. Las eliminaciones, los ajustes de un proyecto, una herramienta que su servidor marca como destructiva y todo lo dudoso te siguen preguntando. Puedes desactivarlo en cualquier momento.`;
       case "fr":
-        return `Seule une demande qui fait clairement partie de ce travail s’exécute sans votre réponse, une fois, et l’historique de la tâche la mentionne. Les suppressions, les réglages d’un projet et tout ce qui est incertain vous sont toujours demandés. Vous pouvez désactiver ceci à tout moment.`;
+        return `Seule une demande qui fait clairement partie de ce travail, ou que vos propres mots approuvent clairement, s’exécute sans votre réponse, une fois, et l’historique de la tâche la mentionne et cite ces mots. Les suppressions, les réglages d’un projet, un outil que son serveur marque comme destructeur et tout ce qui est incertain vous sont toujours demandés. Vous pouvez désactiver ceci à tout moment.`;
       case "ja":
-        return `その作業にはっきり含まれるリクエストだけが、あなたの返事なしに一度だけ実行され、タスクの記録に残ります。削除、プロジェクトの設定、確信の持てないものは引き続きあなたに確認します。いつでもオフにできます。`;
+        return `その作業にはっきり含まれるリクエスト、またはあなた自身の言葉がはっきり承認しているリクエストだけが、あなたの返事なしに一度だけ実行され、タスクの記録にその言葉を引用して残ります。削除、プロジェクトの設定、サーバーが破壊的と示したツール、確信の持てないものは引き続きあなたに確認します。いつでもオフにできます。`;
       case "ko":
-        return `그 일에 분명히 속하는 요청만 내 답 없이 한 번 실행되고, 작업 기록에 남아요. 삭제, 프로젝트 설정, 확실하지 않은 요청은 계속 물어봐요. 언제든 끌 수 있어요.`;
+        return `그 일에 분명히 속하거나 내 말이 분명히 승인한 요청만 내 답 없이 한 번 실행되고, 작업 기록에 그 말을 인용해 남아요. 삭제, 프로젝트 설정, 서버가 파괴적이라고 표시한 도구, 확실하지 않은 요청은 계속 물어봐요. 언제든 끌 수 있어요.`;
       case "pt-BR":
-        return `Só uma solicitação que claramente pertence a esse trabalho roda sem sua resposta, uma vez, e o registro da tarefa a cita. Remoções, configurações de um projeto e tudo o que for incerto continuam perguntando a você. Você pode desligar isso a qualquer momento.`;
+        return `Só uma solicitação que claramente pertence a esse trabalho, ou que suas próprias palavras aprovam claramente, roda sem sua resposta, uma vez, e o registro da tarefa a cita e transcreve essas palavras. Remoções, configurações de um projeto, uma ferramenta que o servidor marca como destrutiva e tudo o que for incerto continuam perguntando a você. Você pode desligar isso a qualquer momento.`;
       case "ru":
-        return `Без вашего ответа выполняется только запрос, который явно относится к этому заданию, — один раз, и журнал задачи это отмечает. Удаление, настройки проекта и всё сомнительное по-прежнему ждут вашего ответа. Это можно выключить в любой момент.`;
+        return `Без вашего ответа выполняется только запрос, который явно относится к этому заданию или который явно одобряют ваши собственные слова, — один раз, и журнал задачи называет его и цитирует эти слова. Удаление, настройки проекта, инструмент, который его сервер помечает как разрушительный, и всё сомнительное по-прежнему ждут вашего ответа. Это можно выключить в любой момент.`;
       case "vi":
-        return `Chỉ những yêu cầu rõ ràng thuộc công việc đó mới chạy một lần mà không cần bạn trả lời, và hồ sơ tác vụ sẽ ghi tên yêu cầu đó. Các thao tác gỡ bỏ, cài đặt của dự án và mọi điều chưa chắc chắn vẫn hỏi bạn. Bạn có thể tắt bất cứ lúc nào.`;
+        return `Chỉ những yêu cầu rõ ràng thuộc công việc đó, hoặc được lời của chính bạn chấp thuận rõ ràng, mới chạy một lần mà không cần bạn trả lời, và hồ sơ tác vụ sẽ ghi tên yêu cầu và trích những lời đó. Các thao tác gỡ bỏ, cài đặt của dự án, công cụ mà máy chủ của nó đánh dấu là phá hủy và mọi điều chưa chắc chắn vẫn hỏi bạn. Bạn có thể tắt bất cứ lúc nào.`;
       case "zh-Hans":
-        return `只有明确属于那项工作的请求才会不经你答复运行一次，并记在任务记录里。删除、项目设置以及任何不确定的请求仍会问你。你可以随时关闭。`;
+        return `只有明确属于那项工作、或你自己的话明确批准的请求才会不经你答复运行一次，并在任务记录里写明并引用那些话。删除、项目设置、服务器标为破坏性的工具以及任何不确定的请求仍会问你。你可以随时关闭。`;
       case "zh-Hant":
-        return `只有明確屬於那項工作的請求才會不經你答覆執行一次，並記在任務記錄裡。刪除、專案設定以及任何不確定的請求仍會詢問你。你可以隨時關閉。`;
+        return `只有明確屬於那項工作、或你自己的話明確批准的請求才會不經你答覆執行一次，並在任務記錄裡寫明並引用那些話。刪除、專案設定、伺服器標為破壞性的工具以及任何不確定的請求仍會詢問你。你可以隨時關閉。`;
       case "en-XA":
-        return `[Öñļý á ŕéǫûéšţ ţĥáţ þļáîñļý ƀéļöñĝš ţö ţĥáţ ĵöƀ ŕûñš ŵîţĥöûţ ýöûŕ áñšŵéŕ, öñçé, áñð ţĥé ţášķ'š ŕéçöŕð ñáɱéš îţ. Ŕéɱöṽáļš, á þŕöĵéçţ'š šéţţîñĝš áñð áñýţĥîñĝ ûñšûŕé šţîļļ ášķ ýöû. Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý á ŕéǫûéšţ ţĥáţ þļáîñļý ƀéļöñĝš ţö ţĥáţ ĵöƀ, öŕ ţĥáţ ýöûŕ öŵñ ŵöŕðš þļáîñļý áþþŕöṽé, ŕûñš ŵîţĥöûţ ýöûŕ áñšŵéŕ, öñçé, áñð ţĥé ţášķ'š ŕéçöŕð ñáɱéš îţ áñð ǫûöţéš ţĥöšé ŵöŕðš. Ŕéɱöṽáļš, á þŕöĵéçţ'š šéţţîñĝš, á ţööļ îţš šéŕṽéŕ ɱáŕķš ðéšţŕûçţîṽé áñð áñýţĥîñĝ ûñšûŕé šţîļļ ášķ ýöû. Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only a request that plainly belongs to that job runs without your answer, once, and the task's record names it. Removals, a project's settings and anything unsure still ask you. Turn this off at any time.‬`;
+        return `‮Only a request that plainly belongs to that job, or that your own words plainly approve, runs without your answer, once, and the task's record names it and quotes those words. Removals, a project's settings, a tool its server marks destructive and anything unsure still ask you. Turn this off at any time.‬`;
     }
-    return `Only a request that plainly belongs to that job runs without your answer, once, and the task's record names it. Removals, a project's settings and anything unsure still ask you. Turn this off at any time.`;
+    return `Only a request that plainly belongs to that job, or that your own words plainly approve, runs without your answer, once, and the task's record names it and quotes those words. Removals, a project's settings, a tool its server marks destructive and anything unsure still ask you. Turn this off at any time.`;
   }
   function settingsDecisionUseInsideJobCost() {
     switch (currentLanguage()) {
       case "ar":
-        return `لكل طلب كان سينتظر ردك، سؤال قصير واحد على الأكثر عن كل مهمة سمحت بها لتلك المهمة، وكلها خلال 15 ثانية. وإن لم يستطع نموذج القرارات المختار أن يجيب، فقد يجيب أحد نماذجك بدلًا منه. وحين تجيب نماذجك أنت، يستغرق كل سؤال بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك.`;
+        return `لكل طلب كان سينتظر ردك، سؤال قصير واحد على الأكثر عن كل مهمة سمحت بها لتلك المهمة، وسؤالان على الأكثر عن كلماتك أنت، وكلها خلال 15 ثانية. وإن لم يستطع نموذج القرارات المختار أن يجيب، فقد يجيب أحد نماذجك بدلًا منه. وحين تجيب نماذجك أنت، يستغرق كل سؤال بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك.`;
       case "de":
-        return `Für jede Anfrage, die sonst auf deine Antwort warten würde, höchstens eine kurze Frage pro Auftrag, den du dieser Aufgabe erlaubt hast, alle zusammen innerhalb von 15 Sekunden. Kann das gewählte Entscheidungsmodell nicht antworten, antwortet stattdessen vielleicht eines deiner eigenen Modelle. Wenn deine eigenen Modelle antworten, dauert jede Frage ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.`;
+        return `Für jede Anfrage, die sonst auf deine Antwort warten würde, höchstens eine kurze Frage pro Auftrag, den du dieser Aufgabe erlaubt hast, und bis zu zwei zu deinen eigenen Worten, alle zusammen innerhalb von 15 Sekunden. Kann das gewählte Entscheidungsmodell nicht antworten, antwortet stattdessen vielleicht eines deiner eigenen Modelle. Wenn deine eigenen Modelle antworten, dauert jede Frage ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.`;
       case "es":
-        return `Por cada solicitud que de otro modo esperaría tu respuesta, como mucho una pregunta breve por cada trabajo que permitiste a esa tarea, todas en 15 segundos. Si el modelo de decisiones elegido no puede responder, puede responder en su lugar uno de tus propios modelos. Si responden tus propios modelos, cada pregunta tarda unos segundos y gasta un poco de la asignación de tu plan.`;
+        return `Por cada solicitud que de otro modo esperaría tu respuesta, como mucho una pregunta breve por cada trabajo que permitiste a esa tarea y hasta dos sobre tus propias palabras, todas en 15 segundos. Si el modelo de decisiones elegido no puede responder, puede responder en su lugar uno de tus propios modelos. Si responden tus propios modelos, cada pregunta tarda unos segundos y gasta un poco de la asignación de tu plan.`;
       case "fr":
-        return `Pour chaque demande qui attendrait sinon votre réponse, au plus une courte question par travail que vous avez autorisé à cette tâche, le tout en 15 secondes. Si le modèle de décision choisi ne peut pas répondre, l’un de vos propres modèles peut répondre à sa place. Si vos propres modèles répondent, chaque question prend quelques secondes et un peu de l’allocation de votre forfait.`;
+        return `Pour chaque demande qui attendrait sinon votre réponse, au plus une courte question par travail que vous avez autorisé à cette tâche et jusqu’à deux sur vos propres mots, le tout en 15 secondes. Si le modèle de décision choisi ne peut pas répondre, l’un de vos propres modèles peut répondre à sa place. Si vos propres modèles répondent, chaque question prend quelques secondes et un peu de l’allocation de votre forfait.`;
       case "ja":
-        return `返事を待つことになるリクエストごとに、そのタスクに許可した作業1つにつき短い質問を最大1つ、合わせて15秒以内に行います。選んだ判断モデルが答えられない場合は、代わりにあなた自身のモデルが答えることがあります。あなた自身のモデルが答える場合、質問ごとに数秒とプランの利用枠を少し使います。`;
+        return `返事を待つことになるリクエストごとに、そのタスクに許可した作業1つにつき短い質問を最大1つ、あなた自身の言葉について最大2つ、合わせて15秒以内に行います。選んだ判断モデルが答えられない場合は、代わりにあなた自身のモデルが答えることがあります。あなた自身のモデルが答える場合、質問ごとに数秒とプランの利用枠を少し使います。`;
       case "ko":
-        return `내 답을 기다리게 될 요청마다, 그 작업에 허락한 일 하나당 짧은 질문을 최대 하나씩, 모두 15초 안에 해요. 고른 결정 모델이 답하지 못하면 내 모델 중 하나가 대신 답할 수 있어요. 내 모델이 답하면 질문마다 몇 초와 사용 한도를 조금 써요.`;
+        return `내 답을 기다리게 될 요청마다, 그 작업에 허락한 일 하나당 짧은 질문을 최대 하나, 내 말에 대해 최대 둘, 모두 15초 안에 해요. 고른 결정 모델이 답하지 못하면 내 모델 중 하나가 대신 답할 수 있어요. 내 모델이 답하면 질문마다 몇 초와 사용 한도를 조금 써요.`;
       case "pt-BR":
-        return `Para cada solicitação que de outro modo esperaria sua resposta, no máximo uma pergunta curta para cada trabalho que você permitiu a essa tarefa, tudo em até 15 segundos. Se o modelo de decisões escolhido não conseguir responder, um dos seus próprios modelos pode responder no lugar. Com seus próprios modelos respondendo, cada pergunta leva alguns segundos e um pouco da franquia do seu plano.`;
+        return `Para cada solicitação que de outro modo esperaria sua resposta, no máximo uma pergunta curta para cada trabalho que você permitiu a essa tarefa e até duas sobre suas próprias palavras, tudo em até 15 segundos. Se o modelo de decisões escolhido não conseguir responder, um dos seus próprios modelos pode responder no lugar. Com seus próprios modelos respondendo, cada pergunta leva alguns segundos e um pouco da franquia do seu plano.`;
       case "ru":
-        return `На каждый запрос, который иначе ждал бы вашего ответа, — не больше одного короткого вопроса на каждое задание, разрешённое этой задаче, и всё в пределах 15 секунд. Если выбранная модель решений не может ответить, вместо неё может ответить одна из ваших моделей. Когда отвечают ваши модели, каждый вопрос занимает несколько секунд и немного лимита вашего тарифа.`;
+        return `На каждый запрос, который иначе ждал бы вашего ответа, — не больше одного короткого вопроса на каждое задание, разрешённое этой задаче, и до двух вопросов о ваших собственных словах, и всё в пределах 15 секунд. Если выбранная модель решений не может ответить, вместо неё может ответить одна из ваших моделей. Когда отвечают ваши модели, каждый вопрос занимает несколько секунд и немного лимита вашего тарифа.`;
       case "vi":
-        return `Với mỗi yêu cầu vốn phải chờ bạn trả lời, hệ thống hỏi tối đa một câu ngắn cho mỗi công việc bạn đã cho phép tác vụ đó thực hiện, tất cả trong vòng 15 giây. Nếu mô hình quyết định đã chọn không thể trả lời, một trong các mô hình của bạn có thể trả lời thay. Khi dùng mô hình của bạn, mỗi câu hỏi tốn vài giây và một ít hạn mức gói của bạn.`;
+        return `Với mỗi yêu cầu vốn phải chờ bạn trả lời, hệ thống hỏi tối đa một câu ngắn cho mỗi công việc bạn đã cho phép tác vụ đó thực hiện và tối đa hai câu về lời của chính bạn, tất cả trong vòng 15 giây. Nếu mô hình quyết định đã chọn không thể trả lời, một trong các mô hình của bạn có thể trả lời thay. Khi dùng mô hình của bạn, mỗi câu hỏi tốn vài giây và một ít hạn mức gói của bạn.`;
       case "zh-Hans":
-        return `每个原本要等你答复的请求，会就你允许该任务的每项工作最多问一个简短问题，总共不超过 15 秒。若所选的决策模型无法回答，可能改由你自己的某个模型回答。由你自己的模型回答时，每个问题需要几秒钟和少量套餐额度。`;
+        return `每个原本要等你答复的请求，会就你允许该任务的每项工作最多问一个简短问题，就你自己的话最多再问两个，总共不超过 15 秒。若所选的决策模型无法回答，可能改由你自己的某个模型回答。由你自己的模型回答时，每个问题需要几秒钟和少量套餐额度。`;
       case "zh-Hant":
-        return `每個原本要等你答覆的請求，會就你允許該任務的每項工作最多問一個簡短問題，總共不超過 15 秒。若所選的決策模型無法回答，可能改由你自己的某個模型回答。由你自己的模型回答時，每個問題需要幾秒鐘和少量方案額度。`;
+        return `每個原本要等你答覆的請求，會就你允許該任務的每項工作最多問一個簡短問題，就你自己的話最多再問兩個，總共不超過 15 秒。若所選的決策模型無法回答，可能改由你自己的某個模型回答。由你自己的模型回答時，每個問題需要幾秒鐘和少量方案額度。`;
       case "en-XA":
-        return `[Ƒöŕ éáçĥ ŕéǫûéšţ ţĥáţ ŵöûļð öţĥéŕŵîšé ŵáîţ ƒöŕ ýöûŕ áñšŵéŕ, ûþ ţö öñé šĥöŕţ ǫûéšţîöñ ƒöŕ éáçĥ ĵöƀ ýöû áļļöŵéð ţĥáţ ţášķ, áļļ ŵîţĥîñ 15 šéçöñðš. Îƒ ţĥé çĥöšéñ ðéçîšîöñ ɱöðéļ çáññöţ áñšŵéŕ, öñé öƒ ýöûŕ öŵñ ɱöðéļš ɱáý áñšŵéŕ îñšţéáð. Ŵîţĥ ýöûŕ öŵñ ɱöðéļš áñšŵéŕîñĝ, éáçĥ ǫûéšţîöñ ţáķéš á ƒéŵ šéçöñðš áñð á ļîţţļé öƒ ýöûŕ þļáñ'š áļļöŵáñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒöŕ éáçĥ ŕéǫûéšţ ţĥáţ ŵöûļð öţĥéŕŵîšé ŵáîţ ƒöŕ ýöûŕ áñšŵéŕ, ûþ ţö öñé šĥöŕţ ǫûéšţîöñ ƒöŕ éáçĥ ĵöƀ ýöû áļļöŵéð ţĥáţ ţášķ, áñð ûþ ţö ţŵö áƀöûţ ýöûŕ öŵñ ŵöŕðš, áļļ ŵîţĥîñ 15 šéçöñðš. Îƒ ţĥé çĥöšéñ ðéçîšîöñ ɱöðéļ çáññöţ áñšŵéŕ, öñé öƒ ýöûŕ öŵñ ɱöðéļš ɱáý áñšŵéŕ îñšţéáð. Ŵîţĥ ýöûŕ öŵñ ɱöðéļš áñšŵéŕîñĝ, éáçĥ ǫûéšţîöñ ţáķéš á ƒéŵ šéçöñðš áñð á ļîţţļé öƒ ýöûŕ þļáñ'š áļļöŵáñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.‬`;
+        return `‮For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, and up to two about your own words, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.‬`;
     }
-    return `For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.`;
+    return `For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, and up to two about your own words, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.`;
   }
   function settingsDecisionUseInsideJobName() {
     switch (currentLanguage()) {
@@ -128536,64 +128536,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionUseInsideJobReads() {
     switch (currentLanguage()) {
       case "ar":
-        return `حين ينتظر طلب من فرد الطاقم ردك، يتحقق مما إذا كان الطلب جزءًا من عمل سمحت به لتلك المهمة من قبل، ويتركه يعمل مرة واحدة إن كان جزءًا منه بوضوح. ويقرأ لذلك ذلك العمل ومشروع الطلب الجديد ومساره.`;
+        return `حين ينتظر طلب من فرد الطاقم ردك، يتحقق مما إذا كان الطلب جزءًا من عمل سمحت به لتلك المهمة من قبل، أو ما إذا كانت كلماتك أنت في المهمة أو توجيهاتك الدائمة قد وافقت عليه بالفعل، ويتركه يعمل مرة واحدة إن كان الأمر كذلك بوضوح. ويقرأ لذلك ذلك العمل وتلك الكلمات والطلب الجديد.`;
       case "de":
-        return `Wenn eine Anfrage eines Crewmitglieds auf deine Antwort warten würde, prüft es, ob sie zu einem Auftrag gehört, den du dieser Aufgabe schon erlaubt hast, und lässt sie einmal laufen, wenn das eindeutig so ist. Gelesen werden dieser Auftrag sowie Projekt und Pfad der neuen Anfrage.`;
+        return `Wenn eine Anfrage eines Crewmitglieds auf deine Antwort warten würde, prüft es, ob sie zu einem Auftrag gehört, den du dieser Aufgabe schon erlaubt hast, oder ob deine eigenen Worte zur Aufgabe oder deine dauerhaften Anweisungen sie schon billigen, und lässt sie einmal laufen, wenn das eindeutig so ist. Gelesen werden dieser Auftrag, diese Worte und die neue Anfrage.`;
       case "es":
-        return `Cuando una solicitud de un tripulante quedaría esperando tu respuesta, comprueba si pertenece a un trabajo que ya permitiste a esa tarea y la deja ejecutarse una vez si claramente pertenece. Lee ese trabajo y el proyecto y la ruta de la nueva solicitud.`;
+        return `Cuando una solicitud de un tripulante quedaría esperando tu respuesta, comprueba si pertenece a un trabajo que ya permitiste a esa tarea, o si tus propias palabras en la tarea o tus directrices permanentes ya la aprueban, y la deja ejecutarse una vez si claramente es así. Lee ese trabajo, esas palabras y la nueva solicitud.`;
       case "fr":
-        return `Quand une demande d’un équipier attendrait votre réponse, elle vérifie si la demande fait partie d’un travail que vous avez déjà autorisé pour cette tâche, et la laisse s’exécuter une fois si c’est clairement le cas. Elle lit ce travail ainsi que le projet et le chemin de la nouvelle demande.`;
+        return `Quand une demande d’un équipier attendrait votre réponse, elle vérifie si la demande fait partie d’un travail que vous avez déjà autorisé pour cette tâche, ou si vos propres mots sur la tâche ou vos directives permanentes l’approuvent déjà, et la laisse s’exécuter une fois si c’est clairement le cas. Elle lit ce travail, ces mots et la nouvelle demande.`;
       case "ja":
-        return `乗組員のリクエストがあなたの返事を待つことになるとき、そのリクエストがこのタスクにすでに許可した作業に含まれるかを確かめ、はっきり含まれるなら一度だけ実行します。その作業と、新しいリクエストのプロジェクトとパスを読み取ります。`;
+        return `乗組員のリクエストがあなたの返事を待つことになるとき、そのリクエストがこのタスクにすでに許可した作業に含まれるか、またはタスクでのあなた自身の言葉や常設の指示がすでに承認しているかを確かめ、はっきりそうなら一度だけ実行します。その作業、それらの言葉、新しいリクエストを読み取ります。`;
       case "ko":
-        return `선원의 요청이 내 답을 기다리게 될 때, 그 요청이 이 작업에 이미 허용한 일에 속하는지 확인하고, 분명히 속하면 한 번 실행해요. 그 일과 새 요청의 프로젝트와 경로를 읽어요.`;
+        return `선원의 요청이 내 답을 기다리게 될 때, 그 요청이 이 작업에 이미 허용한 일에 속하는지, 또는 작업에서 내가 쓴 말이나 상시 지침이 이미 승인했는지 확인하고, 분명하면 한 번 실행해요. 그 일, 그 말, 새 요청을 읽어요.`;
       case "pt-BR":
-        return `Quando uma solicitação de um tripulante ficaria esperando sua resposta, verifica se ela pertence a um trabalho que você já permitiu para essa tarefa e a deixa rodar uma vez se claramente pertencer. Lê esse trabalho e o projeto e o caminho da nova solicitação.`;
+        return `Quando uma solicitação de um tripulante ficaria esperando sua resposta, verifica se ela pertence a um trabalho que você já permitiu para essa tarefa, ou se suas próprias palavras na tarefa ou suas diretrizes permanentes já a aprovam, e a deixa rodar uma vez se claramente for assim. Lê esse trabalho, essas palavras e a nova solicitação.`;
       case "ru":
-        return `Когда запрос члена экипажа ждал бы вашего ответа, проверяется, относится ли он к заданию, которое вы уже разрешили этой задаче, и если явно относится, запрос выполняется один раз. Читает это задание, а также проект и путь нового запроса.`;
+        return `Когда запрос члена экипажа ждал бы вашего ответа, проверяется, относится ли он к заданию, которое вы уже разрешили этой задаче, или же его уже одобряют ваши собственные слова в задаче либо ваши постоянные указания, и если это явно так, запрос выполняется один раз. Читает это задание, эти слова и новый запрос.`;
       case "vi":
-        return `Khi yêu cầu của một thủy thủ cần chờ bạn trả lời, tính năng này kiểm tra xem yêu cầu đó có thuộc công việc bạn đã cho phép tác vụ đó làm hay không, và cho chạy một lần nếu rõ ràng đúng vậy. Nó đọc công việc đó cùng dự án và đường dẫn của yêu cầu mới.`;
+        return `Khi yêu cầu của một thủy thủ cần chờ bạn trả lời, tính năng này kiểm tra xem yêu cầu đó có thuộc công việc bạn đã cho phép tác vụ đó làm hay không, hoặc lời của chính bạn trong tác vụ hay chỉ dẫn thường trực của bạn đã chấp thuận nó chưa, và cho chạy một lần nếu rõ ràng đúng vậy. Nó đọc công việc đó, những lời đó và yêu cầu mới.`;
       case "zh-Hans":
-        return `当船员的请求需要等你答复时，它会先检查这个请求是否属于你已允许该任务做的工作，明确属于时就让它运行一次。它会读取那项工作，以及新请求的项目和路径。`;
+        return `当船员的请求需要等你答复时，它会先检查这个请求是否属于你已允许该任务做的工作，或者你在该任务里说过的话、你的长期指示是否已经批准了它，明确如此时就让它运行一次。它会读取那项工作、这些话和新请求。`;
       case "zh-Hant":
-        return `當船員的請求需要等你答覆時，它會先檢查這個請求是否屬於你已允許該任務做的工作，明確屬於時就讓它執行一次。它會讀取那項工作，以及新請求的專案和路徑。`;
+        return `當船員的請求需要等你答覆時，它會先檢查這個請求是否屬於你已允許該任務做的工作，或者你在該任務裡說過的話、你的長期指示是否已經批准了它，明確如此時就讓它執行一次。它會讀取那項工作、這些話和新請求。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé'š ŕéǫûéšţ ŵöûļð ŵáîţ ƒöŕ ýöûŕ áñšŵéŕ, îţ çĥéçķš ŵĥéţĥéŕ ţĥé ŕéǫûéšţ ƀéļöñĝš ţö á ĵöƀ ýöû áļŕéáðý áļļöŵéð ţĥáţ ţášķ, áñð ļéţš îţ ŕûñ öñçé îƒ îţ þļáîñļý ðöéš. Îţ ŕéáðš ţĥáţ ĵöƀ áñð ţĥé ñéŵ ŕéǫûéšţ'š þŕöĵéçţ áñð þáţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ á çŕéŵɱáţé'š ŕéǫûéšţ ŵöûļð ŵáîţ ƒöŕ ýöûŕ áñšŵéŕ, îţ çĥéçķš ŵĥéţĥéŕ ţĥé ŕéǫûéšţ ƀéļöñĝš ţö á ĵöƀ ýöû áļŕéáðý áļļöŵéð ţĥáţ ţášķ, öŕ ŵĥéţĥéŕ ýöûŕ öŵñ ŵöŕðš öñ ţĥé ţášķ öŕ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš áļŕéáðý áþþŕöṽé îţ, áñð ļéţš îţ ŕûñ öñçé îƒ ţĥéý þļáîñļý ðö. Îţ ŕéáðš ţĥáţ ĵöƀ, ţĥöšé ŵöŕðš áñð ţĥé ñéŵ ŕéǫûéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, and lets it run once if it plainly does. It reads that job and the new request's project and path.‬`;
+        return `‮When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, or whether your own words on the task or your standing directions already approve it, and lets it run once if they plainly do. It reads that job, those words and the new request.‬`;
     }
-    return `When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, and lets it run once if it plainly does. It reads that job and the new request's project and path.`;
+    return `When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, or whether your own words on the task or your standing directions already approve it, and lets it run once if they plainly do. It reads that job, those words and the new request.`;
   }
   function settingsDecisionUseInsideJobShared() {
     switch (currentLanguage()) {
       case "ar":
-        return `تذهب أسطر عمل سمحت به لمهمة وسببه، وطريقة طلب تلك المهمة الجديد ومشروعه ومساره، إلى النموذج الذي يجيب عن القرارات. أما سبب الطلب الجديد نفسه فلا يذهب.`;
+        return `تذهب أسطر عمل سمحت به لمهمة وسببه، والرسائل التي كتبتها في المهمة، وتوجيهاتك الدائمة، وطريقة الطلب الجديد ومشروعه ومساره أو مدخله بالضبط، إلى النموذج الذي يجيب عن القرارات. أما سبب الطلب الجديد نفسه فلا يذهب.`;
       case "de":
-        return `Die Zeilen und der Grund eines Auftrags, den du einer Aufgabe erlaubt hast, sowie Methode, Projekt und Pfad der neuen Anfrage dieser Aufgabe gehen an das Modell, das Entscheidungen beantwortet. Der eigene Grund der neuen Anfrage nicht.`;
+        return `Die Zeilen und der Grund eines Auftrags, den du einer Aufgabe erlaubt hast, die Nachrichten, die du zur Aufgabe geschrieben hast, deine dauerhaften Anweisungen sowie Methode, Projekt und Pfad oder die genaue Eingabe der neuen Anfrage gehen an das Modell, das Entscheidungen beantwortet. Der eigene Grund der neuen Anfrage nicht.`;
       case "es":
-        return `Las líneas y el motivo de un trabajo que permitiste a una tarea, y el método, el proyecto y la ruta de la nueva solicitud de esa tarea, van al modelo que responde las decisiones. El motivo propio de la nueva solicitud no.`;
+        return `Las líneas y el motivo de un trabajo que permitiste a una tarea, los mensajes que escribiste en la tarea, tus directrices permanentes y el método, el proyecto y la ruta, o la entrada exacta, de la nueva solicitud van al modelo que responde las decisiones. El motivo propio de la nueva solicitud no.`;
       case "fr":
-        return `Les lignes et la raison d’un travail que vous avez autorisé pour une tâche, ainsi que la méthode, le projet et le chemin de la nouvelle demande de cette tâche, vont au modèle qui répond aux décisions. La raison propre à la nouvelle demande, non.`;
+        return `Les lignes et la raison d’un travail que vous avez autorisé pour une tâche, les messages que vous avez écrits sur la tâche, vos directives permanentes, ainsi que la méthode, le projet et le chemin, ou l’entrée exacte, de la nouvelle demande vont au modèle qui répond aux décisions. La raison propre à la nouvelle demande, non.`;
       case "ja":
-        return `タスクに許可した作業の各行と理由、そしてそのタスクの新しいリクエストのメソッド、プロジェクト、パスが、判断に答えるモデルに送られます。新しいリクエスト自体の理由は送られません。`;
+        return `タスクに許可した作業の各行と理由、タスクで入力したあなたのメッセージ、常設の指示、そして新しいリクエストのメソッド、プロジェクト、パスまたは入力そのものが、判断に答えるモデルに送られます。新しいリクエスト自体の理由は送られません。`;
       case "ko":
-        return `작업에 허용한 일의 줄과 이유, 그리고 그 작업의 새 요청의 메서드, 프로젝트, 경로가 결정에 답하는 모델로 가요. 새 요청 자체의 이유는 가지 않아요.`;
+        return `작업에 허용한 일의 줄과 이유, 작업에 내가 쓴 메시지, 상시 지침, 그리고 새 요청의 메서드, 프로젝트, 경로 또는 입력 그대로가 결정에 답하는 모델로 가요. 새 요청 자체의 이유는 가지 않아요.`;
       case "pt-BR":
-        return `As linhas e o motivo de um trabalho que você permitiu para uma tarefa, e o método, o projeto e o caminho da nova solicitação dessa tarefa, vão para o modelo que responde às decisões. O motivo da própria nova solicitação, não.`;
+        return `As linhas e o motivo de um trabalho que você permitiu para uma tarefa, as mensagens que você escreveu na tarefa, suas diretrizes permanentes e o método, o projeto e o caminho, ou a entrada exata, da nova solicitação vão para o modelo que responde às decisões. O motivo da própria nova solicitação, não.`;
       case "ru":
-        return `Строки и причина задания, которое вы разрешили задаче, а также метод, проект и путь её нового запроса передаются модели, отвечающей на решения. Собственная причина нового запроса не передаётся.`;
+        return `Строки и причина задания, которое вы разрешили задаче, сообщения, которые вы написали в задаче, ваши постоянные указания, а также метод, проект и путь нового запроса или его точные входные данные передаются модели, отвечающей на решения. Собственная причина нового запроса не передаётся.`;
       case "vi":
-        return `Các dòng lệnh và lý do của công việc bạn đã cho phép tác vụ, cùng phương thức, dự án và đường dẫn của yêu cầu mới từ tác vụ đó sẽ được gửi tới mô hình trả lời quyết định. Lý do riêng của yêu cầu mới không được gửi.`;
+        return `Các dòng lệnh và lý do của công việc bạn đã cho phép tác vụ, các tin nhắn bạn đã gõ trong tác vụ, chỉ dẫn thường trực của bạn, cùng phương thức, dự án và đường dẫn hoặc dữ liệu đầu vào chính xác của yêu cầu mới sẽ được gửi tới mô hình trả lời quyết định. Lý do riêng của yêu cầu mới không được gửi.`;
       case "zh-Hans":
-        return `你允许某个任务做的工作的各行和理由，以及该任务新请求的方法、项目和路径，会发送给回答判断的模型。新请求自己的理由不会发送。`;
+        return `你允许某个任务做的工作的各行和理由、你在该任务里输入的消息、你的长期指示，以及新请求的方法、项目和路径或其确切输入，会发送给回答判断的模型。新请求自己的理由不会发送。`;
       case "zh-Hant":
-        return `你允許某項任務做的工作的各行和理由，以及該任務新請求的方法、專案和路徑，會傳送給回答判斷的模型。新請求本身的理由不會傳送。`;
+        return `你允許某項任務做的工作的各行和理由、你在該任務裡輸入的訊息、你的長期指示，以及新請求的方法、專案和路徑或其確切輸入，會傳送給回答判斷的模型。新請求本身的理由不會傳送。`;
       case "en-XA":
-        return `[Ţĥé ļîñéš áñð ŕéášöñ öƒ á ĵöƀ ýöû áļļöŵéð á ţášķ, áñð ţĥé ɱéţĥöð, þŕöĵéçţ áñð þáţĥ öƒ ţĥáţ ţášķ'š ñéŵ ŕéǫûéšţ, ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. Ţĥé ñéŵ ŕéǫûéšţ'š öŵñ ŕéášöñ ðöéš ñöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ļîñéš áñð ŕéášöñ öƒ á ĵöƀ ýöû áļļöŵéð á ţášķ, ţĥé ɱéššáĝéš ýöû ţýþéð öñ ţĥé ţášķ, ýöûŕ šţáñðîñĝ ðîŕéçţîöñš, áñð ţĥé ñéŵ ŕéǫûéšţ'š ɱéţĥöð, þŕöĵéçţ áñð þáţĥ öŕ îţš éẋáçţ îñþûţ ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. Ţĥé ñéŵ ŕéǫûéšţ'š öŵñ ŕéášöñ ðöéš ñöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The lines and reason of a job you allowed a task, and the method, project and path of that task's new request, go to the model answering decisions. The new request's own reason does not.‬`;
+        return `‮The lines and reason of a job you allowed a task, the messages you typed on the task, your standing directions, and the new request's method, project and path or its exact input go to the model answering decisions. The new request's own reason does not.‬`;
     }
-    return `The lines and reason of a job you allowed a task, and the method, project and path of that task's new request, go to the model answering decisions. The new request's own reason does not.`;
+    return `The lines and reason of a job you allowed a task, the messages you typed on the task, your standing directions, and the new request's method, project and path or its exact input go to the model answering decisions. The new request's own reason does not.`;
   }
   function settingsDecisionUseKindName() {
     switch (currentLanguage()) {

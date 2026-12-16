@@ -33,6 +33,8 @@ const toolSchema = z
     description: z.string().optional(),
     /** The server marked it read-only (`readOnlyHint`): it changes nothing. */
     readOnly: z.boolean(),
+    /** The server marked it destructive (`destructiveHint`); absent when it did not say so. */
+    destructive: z.boolean().optional(),
     /** Its input as the server declared it. */
     schema: z.record(z.string(), z.unknown()),
   })

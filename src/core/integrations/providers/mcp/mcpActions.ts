@@ -87,6 +87,7 @@ export function savedLists(
           : {}),
         ...(tool.description ? { description: tool.description } : {}),
         readOnly: tool.annotations?.readOnlyHint === true,
+        ...(tool.annotations?.destructiveHint === true ? { destructive: true } : {}),
         schema: tool.inputSchema as Record<string, unknown>,
       }),
     ),
@@ -139,6 +140,7 @@ export function actionsOf(server: McpSavedServer, slack: boolean): IntegrationAc
     input: looseInput,
     schema: tool.schema,
     mcpTool: tool.tool,
+    ...(tool.destructive ? { destructive: true } : {}),
     ...(slack && slackScoped(tool.tool) ? { scope: slackChannelScope } : {}),
   }));
   if (server.resources.length > 0 || server.noResources) {

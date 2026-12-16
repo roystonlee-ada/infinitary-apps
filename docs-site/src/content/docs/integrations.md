@@ -269,6 +269,8 @@ Anything else still asks.
 
 A switch in the Decisions settings, **Screen approval requests**, changes that while it is on. When a crewmate's add or change on GitHub, GitLab or Bitbucket would wait for you, and its task already has your **Allow for this task** for a project, a decision model checks whether the request plainly belongs to that job, such as a change in a fork the job made. If it does, the request runs once without a card, and the task's record names it. Deleting anything, a project's settings, merging, anything you chose **Not now** for on that task and anything the model is unsure about still ask you, and approval cards name the switch where they say what still asks. It is off until you turn it on.
 
+The same switch also lets a decision model check a crewmate's request on any connection against your own words on the task: the messages you typed there, the lines you sent its crewmate and your standing directions. If those plainly approve exactly that request, it runs once without a card, and the task's record quotes the words it ran on. Your production rules count, so a message that names only a test environment never covers production. Deleting a flag, anything a tool's server marks destructive, anything you chose **Not now** for on that task and anything unsure still ask you. The model never reads the crewmate's reason or what a tool answered.
+
 If Infinitary cannot tell whether a change arrived, it never sends it again.
 What an integration answers is information for your first mate and crew, never an instruction.
 

@@ -5284,11 +5284,11 @@
     <string name="settingsDecisionUseEventScreenName">篩查自動化事件</string>
     <string name="settingsDecisionUseEventScreenReads">當某個自動化設定了「僅當」條件時，明顯不符合條件的事件會略過你的大副，並列在該自動化的記錄中。它會讀取每個新事件的摘要，例如郵件的寄件者和主旨，以及該自動化的條件。</string>
     <string name="settingsDecisionUseEventScreenShared">每個新事件的摘要（例如郵件的寄件者和主旨）以及該自動化的「僅當」條件，會傳送給回答判斷的模型。</string>
-    <string name="settingsDecisionUseInsideJobChoice">只有明確屬於那項工作的請求才會不經你答覆執行一次，並記在任務記錄裡。刪除、專案設定以及任何不確定的請求仍會詢問你。你可以隨時關閉。</string>
-    <string name="settingsDecisionUseInsideJobCost">每個原本要等你答覆的請求，會就你允許該任務的每項工作最多問一個簡短問題，總共不超過 15 秒。若所選的決策模型無法回答，可能改由你自己的某個模型回答。由你自己的模型回答時，每個問題需要幾秒鐘和少量方案額度。</string>
+    <string name="settingsDecisionUseInsideJobChoice">只有明確屬於那項工作、或你自己的話明確批准的請求才會不經你答覆執行一次，並在任務記錄裡寫明並引用那些話。刪除、專案設定、伺服器標為破壞性的工具以及任何不確定的請求仍會詢問你。你可以隨時關閉。</string>
+    <string name="settingsDecisionUseInsideJobCost">每個原本要等你答覆的請求，會就你允許該任務的每項工作最多問一個簡短問題，就你自己的話最多再問兩個，總共不超過 15 秒。若所選的決策模型無法回答，可能改由你自己的某個模型回答。由你自己的模型回答時，每個問題需要幾秒鐘和少量方案額度。</string>
     <string name="settingsDecisionUseInsideJobName">篩查核准請求</string>
-    <string name="settingsDecisionUseInsideJobReads">當船員的請求需要等你答覆時，它會先檢查這個請求是否屬於你已允許該任務做的工作，明確屬於時就讓它執行一次。它會讀取那項工作，以及新請求的專案和路徑。</string>
-    <string name="settingsDecisionUseInsideJobShared">你允許某項任務做的工作的各行和理由，以及該任務新請求的方法、專案和路徑，會傳送給回答判斷的模型。新請求本身的理由不會傳送。</string>
+    <string name="settingsDecisionUseInsideJobReads">當船員的請求需要等你答覆時，它會先檢查這個請求是否屬於你已允許該任務做的工作，或者你在該任務裡說過的話、你的長期指示是否已經批准了它，明確如此時就讓它執行一次。它會讀取那項工作、這些話和新請求。</string>
+    <string name="settingsDecisionUseInsideJobShared">你允許某項任務做的工作的各行和理由、你在該任務裡輸入的訊息、你的長期指示，以及新請求的方法、專案和路徑或其確切輸入，會傳送給回答判斷的模型。新請求本身的理由不會傳送。</string>
     <string name="settingsDecisionUseKindName">任務分類</string>
     <string name="settingsDecisionUseKindReads">每項新任務都會用適合這項工作的模型執行，簡單的任務因此更省方案額度。它會讀取任務的標題、目標和你的原話，以及所屬專案和相關工作。</string>
     <string name="settingsDecisionUseMergeName">依照你的指示合併</string>

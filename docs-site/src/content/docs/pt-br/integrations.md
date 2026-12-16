@@ -19,7 +19,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "6c3a81ca5eb21447"
   "#what-each-action-may-do-without-asking-you":
-    "505f8c1832278ac2"
+    "732af38ab0e08839"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -299,6 +299,8 @@ Desmarque qualquer linha que você não queira e escolha **Permitir nesta tarefa
 Todo o resto continua perguntando.
 
 Um interruptor nas configurações de Decisões, **Triar pedidos de aprovação**, muda isso enquanto está ativado. Quando uma adição ou alteração de um tripulante no GitHub, GitLab ou Bitbucket esperaria sua resposta e a tarefa dele já tem seu **Permitir nesta tarefa** para um projeto, um modelo de decisão verifica se o pedido claramente pertence a esse trabalho, como uma alteração em um fork que o próprio trabalho criou. Se pertencer, o pedido é executado uma vez sem cartão, e o registro da tarefa o menciona. Apagar qualquer coisa, as configurações de um projeto, mesclar, tudo para o que você escolheu **Agora não** nessa tarefa e tudo de que o modelo não tem certeza continuam perguntando, e os cartões de aprovação citam o interruptor onde dizem o que continua perguntando. Ele fica desativado até você ativá-lo.
+
+O mesmo interruptor também deixa um modelo de decisões conferir a solicitação de um tripulante em qualquer conexão com as suas próprias palavras na tarefa: as mensagens que você escreveu ali, as linhas que enviou ao tripulante e suas diretrizes permanentes. Se elas aprovam claramente exatamente essa solicitação, ela roda uma vez sem cartão, e o registro da tarefa cita as palavras em que se baseou. Suas regras de produção contam, então uma mensagem que cita só um ambiente de testes nunca cobre produção. Excluir uma flag, qualquer ferramenta que o servidor marque como destrutiva, o que você escolheu **Agora não** nessa tarefa e tudo o que for incerto continuam perguntando a você. O modelo nunca lê o motivo do tripulante nem o que uma ferramenta respondeu.
 
 Se o Infinitary não conseguir saber se uma alteração chegou, ele nunca a envia de novo.
 O que uma integração responde é informação para seu imediato e sua tripulação, nunca uma instrução.

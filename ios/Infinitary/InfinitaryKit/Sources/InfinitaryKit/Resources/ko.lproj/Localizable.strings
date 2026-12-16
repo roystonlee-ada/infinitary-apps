@@ -4687,11 +4687,11 @@
 "settingsDecisionUseEventScreenName" = "자동화 이벤트 검토하기";
 "settingsDecisionUseEventScreenReads" = "자동화에 조건이 있으면, 조건에 분명히 맞지 않는 이벤트는 일등항해사에게 가지 않고 그 자동화의 기록에 남아요. 새 이벤트마다 요약(이메일의 보낸 사람과 제목 등)과 자동화의 조건을 읽어요.";
 "settingsDecisionUseEventScreenShared" = "새 이벤트마다 요약(이메일의 보낸 사람과 제목 등)과 자동화의 조건이 결정에 답하는 모델로 가요.";
-"settingsDecisionUseInsideJobChoice" = "그 일에 분명히 속하는 요청만 내 답 없이 한 번 실행되고, 작업 기록에 남아요. 삭제, 프로젝트 설정, 확실하지 않은 요청은 계속 물어봐요. 언제든 끌 수 있어요.";
-"settingsDecisionUseInsideJobCost" = "내 답을 기다리게 될 요청마다, 그 작업에 허락한 일 하나당 짧은 질문을 최대 하나씩, 모두 15초 안에 해요. 고른 결정 모델이 답하지 못하면 내 모델 중 하나가 대신 답할 수 있어요. 내 모델이 답하면 질문마다 몇 초와 사용 한도를 조금 써요.";
+"settingsDecisionUseInsideJobChoice" = "그 일에 분명히 속하거나 내 말이 분명히 승인한 요청만 내 답 없이 한 번 실행되고, 작업 기록에 그 말을 인용해 남아요. 삭제, 프로젝트 설정, 서버가 파괴적이라고 표시한 도구, 확실하지 않은 요청은 계속 물어봐요. 언제든 끌 수 있어요.";
+"settingsDecisionUseInsideJobCost" = "내 답을 기다리게 될 요청마다, 그 작업에 허락한 일 하나당 짧은 질문을 최대 하나, 내 말에 대해 최대 둘, 모두 15초 안에 해요. 고른 결정 모델이 답하지 못하면 내 모델 중 하나가 대신 답할 수 있어요. 내 모델이 답하면 질문마다 몇 초와 사용 한도를 조금 써요.";
 "settingsDecisionUseInsideJobName" = "승인 요청 검토하기";
-"settingsDecisionUseInsideJobReads" = "선원의 요청이 내 답을 기다리게 될 때, 그 요청이 이 작업에 이미 허용한 일에 속하는지 확인하고, 분명히 속하면 한 번 실행해요. 그 일과 새 요청의 프로젝트와 경로를 읽어요.";
-"settingsDecisionUseInsideJobShared" = "작업에 허용한 일의 줄과 이유, 그리고 그 작업의 새 요청의 메서드, 프로젝트, 경로가 결정에 답하는 모델로 가요. 새 요청 자체의 이유는 가지 않아요.";
+"settingsDecisionUseInsideJobReads" = "선원의 요청이 내 답을 기다리게 될 때, 그 요청이 이 작업에 이미 허용한 일에 속하는지, 또는 작업에서 내가 쓴 말이나 상시 지침이 이미 승인했는지 확인하고, 분명하면 한 번 실행해요. 그 일, 그 말, 새 요청을 읽어요.";
+"settingsDecisionUseInsideJobShared" = "작업에 허용한 일의 줄과 이유, 작업에 내가 쓴 메시지, 상시 지침, 그리고 새 요청의 메서드, 프로젝트, 경로 또는 입력 그대로가 결정에 답하는 모델로 가요. 새 요청 자체의 이유는 가지 않아요.";
 "settingsDecisionUseKindName" = "작업 분류";
 "settingsDecisionUseKindReads" = "새 작업마다 작업에 맞는 모델로 실행돼서, 쉬운 작업은 사용 한도를 덜 써요. 작업의 제목과 목표, 직접 쓴 말, 프로젝트와 관련 작업을 읽어요.";
 "settingsDecisionUseMergeName" = "지침에 따라 병합";

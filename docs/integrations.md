@@ -163,6 +163,29 @@ Only then the call runs, once, keeping no new yes, and one line on the task's ti
 `outside`, `unsure`, a failed call, no answer in time, or any of those checks failing raise the card as before.
 A forge's approval card adds to its line on what still asks that, with Screen approval requests on, a decision model may run an add or change in another project that plainly belongs to the job (`screenedWords`); it names the switch rather than reading it, so a card that waits while the switch changes stays true.
 
+## Your own words on a task
+
+The same switch, Screen approval requests, lets a decision model pass a crewmate's call that the captain's own typed words on its task already approve (INA-15, the captain's words: "if we already aligned that i want it to change LD flags, it shouldnt be asking me to allow").
+It is a second question beside the job question (`src/core/integrations/captainWords.ts`), asked after the job question leaves the call uncovered, so it only removes cards: it never runs a call Settings turned off, and it never reads what the job question reads.
+The switch's disclosure is at version 2 for it, since the model now reads the captain's messages, so a person who agreed to version 1 agrees again.
+
+Host fences, from typed facts and whatever the model says (`wordsMayPlace`): the caller is a crewmate's task, never the first mate, a panel or an unsafe data reader; the captain has not said Not now to, or left unticked, an ask of the same connection and action on the task; a forge call is an add or change inside a project (`ForgePlace` size `changes`), so a DELETE and a change to the project's own path or outside it always ask; an MCP tool whose server marked it `destructiveHint` always asks (`IntegrationActionSpec.destructive`, kept beside `readOnly`).
+The call needs no reason of the crewmate's to be asked about, and its reason is never read.
+
+The question reads only what the captain typed, never the crewmate's reason, a tool's answer or the first mate's brief (`taskWordsOf`):
+
+- the messages attached to the task: its `ask` events that are not tied to the task without being its work, not refused by it and not taken back, and each line he sent the crewmate; never `intent.userWords`, which the first mate writes;
+- his standing directions that apply to the task's project or everywhere, only those whose current revision was heard from him (`heard`); a direction acts as a limit, which always wins, and may also approve a kind of request;
+- the call: the connection, the action, its description and read-only mark, and the exact input, the last two fenced as words anyone could have written.
+
+It is not asked with no words, with more than twenty messages (the oldest are left out), or when one message is longer than 8,000 characters, since a limit may sit at its end.
+A production rule is a direction the captain wrote, such as "change a LaunchDarkly production flag only when my current message approves that exact flag"; the question applies it, so a message naming only a test environment never covers production, and one naming every client never covers a change to one.
+It answers `inside`, `outside` or `unsure` under the same 15-second deadline (`INSIDE_JOB_DEADLINE_MS`); on `inside` a second question names the one message or direction the approval rests on, and an unclear source raises the card.
+An answer counts only while the switch is on and untouched since the screening began.
+Then the connection, the action's signature, its switch, the input and a Not now are read again, the call runs once and keeps no yes, and one line on the task's timeline names the action, the exact input and the message or direction it ran on, quoted, and how it ended.
+`outside`, `unsure`, a failed call, no answer in time or any failed check raise the card as before.
+`pnpm score:captain-words` scores the question (`docs/decision-models.md`, `pnpm score:captain-words`).
+
 ## Data from outside
 
 A kind whose answers and event summaries carry words anyone can write, such as a message or an invitation, declares the label they reach every agent under (`IntegrationBinding.fence`); Google declares `google-data` (INF-951).

@@ -102,6 +102,8 @@ export type IntegrationActionSpec = {
    * the administrator's `deniedMcpTools` names (docs/managed-policy.md).
    */
   mcpTool?: string;
+  /** The MCP server marked the tool `destructiveHint`: the captain's own words never let it run without a card. */
+  destructive?: boolean;
   /**
    * What one Allow for the rest of this task covers, read from a checked
    * input (INF-2993): calls whose keys are equal fall under one allowance.

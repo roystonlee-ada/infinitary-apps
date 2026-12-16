@@ -58,6 +58,7 @@ import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { FIRSTMATE_READER } from "./outsideReads";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
+import { type Placing, placeByWords, placeInside } from "./placeCalls";
 import { IntegrationPlaceKeeps } from "./placeKeeps";
 import {
   READER_INTEGRATION_ANSWER_MAX,
@@ -66,7 +67,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
-import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
+import { placedLine, wordsLine } from "./screenCall";
 import {
   type IntegrationListen,
   IntegrationRefusal,
@@ -109,9 +110,6 @@ export {
 function yesRow(row: Row): YesRow {
   return { id: row.connection.id, ref: row.ref, actions: row.connection.actions };
 }
-
-/** A placed call (`IntegrationsService.insideJob`) with its connection and action as checked again. */
-type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationActionSpec };
 
 /** A connection's reference as `reconcileRows` gives it. */
 const CONNECTION_REF = /^c-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -388,13 +386,19 @@ export class IntegrationsService {
     const placed =
       runs || reader || caller.kind !== "task"
         ? undefined
-        : await this.insideJob(caller.taskId, row, view.name, spec, parsed, reason);
-    if (!runs && !placed) return audit(asks(), checked, "none", "asked");
-    const at = placed ?? { row, view, spec };
+        : await placeInside(this.placing(), caller.taskId, row, view.name, spec, parsed, reason);
+    const said =
+      runs || placed || reader || caller.kind !== "task"
+        ? undefined
+        : await placeByWords(this.placing(), caller.taskId, row, view.name, spec, parsed);
+    if (!runs && !placed && !said) return audit(asks(), checked, "none", "asked");
+    const at = placed ?? said ?? { row, view, spec };
     const { answer, unknown } = await this.run(at.row, at.view.name, at.spec.name, parsed, caller);
     audit(answer, at, yes ?? "job", callOutcome(answer, unknown));
     if (placed && caller.kind === "task")
       this.options.jobs?.note(caller.taskId, placedLine(placed, answer, unknown));
+    if (said && caller.kind === "task")
+      this.options.jobs?.note(caller.taskId, wordsLine(said, answer, unknown));
     if (answer.confirm)
       return keepConfirm(
         {
@@ -431,35 +435,16 @@ export class IntegrationsService {
     return undefined;
   }
 
-  /**
-   * A crewmate's call a decision model placed inside a job (`screenCall`),
-   * once what the captain's click would check (`sendTaken`) holds again.
-   */
-  private async insideJob(
-    taskId: string,
-    row: Row,
-    name: string,
-    spec: IntegrationActionSpec,
-    input: unknown,
-    reason: string | undefined,
-  ): Promise<Placed | undefined> {
-    const jobs = this.options.jobs;
-    if (!jobs) return undefined;
-    const host = { models: jobs.models, asks: this.options.asks, yeses: this.yeses };
-    const placed = await screenCall(host, taskId, row.ref, name, spec, input, reason);
-    const now = this.rows().find((entry) => entry.connection.id === row.connection.id);
-    if (!placed || !now || now.ref !== row.ref || now.settings.paused) return undefined;
-    const nowSpec = now.connection.actions.find((entry) => entry.name === spec.name);
-    if (!nowSpec || now.settings.off?.includes(nowSpec.name) || nowSpec.unavailable)
-      return undefined;
-    if (actionSignature(nowSpec) !== actionSignature(spec)) return undefined;
-    const view = this.viewOf(now);
-    const caller: IntegrationCaller = { kind: "task", taskId };
-    const fits = nowSpec.input.safeParse(input).success && !this.isReader(caller);
-    if (!fits || this.fileRefusal(caller, view.name, nowSpec)) return undefined;
-    return stillHeld(host, taskId, now.ref, nowSpec, placed.yes)
-      ? { ...placed, row: now, view, spec: nowSpec }
-      : undefined;
+  private placing(): Placing {
+    return {
+      jobs: this.options.jobs,
+      asks: this.options.asks,
+      yeses: this.yeses,
+      rows: () => this.rows(),
+      viewOf: (row) => this.viewOf(row),
+      isReader: (caller) => this.isReader(caller),
+      fileRefusal: (caller, name, spec) => this.fileRefusal(caller, name, spec),
+    };
   }
 
   /** A panel's call is counted toward its reads that keep failing, by where it reached and how it ended. */

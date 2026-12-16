@@ -5284,11 +5284,11 @@
     <string name="settingsDecisionUseEventScreenName">自動化のイベントを審査する</string>
     <string name="settingsDecisionUseEventScreenReads">自動化に条件が設定されているとき、明らかに条件に当てはまらないイベントは一等航海士に届かず、その自動化の履歴に一覧されます。新しいイベントごとの概要（メールの送信者や件名など）と、自動化の条件を読み取ります。</string>
     <string name="settingsDecisionUseEventScreenShared">新しいイベントごとの概要（メールの送信者や件名など）と自動化の条件が、判断に答えるモデルに送られます。</string>
-    <string name="settingsDecisionUseInsideJobChoice">その作業にはっきり含まれるリクエストだけが、あなたの返事なしに一度だけ実行され、タスクの記録に残ります。削除、プロジェクトの設定、確信の持てないものは引き続きあなたに確認します。いつでもオフにできます。</string>
-    <string name="settingsDecisionUseInsideJobCost">返事を待つことになるリクエストごとに、そのタスクに許可した作業1つにつき短い質問を最大1つ、合わせて15秒以内に行います。選んだ判断モデルが答えられない場合は、代わりにあなた自身のモデルが答えることがあります。あなた自身のモデルが答える場合、質問ごとに数秒とプランの利用枠を少し使います。</string>
+    <string name="settingsDecisionUseInsideJobChoice">その作業にはっきり含まれるリクエスト、またはあなた自身の言葉がはっきり承認しているリクエストだけが、あなたの返事なしに一度だけ実行され、タスクの記録にその言葉を引用して残ります。削除、プロジェクトの設定、サーバーが破壊的と示したツール、確信の持てないものは引き続きあなたに確認します。いつでもオフにできます。</string>
+    <string name="settingsDecisionUseInsideJobCost">返事を待つことになるリクエストごとに、そのタスクに許可した作業1つにつき短い質問を最大1つ、あなた自身の言葉について最大2つ、合わせて15秒以内に行います。選んだ判断モデルが答えられない場合は、代わりにあなた自身のモデルが答えることがあります。あなた自身のモデルが答える場合、質問ごとに数秒とプランの利用枠を少し使います。</string>
     <string name="settingsDecisionUseInsideJobName">承認リクエストを審査する</string>
-    <string name="settingsDecisionUseInsideJobReads">乗組員のリクエストがあなたの返事を待つことになるとき、そのリクエストがこのタスクにすでに許可した作業に含まれるかを確かめ、はっきり含まれるなら一度だけ実行します。その作業と、新しいリクエストのプロジェクトとパスを読み取ります。</string>
-    <string name="settingsDecisionUseInsideJobShared">タスクに許可した作業の各行と理由、そしてそのタスクの新しいリクエストのメソッド、プロジェクト、パスが、判断に答えるモデルに送られます。新しいリクエスト自体の理由は送られません。</string>
+    <string name="settingsDecisionUseInsideJobReads">乗組員のリクエストがあなたの返事を待つことになるとき、そのリクエストがこのタスクにすでに許可した作業に含まれるか、またはタスクでのあなた自身の言葉や常設の指示がすでに承認しているかを確かめ、はっきりそうなら一度だけ実行します。その作業、それらの言葉、新しいリクエストを読み取ります。</string>
+    <string name="settingsDecisionUseInsideJobShared">タスクに許可した作業の各行と理由、タスクで入力したあなたのメッセージ、常設の指示、そして新しいリクエストのメソッド、プロジェクト、パスまたは入力そのものが、判断に答えるモデルに送られます。新しいリクエスト自体の理由は送られません。</string>
     <string name="settingsDecisionUseKindName">タスクの分類</string>
     <string name="settingsDecisionUseKindReads">新しいタスクはそれぞれ作業に合ったモデルで実行されるため、簡単なタスクではプランの利用枠の消費が少なくなります。タスクのタイトル、ゴール、あなたの言葉、そのプロジェクトと関連する作業を読み取ります。</string>
     <string name="settingsDecisionUseMergeName">指示に従ってマージ</string>

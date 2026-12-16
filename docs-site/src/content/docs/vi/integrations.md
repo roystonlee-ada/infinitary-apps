@@ -19,7 +19,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "6c3a81ca5eb21447"
   "#what-each-action-may-do-without-asking-you":
-    "505f8c1832278ac2"
+    "732af38ab0e08839"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -299,6 +299,8 @@ Bỏ đánh dấu dòng bạn không muốn, rồi chọn **Cho phép trong tác
 Mọi thứ khác vẫn cần hỏi.
 
 Một công tắc trong cài đặt Quyết định, **Sàng lọc yêu cầu phê duyệt**, thay đổi điều đó khi được bật. Khi một thao tác thêm hoặc thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket sẽ phải chờ bạn, và tác vụ của nó đã có **Cho phép trong tác vụ này** của bạn cho một dự án, một mô hình quyết định sẽ kiểm tra xem yêu cầu có rõ ràng thuộc về công việc đó không, chẳng hạn một thay đổi trong một bản fork mà công việc đã tạo. Nếu có, yêu cầu chạy một lần mà không có thẻ, và hồ sơ của tác vụ ghi lại nó. Xóa bất cứ thứ gì, cài đặt của một dự án, việc gộp, bất cứ thứ gì bạn đã chọn **Để sau** trong tác vụ đó và bất cứ điều gì mô hình không chắc chắn vẫn cần hỏi bạn, và các thẻ phê duyệt nêu tên công tắc này ở chỗ chúng cho biết những gì vẫn cần hỏi. Công tắc tắt cho đến khi bạn bật nó.
+
+Cùng công tắc đó còn cho phép mô hình quyết định đối chiếu yêu cầu của một thủy thủ trên bất kỳ kết nối nào với lời của chính bạn trong tác vụ: các tin nhắn bạn đã gõ ở đó, các dòng bạn đã gửi cho thủy thủ và chỉ dẫn thường trực của bạn. Nếu những lời đó chấp thuận rõ ràng đúng yêu cầu ấy, nó chạy một lần mà không có thẻ, và hồ sơ tác vụ trích những lời nó dựa vào. Quy tắc môi trường chính thức của bạn được tính, nên một tin nhắn chỉ nêu môi trường thử nghiệm không bao giờ bao hàm môi trường chính thức. Việc xóa một cờ, công cụ mà máy chủ của nó đánh dấu là phá hủy, điều bạn đã chọn **Để sau** trong tác vụ đó và mọi điều chưa chắc chắn vẫn hỏi bạn. Mô hình không bao giờ đọc lý do của thủy thủ hay câu trả lời của công cụ.
 
 Nếu Infinitary không thể biết một thay đổi đã đến nơi hay chưa, nó không bao giờ gửi lại.
 Những gì một tích hợp trả lời là thông tin cho thuyền phó và thủy thủ đoàn, không bao giờ là chỉ dẫn.

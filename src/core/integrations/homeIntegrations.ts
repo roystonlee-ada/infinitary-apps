@@ -31,6 +31,7 @@ import { googleIntegration } from "./providers/google/googleIntegration";
 import { INBOX_ID, Inbox, launcherDataDir } from "./providers/inbox";
 import { mcpIntegration } from "./providers/mcp/mcpIntegration";
 import { standInIntegration } from "./providers/standIn";
+import type { TaskWords } from "./screenCall";
 import type { IntegrationKeys } from "./secrets";
 import { IntegrationsService } from "./service";
 import type { IntegrationCallAudit } from "./serviceTypes";
@@ -73,6 +74,8 @@ export function startHomeIntegrations(options: {
   tasks: Pick<TaskService, "delivery" | "get" | "listLive" | "note">;
   /** The decision models, built after the integrations and read only once a call would ask (INF-7339 piece 6). */
   decisions: () => InsideJobModels;
+  /** What the captain typed on a task, read once a call would ask (`screenWords`). */
+  words?: (taskId: string) => TaskWords | undefined;
   /** A panel holds words from outside no longer than their kind does. */
   panelOutside: Pick<PanelOutsideData, "noted">;
   /** The crew, built after the integrations and read only once an ask comes. */
@@ -265,6 +268,7 @@ export function startHomeIntegrations(options: {
     jobs: {
       models: () => options.decisions(),
       note: (taskId, text) => tasks.note(taskId, text, { news: false, feed: true, actor: "host" }),
+      ...(options.words ? { words: options.words } : {}),
     },
     // Settings lists each open task's yeses by task (INF-7339 piece 2).
     openAllowances: () =>

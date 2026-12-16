@@ -19,7 +19,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "6c3a81ca5eb21447"
   "#what-each-action-may-do-without-asking-you":
-    "505f8c1832278ac2"
+    "732af38ab0e08839"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -299,6 +299,8 @@ Desmarca cualquier línea que no quieras y elige **Permitir para esta tarea**: c
 Todo lo demás sigue preguntando.
 
 Un interruptor en los ajustes de Decisiones, **Revisar solicitudes de aprobación**, cambia eso mientras está activado. Cuando una adición o un cambio de un tripulante en GitHub, GitLab o Bitbucket esperaría tu respuesta y su tarea ya tiene tu **Permitir para esta tarea** para un proyecto, un modelo de decisión comprueba si la solicitud pertenece claramente a ese trabajo, como un cambio en un fork que hizo el propio trabajo. Si es así, la solicitud se ejecuta una vez sin tarjeta y el registro de la tarea la nombra. Borrar cualquier cosa, los ajustes de un proyecto, fusionar, todo aquello para lo que elegiste **Ahora no** en esa tarea y todo lo que el modelo no tenga claro sigue preguntándote, y las tarjetas de aprobación nombran el interruptor donde dicen lo que sigue preguntando. Está desactivado hasta que lo actives.
+
+El mismo interruptor también deja que un modelo de decisiones compare la solicitud de un tripulante en cualquier conexión con tus propias palabras en la tarea: los mensajes que escribiste allí, las líneas que enviaste a su tripulante y tus directrices permanentes. Si aprueban claramente esa solicitud exacta, se ejecuta una vez sin tarjeta, y el registro de la tarea cita las palabras en las que se basó. Tus reglas de producción cuentan, así que un mensaje que nombra solo un entorno de pruebas nunca cubre producción. Eliminar un flag, cualquier herramienta que su servidor marque como destructiva, lo que elegiste **Ahora no** en esa tarea y todo lo dudoso te siguen preguntando. El modelo nunca lee el motivo del tripulante ni lo que respondió una herramienta.
 
 Si Infinitary no puede saber si un cambio llegó, nunca vuelve a enviarlo.
 Lo que responde una integración es información para tu primer oficial y tu tripulación, nunca una instrucción.

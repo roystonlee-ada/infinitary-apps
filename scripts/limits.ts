@@ -594,6 +594,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "an older build rejects a sign-ins file holding a longer scope; a longer granted scope is left out of the saved record, and the sign-in is kept and works",
     ),
   },
+  "src/core/integrations/captainWords.ts": {
+    WORDS_MESSAGES_MAX: physical("only the latest messages are read; an older one never approves a call, so the call raises the ordinary card"),
+    WORDS_MESSAGE_MAX: physical("a message past it is never cut or read, so its task is not screened and the call raises the ordinary card"),
+    DIRECTIONS_MAX: physical("a task whose words pass it is never screened, so its call raises the ordinary card"),
+    DIRECTION_MAX: physical("a task whose words pass it is never screened, so its call raises the ordinary card"),
+    INPUT_MAX: physical("a call whose input is longer is never screened, so it raises the ordinary card"),
+  },
+  "src/core/integrations/screenCall.ts": {
+    QUOTE_MAX: physical("a longer quoted message is shortened only in the timeline line, never in what the question read"),
+    INPUT_QUOTE_MAX: physical("a longer input is shortened only in the timeline line, never in what the question read"),
+  },
   "src/core/integrations/insideJob.ts": {
     JOB_REASON_MAX: physical("a yes with a longer reason is never screened against, so its call raises the ordinary card"),
   },

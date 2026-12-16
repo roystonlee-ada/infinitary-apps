@@ -166,8 +166,10 @@ export const DECISION_USES: readonly DecisionUse[] = [
     // be a toggle in the decision model settings").
     kind: "needs-ok",
     approval: DECISION_APPROVAL_VERSION,
+    // Version 2: the use also reads the messages typed on a task and the
+    // standing directions, so a person who agreed to version 1 agrees again.
     disclosure: {
-      version: 1,
+      version: 2,
       text: [
         englishOf(said("settingsDecisionUseInsideJobShared")),
         englishOf(said("settingsDecisionUseInsideJobChoice")),

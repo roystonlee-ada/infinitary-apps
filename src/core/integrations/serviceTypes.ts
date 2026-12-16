@@ -12,6 +12,7 @@ import type {
   IntegrationLook,
 } from "./binding";
 import type { InsideJobModels } from "./insideJob";
+import type { TaskWords } from "./screenCall";
 import type { IntegrationSettingsStore } from "./store";
 import type { OpenTaskAllowances } from "./yeses";
 
@@ -98,6 +99,11 @@ export type IntegrationsServiceOptions = {
   jobs?: {
     models: () => InsideJobModels;
     note: (taskId: string, text: string) => void;
+    /**
+     * What the captain typed on a task (`screenWords`): the messages attached
+     * to it and his heard standing directions. Absent, his words never place a call.
+     */
+    words?: (taskId: string) => TaskWords | undefined;
   };
   /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
   openAllowances?: () => readonly OpenTaskAllowances[];
