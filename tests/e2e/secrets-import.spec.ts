@@ -5,6 +5,8 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRET_IMPORT_WORDS } from "../../src/shared/secretImport";
 import type { SecretsView } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { type LaunchedApp, launchApp } from "./launch";
+import { feedLine } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { focusOn, pressKey } from "./windowKeys";
@@ -74,23 +76,126 @@ test("Import from a .env file keeps the ticked secrets and never shows a value",
     expect(await page.locator("body").innerText()).not.toContain("hunter2");
     expect(await page.locator("body").innerText()).not.toContain("sk-proj-4f9a1c7e2b8d");
 
+    await row("OPENAI_API_KEY").check();
+    // The kept secret changes after the sheet opened: its replacement must not overwrite it.
+    await app.app.evaluate(async () => {
+      const secrets = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets;
+      const kept = (await secrets.view()).entries.find((one) => one.ref === "openai-api-key");
+      if (!kept) throw new Error("not kept");
+      await secrets.put({
+        ref: kept.ref,
+        label: kept.label,
+        value: "invented-changed-meanwhile",
+        expectedVersion: kept.version,
+        expectedRevision: kept.revision,
+        environment: "",
+      });
+    });
     await sheet.getByRole("button", { name: m.settingsSecretsImportKeep(), exact: true }).click();
     await expect(section).toContainText(m.settingsSecretsImportDone({ count: "1" }));
+    await expect(section).toContainText(
+      m.settingsSecretsImportChanged({ names: "OPENAI_API_KEY" }),
+    );
     await expect(sheet).toHaveCount(0);
+    const homeView = () =>
+      app.app.evaluate(
+        () =>
+          (
+            globalThis as SecretsJourneyGlobal
+          ).secretsJourney.core.services.secrets.view() as Promise<SecretsView>,
+      );
+    const versionOf = async (ref: string) =>
+      (await homeView()).entries.find((entry) => entry.ref === ref)?.version;
+    expect(await versionOf("database-url")).toBe(1);
+    expect(await versionOf("openai-api-key")).toBe(2);
 
-    const view = await app.app.evaluate(
+    await test.step("a second import replaces at the version it showed", async () => {
+      await focusOn(importButton);
+      await pressKey(importButton, "Enter");
+      await expect(sheet).toContainText(m.secretsBringReplaces({ version: "2" }));
+      await expect(row("DATABASE_URL")).not.toBeChecked();
+      await row("OPENAI_API_KEY").check();
+      await sheet.getByRole("button", { name: m.settingsSecretsImportKeep(), exact: true }).click();
+      await expect(section).toContainText(m.settingsSecretsImportDone({ count: "1" }));
+      expect(await versionOf("openai-api-key")).toBe(3);
+      expect(await versionOf("database-url")).toBe(1);
+    });
+
+    const view = await homeView();
+    const brought = view.history.filter((item) => item.brought === SECRET_IMPORT_WORDS.tool());
+    expect(brought.length).toBeGreaterThanOrEqual(2);
+    expect(JSON.stringify(brought)).toContain(file);
+    expect(JSON.stringify(brought)).toContain("database-url");
+    const everything = `${JSON.stringify(view)}${await page.content()}`;
+    for (const value of ["hunter2", "sk-proj-4f9a1c7e2b8d", "invented-changed-meanwhile"])
+      expect(everything).not.toContain(value);
+  } finally {
+    await app.close();
+  }
+});
+
+test("a window on another computer reads the file there and keeps the ticked secrets on the first mate's computer", async () => {
+  test.setTimeout(180_000);
+  const pro = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "MacBook Pro" } });
+  let air: LaunchedApp | undefined;
+  try {
+    await pro.app.evaluate(async (_electron) => {
+      const secrets = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets;
+      await secrets.put({
+        label: "STAGING_TOKEN",
+        value: "invented-staging-value",
+        expectedVersion: 0,
+        expectedRevision: null,
+        environment: "",
+      });
+    });
+    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    const file = join(scratchDir("secrets-import-window-spec-"), ".env");
+    writeFileSync(file, ENV);
+    await air.app.evaluate((electron, path) => {
+      electron.dialog.showOpenDialog = (async () => ({
+        canceled: false,
+        filePaths: [path],
+      })) as typeof electron.dialog.showOpenDialog;
+    }, file);
+    const { page } = air;
+    await page.evaluate((link) => {
+      void window.infinitary.devices.join(link);
+    }, invite.link);
+    await expect(page.locator("[data-remote-control]")).toHaveAttribute(
+      "data-remote-control",
+      "in-reach",
+    );
+    await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
+    await pressKey(
+      page.getByRole("tablist").first().getByRole("tab", { name: "Secrets", exact: true }),
+      "Enter",
+    );
+    const section = settingsSection(page, "secrets");
+    const importButton = section.locator("[data-secrets-import]");
+    await expect(importButton).toBeEnabled();
+    await focusOn(importButton);
+    await pressKey(importButton, "Enter");
+    const sheet = section.getByRole("form", { name: m.settingsSecretsImport() });
+    await expect(sheet).toContainText(file);
+    await sheet.getByRole("button", { name: m.settingsSecretsImportKeep(), exact: true }).click();
+    await expect(section).toContainText(m.settingsSecretsImportDone({ count: "2" }));
+    const home = (await pro.app.evaluate(
       () =>
         (
           globalThis as SecretsJourneyGlobal
         ).secretsJourney.core.services.secrets.view() as Promise<SecretsView>,
-    );
-    expect(view.entries.map((entry) => entry.ref)).toEqual(
+    )) as SecretsView;
+    expect(home.entries.map((entry) => entry.ref)).toEqual(
       expect.arrayContaining(["openai-api-key", "database-url"]),
     );
-    expect(view.entries.find((entry) => entry.ref === "openai-api-key")?.version).toBe(1);
-    expect(view.history.some((item) => item.brought === SECRET_IMPORT_WORDS.tool())).toBe(true);
-    expect(JSON.stringify(view)).not.toContain("hunter2");
+    await expect(
+      feedLine(pro.page, m.secretsWindowImported({ computer: "MacBook Air" })),
+    ).toBeVisible();
+    expect(JSON.stringify(home)).not.toContain("hunter2");
   } finally {
-    await app.close();
+    await air?.close();
+    await pro.close();
   }
 });

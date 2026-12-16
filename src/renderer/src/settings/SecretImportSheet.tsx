@@ -8,6 +8,7 @@ import {
 import { SECRETS_WORDS, type SecretsView } from "@shared/secrets";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../design";
+import { defaultPlace } from "./secretImportPlace";
 
 type Picked = Extract<SecretImportPick, { kind: "picked" }>;
 type Entry = SecretsView["entries"][number];
@@ -18,17 +19,6 @@ const CANNOT: Record<Exclude<SecretImportFact, "ok">, () => string> = {
   "not-text": m.secretsBringCannotNotText,
   encrypted: SECRET_IMPORT_WORDS.cannot.encrypted,
 };
-
-/** The label of the project whose folder holds the file; none when it is outside every project. */
-export function defaultPlace(
-  path: string,
-  projects: readonly { name: string; path: string }[],
-): string {
-  const inside = projects
-    .filter((project) => project.path && path.startsWith(`${project.path.replace(/[\\/]+$/, "")}/`))
-    .sort((a, b) => b.path.length - a.path.length);
-  return inside[0]?.name ?? "";
-}
 
 /**
  * The sheet Import from a .env file opens (docs/secrets.md, "Importing from a
@@ -65,7 +55,12 @@ export function SecretImportSheet({
       (entry) => entry.label === name && (entry.environment ?? "") === place,
     );
     const usable = fact === "ok";
-    return { name, fact, kept, ticked: usable && (chosen.get(name) ?? !kept) };
+    return {
+      name,
+      fact,
+      kept,
+      ticked: usable && (!kept || Boolean(kept.revision)) && (chosen.get(name) ?? !kept),
+    };
   });
   const count = rows.filter((row) => row.ticked).length;
   const keep = async () => {
@@ -135,7 +130,7 @@ export function SecretImportSheet({
               type="checkbox"
               data-secret-import-row={row.name}
               checked={row.ticked}
-              disabled={busy || row.fact !== "ok"}
+              disabled={busy || row.fact !== "ok" || (row.kept !== undefined && !row.kept.revision)}
               onChange={(event) => setChosen(new Map(chosen).set(row.name, event.target.checked))}
             />
             <span>

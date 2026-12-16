@@ -151,6 +151,7 @@ function SecretsPage() {
   const [importing, setImporting] = useState<{
     picked: Extract<SecretImportPick, { kind: "picked" }>;
     projects: { name: string; path: string }[];
+    entries: SecretsView["entries"];
   } | null>(null);
   const [importNote, setImportNote] = useState<string | null>(null);
   const searchId = useId();
@@ -311,6 +312,8 @@ function SecretsPage() {
       const repos = await window.infinitary.repos.list().catch(() => []);
       setImporting({
         picked,
+        // Held as they were when the sheet opened, so a replacement goes at the version it showed.
+        entries: view?.entries ?? [],
         projects: repos
           .filter((repo) => repo.kind === "project")
           .map((repo) => ({ name: repo.name, path: repo.path })),
@@ -653,7 +656,7 @@ function SecretsPage() {
             {importing && (
               <SecretImportSheet
                 picked={importing.picked}
-                entries={view.entries}
+                entries={importing.entries}
                 projects={importing.projects}
                 onDone={endImport}
                 onCancel={() => {

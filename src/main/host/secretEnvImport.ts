@@ -39,9 +39,9 @@ export type EnvRead =
   | { names: { name: string; fact: SecretImportFact }[]; values: Map<string, Buffer> };
 
 /**
- * Reads at most the cap's worth of one regular file and parses it. Every
- * buffer made on the way is filled with zeros before this answers, but the
- * values a name may be kept with.
+ * Reads at most the cap's worth of one regular file and parses it. The file's
+ * own bytes are filled with zeros before this answers; only the values a name
+ * may be kept with stay, as buffers in the hold.
  */
 export async function readEnvFile(path: string): Promise<EnvRead> {
   let bytes: Buffer | undefined;
